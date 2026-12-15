@@ -1,0 +1,2290 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta content="width=device-width,initial-scale=1" name="viewport">
+<meta content="#0d1215" name="theme-color"><title>2053｜規則手冊</title>
+<style>
+:root{--bg:#0d1215;--panel:#141c20;--panel2:#192327;--line:#2a383b;--ink:#e1e8e4;--muted:#94a29d;--soft:#70807a;--lime:#bcda78;--orange:#e7a064;--cyan:#75c7c1;--sans:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:"Noto Serif TC",Georgia,serif}
+*{box-sizing:border-box}html{font-size:15px;scroll-behavior:smooth}body{margin:0;background-color:var(--bg);background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font-family:var(--sans);font-size:1rem}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.topbar{height:62px;position:sticky;top:0;z-index:10;background:#0a0f11f2;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:11px;font:600 .875rem var(--mono);letter-spacing:.11em}.brandmark{width:25px;height:25px;border:1px solid var(--lime);color:var(--lime);display:grid;place-items:center;font-size:.875rem;transform:rotate(45deg)}.brandmark span{transform:rotate(-45deg)}.brand small{color:#60706a;font-size:.75rem}.topright{display:flex;align-items:center;gap:16px}.status{font:.75rem var(--mono);color:#91a19a;letter-spacing:.05em}.status i{display:inline-block;width:6px;height:6px;background:var(--lime);border-radius:50%;margin-right:7px}.searchbox{position:relative}.searchbox input{width:230px;background:#121a1d;border:1px solid #334246;color:var(--ink);padding:9px 11px 9px 31px;font-size:.8125rem;outline:none}.searchbox input:focus{border-color:#859e5c}.searchico{position:absolute;left:10px;top:8px;color:#80918a;font-size:.9375rem}.search-results{display:none;position:absolute;right:0;top:39px;width:min(390px,90vw);max-height:65vh;overflow:auto;background:#11191c;border:1px solid #405052;box-shadow:0 16px 40px #0009;z-index:20}.search-results.show{display:block}.sr-item{display:block;padding:11px 13px;border-bottom:1px solid #263235}.sr-item:hover{background:#1b2828}.sr-item b{display:block;color:#dbe8de;font-size:.875rem;margin-bottom:3px}.sr-item small{color:#82928b;font-size:.75rem;line-height:1.5}.sr-empty{padding:14px;color:#82928b;font-size:.8125rem}.layout{max-width:1460px;margin:0 auto;padding:22px 22px 55px;display:grid;grid-template-columns:220px minmax(0,1fr) 245px;gap:14px}.panel{background:#11191ceF;border:1px solid var(--line)}.sidebar,.rightbar{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto}.panel-head{padding:15px;border-bottom:1px solid var(--line);font:.75rem var(--mono);letter-spacing:.14em;color:var(--lime)}.side-inner{padding:12px}.small-label{font:.75rem var(--mono);color:#64736e;letter-spacing:.13em;margin:9px 8px 5px}.nav-item{display:flex;justify-content:space-between;align-items:center;padding:9px 9px;margin:2px 0;color:#aab7b1;font-size:.8125rem;border-left:2px solid transparent;border-radius:2px;transition:background .15s,color .15s}.nav-item:hover{background:#1b2728;color:#e4ede8}.nav-item.active{background:#202c29;color:var(--lime);border-left-color:var(--lime)}.nav-item small{font:.75rem var(--mono);color:#71817a}.nav-item.active small{color:#afc878}.notice-mini{margin:12px 4px 3px;padding:11px;border:1px solid #4a3d2e;background:#211c17;color:#ae9b85;font-size:.75rem;line-height:1.65}.main{min-width:0}.rightbar{padding-bottom:10px}.right-section{padding:14px;border-bottom:1px solid var(--line)}.right-section h3{font:.75rem var(--mono);letter-spacing:.12em;color:var(--cyan);margin:0 0 11px}.toc a{display:block;border-left:1px solid #344245;padding:6px 0 6px 10px;color:#84938d;font-size:.75rem;line-height:1.5}.toc a:hover,.toc a.current{border-left:2px solid var(--lime);color:var(--lime)}.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.meta-card{background:#182124;padding:9px}.meta-card small{display:block;font:.75rem var(--mono);color:#76867f;margin-bottom:5px}.meta-card b{font:.8125rem var(--mono);color:#c2d0c9}.hero{border:1px solid var(--line);background:linear-gradient(116deg,#182326,#101719);padding:29px 31px;position:relative;overflow:hidden}.hero:after{content:"FIELD MANUAL / 2053";position:absolute;right:23px;top:22px;font:.75rem var(--mono);letter-spacing:.12em;color:#52615c}.code{font:.75rem var(--mono);letter-spacing:.15em;color:var(--lime)}.hero h1{font:600 clamp(1.75rem,3.2vw,2.375rem)/1.35 var(--sans);margin:13px 0 8px;letter-spacing:-.025em}.hero p{max-width:710px;color:#a1b0aa;line-height:1.8;font-size:.875rem;margin:0}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.tag{font:.75rem var(--mono);padding:5px 8px;border:1px solid #465846;color:var(--lime);letter-spacing:.04em}.tag.gray{color:#95a39c;border-color:#354246}.tag.warn{color:#e5aa71;border-color:#75543a}.home-note{margin-top:13px;border:1px solid #554735;background:#211d17;padding:13px 15px;color:#bdad93;font-size:.8125rem;line-height:1.7}.home-note strong{color:#e4ba78}.home-section{margin-top:18px;border:1px solid var(--line);background:#11191ceb;padding:20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.section-head h2{font:600 1rem var(--mono);margin:0;letter-spacing:.03em}.section-head small{font:.75rem var(--mono);color:#75857e}.pathgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.path-card,.chapter-card{background:#172124;border:1px solid #2a393c;padding:13px 14px;min-height:95px;transition:transform .15s,border-color .15s,background .15s}.path-card:hover,.chapter-card:hover{border-color:#748854;background:#1c2828;transform:translateY(-2px)}.path-card .n,.chapter-card .n{font:.75rem var(--mono);color:var(--lime)}.path-card b,.chapter-card b{display:block;font-size:.875rem;margin:8px 0 4px}.path-card small,.chapter-card small{display:block;color:#81908a;font-size:.75rem;line-height:1.5}.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.chapter-card{min-height:104px}.chapter-card .cardtop{display:flex;justify-content:space-between;align-items:center}.chapter-card .scope{font:.75rem var(--mono);color:var(--lime);border:1px solid #465846;padding:3px 6px}.chapter-card b{margin:10px 0 4px}.chapter-card small{max-width:40em}.empty-card{border:1px dashed #46524d;padding:14px;color:#8d9b95;font-size:.75rem;line-height:1.7;background:#151c1e}.reader-head{border:1px solid var(--line);background:linear-gradient(116deg,#182326,#101719);padding:23px 27px}.crumb{font:.75rem var(--mono);color:#75867e;letter-spacing:.07em;margin-bottom:14px}.reader-head h1{font-size:1.75rem;line-height:1.35;margin:0 0 7px}.reader-head p{color:#9baaa4;font-size:.8125rem;line-height:1.7;margin:0;max-width:700px}.reader-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.warning{display:none!important}.warning b{color:#ecc27d}.prose{margin-top:12px;border:1px solid var(--line);background:#121a1deF;padding:clamp(18px,3vw,34px);font:1.25rem/1.9 var(--serif);color:#d6dfda;overflow-wrap:anywhere}.prose h1,.prose h2,.prose h3,.prose h4,.prose h5,.prose h6{font-family:var(--sans);line-height:1.45;color:#edf2ee;scroll-margin-top:82px}.prose h1{font-size:1.625rem;border-bottom:1px solid #334044;padding-bottom:12px;margin:0 0 20px}.prose h2{font-size:1.375rem;margin:0;padding:8px 0}.prose h3{font-size:1.125rem;margin:27px 0 8px;color:#d9e8c1}.prose h4{font-size:1rem;margin:22px 0 7px;color:#bbd3c8}.prose details.fold-section{border:1px solid #2a393c;background:#141e20;margin:10px 0;scroll-margin-top:82px}.prose details.fold-section>summary{cursor:pointer;list-style:none;padding:12px 15px;color:#d9e8c1;font:600 1.1875rem/1.5 var(--sans);display:flex;align-items:center;gap:10px}.prose details.fold-section>summary::-webkit-details-marker{display:none}.prose details.fold-section>summary::before{content:"＋";color:var(--lime);font:1rem var(--mono);width:15px;flex:none}.prose details.fold-section[open]>summary::before{content:"－"}.prose details.fold-section>summary:hover{background:#1b2929}.prose .fold-body{border-top:1px solid #2a393c;padding:8px 16px 16px}.prose .fold-body>h3{margin-top:20px}.prose details.fold-section[open]{border-color:#455748}.prose p{margin:11px 0}.prose strong{color:#f2f4ed;font-weight:700}.prose em{color:#bed3c5}.prose del{color:#78837e;text-decoration-color:#c27d65}.prose code{font:.875rem var(--mono);color:#cfe59a;background:#1b2729;padding:2px 4px}.prose blockquote{border-left:2px solid var(--cyan);background:#172326;margin:15px 0;padding:12px 16px;color:#a8bbb3;font-size:.875rem}.prose table{width:100%;border-collapse:collapse;margin:15px 0;font:.8125rem/1.65 var(--sans);display:block;overflow-x:auto}.prose .table-wrap{width:100%;overflow-x:auto;margin:15px 0;border:1px solid #334246}.prose table{display:table;min-width:100%;width:max-content;max-width:100%;margin:0}.prose th,.prose td{border:1px solid #334246;padding:7px 9px;text-align:left;vertical-align:top;min-width:62px}.prose th{background:#202c2d;color:#dce7dc;font-weight:650}.prose tr:nth-child(even) td{background:#151e20}.prose ul,.prose ol{padding-left:24px;margin:10px 0}.prose li{padding:2px 0}.prose a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.prose mark{color:#18201c;background:#ff9999;padding:0 2px}.prose .search-hit{color:#172019!important;background:#f3d46b!important;padding:1px 2px;border-radius:2px;box-shadow:0 0 0 2px #f3d46b66;scroll-margin-top:96px}.prose span[style]{color:#75c7c1!important}.prose hr{border:0;border-top:1px solid var(--line);margin:25px 0}.reader-controls{display:flex;justify-content:space-between;gap:10px;margin-top:12px}.control-btn{border:1px solid #344346;background:#141d20;color:#a9b6b0;padding:10px 13px;font-size:.8125rem}.control-btn:hover{border-color:#809658;color:var(--lime)}.control-btn.primary{border-color:#647b48;color:var(--lime)}.edit-area{margin-top:12px;border:1px solid #3e4b42;background:#121a1c;padding:14px}.edit-area summary{cursor:pointer;color:#b4ca8a;font:.8125rem var(--mono);letter-spacing:.08em}.edit-area p{font-size:.75rem;color:#87968f;line-height:1.6}.edit-area textarea{width:100%;min-height:260px;background:#0b1113;color:#d5ded8;border:1px solid #344245;padding:12px;font:.8125rem/1.6 var(--mono);resize:vertical}.edit-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.source-store{display:none}.footer{max-width:1460px;margin:0 auto;border-top:1px solid var(--line);padding:16px 24px 30px;color:#76847e;font:.75rem var(--mono);display:flex;justify-content:space-between;gap:12px}.hide{display:none!important}.simple-note{color:#91a099;font-size:.8125rem;line-height:1.7}.mobile-label{display:none}
+@media(max-width:1120px){.layout{grid-template-columns:195px minmax(0,1fr)}.rightbar{display:none}.pathgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.topbar{height:56px;padding:0 13px}.brand{font-size:.75rem}.brand small{display:none}.status{display:none}.topright{gap:0}.searchbox input{width:min(42vw,190px);padding:8px 8px 8px 28px}.searchico{top:6px}.layout{display:block;padding:12px 11px 35px}.sidebar{position:static;max-height:none;margin-bottom:11px}.panel-head{padding:10px 12px}.side-inner{padding:7px;display:flex;gap:5px;overflow-x:auto}.small-label{display:none}.nav-item{flex:0 0 auto;margin:0;padding:8px 9px;border:1px solid #2a393c;font-size:.75rem}.nav-item.active{border-color:#849958}.nav-item small{display:none}.notice-mini{display:none}.hero{padding:22px 19px}.hero:after{display:none}.hero h1{font-size:1.75rem}.home-section{padding:15px}.pathgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.path-card{min-height:90px;padding:10px}.chapter-grid{grid-template-columns:1fr}.reader-head{padding:19px}.reader-head h1{font-size:1.5rem}.prose{padding:17px;font-size:1rem}.reader-controls{flex-direction:column}.control-btn{text-align:center}.footer{display:block;padding:15px}.footer span{display:block;margin:5px 0}.mobile-label{display:inline}}
+@media print{body{background:#fff;color:#111}.topbar,.sidebar,.rightbar,.reader-controls,.edit-area,.footer,.searchbox{display:none!important}.layout{display:block;padding:0;max-width:none}.panel,.reader-head,.prose,.home-section{background:#fff;color:#111;border-color:#ccc}.prose{font-size:11pt}.prose h1,.prose h2,.prose h3,.prose h4{color:#111}.reader-head p,.prose{color:#222}.home{display:none}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="#home"><span class="brandmark"><span>✦</span></span><span>FIELD MANUAL <small>/ 2053</small></span></a><div class="topright"><div class="status"><i></i>OFFLINE READY · CORE 01–09 / OPTIONAL 10–12</div><div class="searchbox"><span class="searchico">⌕</span><input aria-label="搜尋規則" autocomplete="off" id="search" placeholder="搜尋規則…" type="search"><div class="search-results" id="search-results"><a class="sr-item" href="#chapter/combat"><b>07　戰鬥</b><small>有毒物質     中毒   6</small></a></div></div></div></header>
+<div class="layout"><aside class="panel sidebar"><div class="panel-head">NAVIGATION / 導覽</div><div class="side-inner"><div class="small-label">START HERE</div><a class="nav-item" data-route="home" href="#home"><span>簡介</span><small>START</small></a><div class="small-label">CORE RULES / 核心章節</div><div id="chapter-nav"><a class="nav-item" data-chapter="attributes" href="#chapter/attributes"><span>01　屬性</span><small>CORE</small></a><a class="nav-item" data-chapter="careers" href="#chapter/careers"><span>02　職業</span><small>CORE</small></a><a class="nav-item" data-chapter="skills" href="#chapter/skills"><span>03　技能</span><small>CORE</small></a><a class="nav-item" data-chapter="background" href="#chapter/background"><span>04　角色背景</span><small>CORE</small></a><a class="nav-item" data-chapter="funds" href="#chapter/funds"><span>05　起始資金</span><small>CORE</small></a><a class="nav-item" data-chapter="equipment" href="#chapter/equipment"><span>06　武器與護甲</span><small>CORE</small></a><a class="nav-item" data-chapter="combat" href="#chapter/combat"><span>07　遠程戰鬥</span><small>CORE</small></a><a class="nav-item" data-chapter="melee" href="#chapter/melee"><span>08　近戰戰鬥</span><small>CORE</small></a><a class="nav-item" data-chapter="medical" href="#chapter/medical"><span>09　醫療相關</span><small>CORE</small></a><a class="nav-item" data-chapter="vehicles" href="#chapter/vehicles"><span>10　裝甲載具相關</span><small>OPTIONAL</small></a><a class="nav-item" data-chapter="aircraft" href="#chapter/aircraft"><span>11　飛機相關</span><small>OPTIONAL</small></a><a class="nav-item" data-chapter="mood" href="#chapter/mood"><span>12　心情值與個人特質</span><small>OPTIONAL</small></a></div><div class="notice-mini">本手冊整理核心 1–9 章，並附可選 10–12 章。</div></div></aside>
+<main class="main"><section class="home hide" id="home-view"><div class="hero"><div class="code">FIELD MANUAL　//　CHAPTER 00</div><h1>史某雷特－2053版規則書</h1><p>第0章｜簡介</p><div class="tags"><span class="tag">CHAPTER 00 · INTRODUCTION</span><span class="tag gray">單一離線 HTML</span><span class="tag gray">可自行新增章節與標記</span></div></div><article class="prose" id="home-intro"><p>歡迎來到史某雷特-2053版規則書<br>本章將會簡介一些關於此系統的資訊，如果你是老玩家，可以直接前往下一章節。</p><details class="fold-section"><summary><h2 id="md-這是什麼類型的系統">這是什麼類型的系統？</h2></summary><div class="fold-body"><blockquote><p>這個系統最初來自於cyberpunk 2020的規則，經過了多人長期迭代修改後所延伸出來的新系統。因此，這個系統主軸在於<strong>戰鬥與RP(角色扮演)</strong>，並且以寫實、刺激、自由為主要特色。又因為後續開發者對於寫實性更為重視，因此得名史某雷特(simulator)。</p></blockquote></div></details><details class="fold-section"><summary><h2 id="md-玩家-gm與規則的互動方式">玩家、GM與規則的互動方式</h2></summary><div class="fold-body"><p>在這個系統中，規則始終是GM與玩家的參考內容，我們鼓勵GM與玩家發揮創造力遊玩。若你有任何瘋狂、特別的想法，問自己兩個問題：</p><ol><li>物理上做得到嗎？</li><li>這夠有趣嗎？</li></ol><p>如果都成立，就大膽提出你的想法吧！</p><blockquote><p>GM：好，現在兩個警衛站在門口，他們似乎不想讓你們進去。</p><p>綠毛(玩家)：我想要在旁邊展現我的酷炫breaking技巧，然後吸引他們的注意力。</p><p>GM：好，那麼請你過一個表演的判定，同理心+表演+1D10，看你跳得如何。</p><p>(成功)</p><p>GM：你跳得太好了，他們完全被你的街舞迷住，沒人在意大門了。</p></blockquote></div></details><details class="fold-section"><summary><h2 id="md-主要判定方式">主要判定方式</h2></summary><div class="fold-body"><p>在本系統中，一般會使用十面骰(D10)作為絕大多數的判定工具。至於在戰鬥中，部分動作也會用到六面骰(D6)與十二面骰(D12)，因此在進行前建議先準備好相關工具。</p><p>大多數的判定通常以屬性+技能+1D10作為數值，難度則由GM參考情況來決定。部分判定(如射擊)只採計技能本身，而不加入屬性值，在執行前可以聽聽GM的提示以確認自己該怎麼做。</p></div></details><details class="fold-section"><summary><h2 id="md-規則閱讀順序">規則閱讀順序</h2></summary><div class="fold-body"><p>若你是剛加入的新玩家，照著順序閱讀前九章即可，後續可選內容由GM決定是否使用。以下簡單說說每章節具有的內容：</p><ol><li>屬性值：說明創立角色時的核心要素，是構成一個角色的關鍵。</li><li>職業：確立角色的定位，職業的特殊能力通常會與屬性互相搭配。</li><li>技能：遊戲過程中會用到的各項能力。</li><li>角色背景：一些特質，創立角色時參考。</li><li>起始資金：薪水</li><li>武器與護甲：武器與服飾的搭配是創角的最後關鍵，正常與瘋狂往往只有一線之隔。</li><li>遠程戰鬥：系統的核心之一，涵蓋回合、行動、先攻、遠程攻擊與特殊武器。初次入門建議先閱讀最開頭的導覽與快查表。</li><li>近戰戰鬥：近戰攻防、武術、傷害、防禦與特殊動作；本章收錄目前討論版。</li><li>醫療：受傷後的處理方式，在創立角色時可以留心。</li><li>裝甲載具(可選)：當前開發者之一玩warthunder時想到的，因此較為寫實且對血壓不好。</li><li>飛行載具(可選)：有陸戰就需要空戰吧。此章相當複雜，建議GM認真閱讀並尋求輔助工具的幫助，新成員不需要看。</li><li>心情值與個人特質(可選)：描述角色心情、崩潰事件與特質擴充。</li></ol></div></details><details class="fold-section"><summary><h2 id="md-其他輔助工具">其他輔助工具</h2></summary><div class="fold-body"><p>因為射擊命中、裝甲載具、飛機等各式規則在計算上十分複雜，所以我們已經開發了幾個其他網頁工具輔助GM計算，詳情請看資料夾中的輔助工具檔案。<br>另外，強烈建議GM自行設計電子或實體地圖，增加代入感的同時也能輔助戰鬥計算。</p></div></details></article><details class="edit-area" id="home-edit-area"><summary>EDIT INTRO / 編輯簡介原稿</summary><p>修改首頁簡介與「規則閱讀順序」等文字（支援 Markdown）。按「更新預覽」查看效果；按「匯出新版 HTML」下載並保存修改後的離線手冊。</p><label class="simple-note" for="home-editor">首頁簡介 Markdown 原稿</label><textarea id="home-editor" spellcheck="false" style="height:320px"></textarea><div class="edit-actions"><button class="control-btn primary" id="home-apply">更新預覽</button><button class="control-btn" id="home-export">匯出新版 HTML</button></div></details><section class="home-section"><div class="section-head"><h2>CHAPTER ARCHIVE / 章節目錄</h2><small>由側欄快速前往各章</small></div><div class="chapter-grid" id="chapter-grid"><a class="chapter-card" href="#chapter/attributes"><div class="cardtop"><span class="n">CHAPTER 01</span><span class="scope">CORE</span></div><b>屬性</b><small>角色的九項屬性與衍生規則 · 入門</small></a><a class="chapter-card" href="#chapter/careers"><div class="cardtop"><span class="n">CHAPTER 02</span><span class="scope">CORE</span></div><b>職業</b><small>職業定位、特殊能力與兼職規則 · 入門</small></a><a class="chapter-card" href="#chapter/skills"><div class="cardtop"><span class="n">CHAPTER 03</span><span class="scope">CORE</span></div><b>技能</b><small>技能分類、提升方式與技能細節 · 入門／一般</small></a><a class="chapter-card" href="#chapter/background"><div class="cardtop"><span class="n">CHAPTER 04</span><span class="scope">CORE</span></div><b>角色背景</b><small>天生特質與年齡規則 · 入門</small></a><a class="chapter-card" href="#chapter/funds"><div class="cardtop"><span class="n">CHAPTER 05</span><span class="scope">CORE</span></div><b>起始資金</b><small>依職業與等級查閱起始資金 · 入門</small></a><a class="chapter-card" href="#chapter/equipment"><div class="cardtop"><span class="n">CHAPTER 06</span><span class="scope">CORE</span></div><b>武器與護甲</b><small>裝備分類、代碼、護甲與攜行規則 · 一般</small></a><a class="chapter-card" href="#chapter/combat"><div class="cardtop"><span class="n">CHAPTER 07</span><span class="scope">CORE</span></div><b>遠程戰鬥</b><small>回合、行動、先攻、索敵、遠程攻擊與特殊武器 · 進階</small></a><a class="chapter-card" href="#chapter/melee"><div class="cardtop"><span class="n">CHAPTER 08</span><span class="scope">CORE</span></div><b>近戰戰鬥</b><small>近戰攻防、武術、傷害、防禦、特殊動作與奇襲 · 進階</small></a><a class="chapter-card" href="#chapter/medical"><div class="cardtop"><span class="n">CHAPTER 09</span><span class="scope">CORE</span></div><b>醫療相關</b><small>血量、傷害、部位、急救、治療與特殊傷害 · 一般／進階</small></a><a class="chapter-card" href="#chapter/vehicles"><div class="cardtop"><span class="n">CHAPTER 10</span><span class="scope">OPTIONAL</span></div><b>裝甲載具相關</b><small>裝甲、載具損壞、穿透與震盪傷害 · 進階</small></a><a class="chapter-card" href="#chapter/aircraft"><div class="cardtop"><span class="n">CHAPTER 11</span><span class="scope">OPTIONAL</span></div><b>飛機相關</b><small>定翼機、旋翼機、空對地與空戰規則 · 進階</small></a><a class="chapter-card" href="#chapter/mood"><div class="cardtop"><span class="n">CHAPTER 12</span><span class="scope">OPTIONAL</span></div><b>心情值與個人特質</b><small>心情值、崩潰事件與特質表擴充 · 進階</small></a></div><div class="edit-actions"><button class="control-btn primary" id="add-chapter-open">＋ 新增章節</button></div><div class="edit-area hide" id="add-chapter-form"><b>新增章節</b><p>填寫章名與內容（支援 Markdown）。新增後會立即加入目錄；按「匯出新版 HTML」保存成可分享的離線檔。</p><label class="simple-note" for="new-chapter-title">章節名稱</label><input id="new-chapter-title" placeholder="例如：附錄／新規則" style="display:block;width:100%;margin:6px 0 10px;background:#0b1113;color:var(--ink);border:1px solid #344245;padding:10px" type="text"><label class="simple-note" for="new-chapter-desc">簡介</label><input id="new-chapter-desc" placeholder="選填" style="display:block;width:100%;margin:6px 0 10px;background:#0b1113;color:var(--ink);border:1px solid #344245;padding:10px" type="text"><label class="simple-note" for="new-chapter-scope">規則分類</label><select id="new-chapter-scope" style="display:block;width:100%;margin:6px 0 10px;background:#0b1113;color:var(--ink);border:1px solid #344245;padding:10px"><option value="CORE">核心規則</option><option selected="" value="OPTIONAL">可選規則</option></select><label class="simple-note" for="new-chapter-scope-label">分類標記文字（例如 CORE RULE／OPTIONAL RULE）</label><input id="new-chapter-scope-label" style="display:block;width:100%;margin:6px 0 10px;background:#0b1113;color:var(--ink);border:1px solid #344245;padding:10px" type="text" value="OPTIONAL RULE"><label class="simple-note" for="new-chapter-level">程度標記（例如 入門／一般／進階，可自行填寫）</label><input id="new-chapter-level" style="display:block;width:100%;margin:6px 0 10px;background:#0b1113;color:var(--ink);border:1px solid #344245;padding:10px" type="text" value="進階"><label class="simple-note" for="new-chapter-content">章節內容</label><textarea id="new-chapter-content" placeholder="# 章節標題
+在此輸入 Markdown 內容" spellcheck="false"></textarea><div class="edit-actions"><button class="control-btn primary" id="add-chapter-confirm">建立章節</button><button class="control-btn" id="add-chapter-cancel">取消</button></div></div></section></section>
+<section class="reader" id="reader-view"><header class="reader-head"><div class="crumb" id="crumb">FIELD MANUAL / CORE RULES / CHAPTER 07</div><h1 id="reader-title">07　遠程戰鬥</h1><p id="reader-desc">回合、行動、先攻、索敵、遠程攻擊與特殊武器</p><div class="reader-meta" id="reader-meta"><span class="tag">CORE RULE</span><span class="tag gray">進階</span><span class="tag gray">SOURCE · 7_戰鬥+.md</span></div></header><div id="reader-warning"><div class="warning"><b>來源與編輯提醒</b>　依新版整理稿重新排版；原文中的未解釋欄位、外部資料依賴與規則敘述均保留，未代為裁定。</div></div><article class="prose" id="chapter-content"><details class="fold-section"><summary><h2 id="md-章節導覽與回合快速流程">章節導覽與回合快速流程</h2></summary><div class="fold-body"><p>本章涵蓋回合與行動、先攻、索敵與伏擊、血量傷害、護甲與掩體、遠程與近戰攻擊、特殊武器及爆炸物。快速查找可依序查看：</p><ol><li><strong>回合開始</strong>：宣告該回合全部動作及對象；需跨回合的動作可預支未來回合。</li><li><strong>確認行動額度</strong>：每回合選「一種戰鬥動作＋一個附贈動作」，或「三個附贈動作」；常識上不可能同時做的行為不能並行。</li><li><strong>衝突時比先攻</strong>：使用先攻公式，並套用本回合先前主動動作的減值。</li><li><strong>確認目標狀態與攻擊方式</strong>：索敵、伏擊、一般遠程或近戰等規則各自適用。</li><li><strong>處理命中、防禦、傷害及後續狀態</strong>：依相關小節處理偏移、護甲、部位、昏厥或致死等。</li></ol></div></details><details class="fold-section"><summary><h2 id="md-快速查表">快速查表</h2></summary><div class="fold-body"><div class="table-wrap"><table><thead><tr><th>主題</th><th>主要數值／入口</th></tr></thead><tbody><tr><td>回合</td><td>約2秒；一種戰鬥動作＋一附贈動作，或三附贈動作。</td></tr><tr><td>血量</td><td>20；12做0級昏厥、2做5級昏厥（難度+5）、0做0級致死。</td></tr><tr><td>部位-頭部</td><td>累計8做4級昏厥；單次8做4級致死；非鈍擊傷害頭部×2。</td></tr><tr><td>遠程距離難度</td><td>至近10、近15、中20、遠25、極遠30。</td></tr><tr><td>射擊偏移</td><td>1D12；（難度－命中結果）×難度×1/5公分。</td></tr><tr><td>火力壓制</td><td>反射＋幸運＋1D10；難度為射擊技能＋子彈數／範圍。</td></tr><tr><td>爆破傷害</td><td>致死範圍20、肺部10、耳膜5；未特別描述時AP為傷害×2。</td></tr><tr><td>近戰行動</td><td>快速4次、一般2次、全回合1次；詳見「快速、一般與全回合動作」。</td></tr><tr><td>護甲掩體</td><td>掩體SP/SDP見「常用掩體」表；護甲與AP規則見「護甲、AP與掩體」。</td></tr></tbody></table></div><blockquote><p>本表僅供快速定位，不取代正文。</p></blockquote></div></details><details class="fold-section"><summary><h2 id="md-回合-行動與先攻">回合、行動與先攻</h2></summary><div class="fold-body"><h3 id="md-回合與行動額度">回合與行動額度</h3><p>每人每回合約為遊戲內 <strong>2 秒</strong>，可選下列其中一種：</p><ol><li>一種（不是一次）戰鬥動作，以及一個附贈動作；若常識上不可能同時執行，則不能同時做。</li><li>三個附贈動作。</li></ol><p>所有玩家在回合開始時宣告角色該回合的所有動作，包含對象。<br>部分戰鬥動作需消耗超過一回合，可預支到未來回合。<br>例如第一回合宣告上刺刀，則第一、二回合都用於上刺刀。跨回合例子：上刺刀 <strong>2回合</strong>、裝填（依槍款）、設置器材、傷口包紮 <strong>3～6回合</strong>。</p><h3 id="md-戰鬥動作與附贈動作">戰鬥動作與附贈動作</h3><p>戰鬥動作分為主動動作與防禦動作。<br>若要同時攻擊或防禦，拔出手槍、中型及以下冷兵器，或取下用槍背帶掛身上的長槍，視為動作的一部分、不需額外動作；該次先攻對抗 <strong>-2</strong>。攻擊每回合只能選一種武器，雙持除外。</p><div class="table-wrap"><table><thead><tr><th>類別</th><th>動作或行為</th></tr></thead><tbody><tr><td>主動動作</td><td>攻擊（一次動作中的攻擊次數可超過一次；攻擊屬於「一種」戰鬥動作）、架設警戒區、服藥、包紮（3～6回合）、裝填（按槍款）、設置器材（按器材）、取／收武器、趴下、從趴下站起、游泳前進。除特別說明外皆一回合完成。</td></tr><tr><td>防禦動作</td><td>格擋／閃避（對方攻擊幾次就能執行幾次；兩者皆屬於「一種」防禦動作）、繳械、速射。</td></tr><tr><td>附贈動作</td><td>額外瞄準、移動、立泳、趴下、蹲姿站起、探頭、踢倒桌椅等物件、拿取／收納小物品、開啟對講機等可與戰鬥動作同時進行的行為。</td></tr></tbody></table></div><p>奔跑時不能執行複雜且仰賴精密度的動作；依常識判斷哪些動作不能同時進行。<br>以口發聲不受任何限制、可無限執行，但會暴露發聲者。</p><h3 id="md-先攻對抗">先攻對抗</h3><p>兩方動作同時且互相衝突（如對射或攻擊對防禦）時，進行先攻對抗：</p><blockquote><p><strong>先攻檢定</strong>＝反射＋先攻＋調整值（技能、招式加值、武器靈活度、先攻調整值等）＋1D10</p></blockquote><p>先攻檢定前每做過一次主動動作，檢定結果 <strong>-1</strong>。</p><h3 id="md-索敵與索敵狀態">索敵與索敵狀態</h3><p>角色以任何方式取得目標位置，且沒有先攻對抗或對抗檢定成功時，可透過溝通（視情況可能解除自身潛行）使目標進入索敵狀態，持續至下回合。<br>相同陣營者可以直接瞄準被索敵敵方，即使中間有遮蔽視線的掩體。<br>索敵狀態可以重複施加；被索敵者可透過更高難度的潛行立刻解除索敵。</p><p>目標不在索敵狀態時，不能瞄準或刻意攻擊，除非玩家清楚、合理說明角色如何猜測目標可能位置；此時以幸運檢定決定命中與否，並以D6決定部位：1頭、2軀幹、3左臂、4右臂、5左腿、6右腿。使用鹿彈時執行兩次幸運檢定，且難度 <strong>-2</strong>。<br>火力壓制仍可影響或傷害非索敵狀態目標，不需解釋。</p><h3 id="md-拔取武器">拔取武器</h3><p>若攻擊前所選武器尚未拔出／預備，拔出／預備不算動作，但該次攻擊的先攻對決 <strong>-2</strong>。</p><h3 id="md-伏擊與背刺">伏擊與背刺</h3><p>要伏擊目標，須說明躲藏或埋伏意圖。可以隨時準備伏擊：</p><ul><li>前提：對手不知道攻擊者位置或注意力在別處</li><li>被伏擊者須做察覺檢定，難度為「攻擊者潛行技能＋反射＋1D10」，成功發現則伏擊失敗，進入一般戰鬥；失敗則伏擊成功。</li></ul><p>從遠處或背後伏擊必定先行，之後雙方進入戰鬥狀態並回歸正常流程。從正面伏擊須做先攻對決，伏擊者先攻 <strong>+2</strong>。伏擊者可在回合中途現身，或繼續觀察；攻擊前不處於索敵狀態，不會被刻意攻擊。一次伏擊只適用一次攻擊；下次伏擊須重新準備。</p></div></details><details class="fold-section"><summary><h2 id="md-護甲-ap與掩體">護甲、AP與掩體</h2></summary><div class="fold-body"><h3 id="md-護甲與穿透">護甲與穿透</h3><p>SP為護甲防護能力，護甲只保護穿戴部位。子彈穿甲能力為AP：<br>AP高於SP時為穿透，承受全部真傷。<br>AP大於敵方SP<strong>10點</strong>(含)以上時，為能量傳遞不完全、算過穿、半傷。<br>AP等於或低於SP時子彈被擋下，只計鈍擊傷害。<br>穿透一層護甲後，當前AP減去該層SP；每穿透一層無護甲物體（如人體），AP -1。</p><h3 id="md-刃器與鈍器">刃器與鈍器</h3><ul><li>刃器對硬甲AP為0～1；對軟甲，揮擊AP為傷害1/4，刺擊AP為傷害2倍（刺擊傷害為揮擊的一半）。穿透後，揮擊傷害被護甲抵消一倍SP，刺擊不受影響。</li><li>鈍器只造成鈍擊傷害，AP為0；鈍擊傷害被護甲抵銷一倍SP後，直接作用於目標，不是完全擋下。帶尖刺鈍器有實際AP，僅為傷害1/4，刺擊亦同。</li></ul><h3 id="md-軟甲-硬甲與多層護甲">軟甲、硬甲與多層護甲</h3><p>軟甲主要由纖維製作，硬甲主要由金屬或複合材料製作。<br>軟護甲每吸收3傷害使目標受1點鈍擊傷害；硬護甲每吸收4傷害使目標受1點鈍擊傷害。鎖子甲計算銳器傷害時視為硬甲，計算鈍擊傷害時視為無護甲。</p><p>除EV影響外，一個部位最多裝備3層護甲，且最多1層硬甲。第二層護甲額外EV懲罰1點，第三層額外EV懲罰2點。<br>受擊時子彈／刀刃逐層挑戰命中部位護甲。<br>人形穿護甲且子彈命中並穿透時，傷害為擊中前AP，而非穿透後AP。</p><h3 id="md-逐級破甲">逐級破甲</h3><p>同一部位每次受到超過SP值3/4的AP，該部位護甲失去1點SDP。<br>每被穿透5點AP再額外失去1點SDP。<br>鈍器攻擊硬甲且傷害超過硬甲SP時，護甲SDP也減1。</p><h3 id="md-常用掩體">常用掩體</h3><p>以下以SP/SDP表示，SDP為物品耐久度。</p><div class="table-wrap"><table><thead><tr><th>掩體</th><th>SP/SDP</th></tr></thead><tbody><tr><td>實木牆</td><td>12/30每公尺</td></tr><tr><td>水泥牆</td><td>25/75每公尺</td></tr><tr><td>薄牆</td><td>6/18</td></tr><tr><td>土牆</td><td>15/45</td></tr><tr><td>木板</td><td>2/6</td></tr><tr><td>樹桿</td><td>40/30</td></tr></tbody></table></div></div></details><details class="fold-section"><summary><h2 id="md-遠程一般攻擊">遠程一般攻擊</h2></summary><div class="fold-body"><h3 id="md-攻擊與目標切換">攻擊與目標切換</h3><p>攻擊分遠程與近戰。<br>切換目標時（壓制與範圍武器除外），只能選人物左右各45度角內的目標作為下一對象，且先攻對抗與命中檢定結果 <strong>-1</strong>。</p><p>射擊最高射速為正常射速。除非切換目標或停止射擊，每回合只執行一次命中檢定；之後依後座力與1D12偏向檢定決定其餘子彈落點。</p><p>命中判定使用 <strong>1D10＋加減值</strong>（武器性能、射擊技能、其他效果），由射擊者直接指定部位：頭、胸、腹、左／右手臂、左／右大腿、左／右小腿；<br>無部位減值，可具體至單點，並以命中判定對抗命中難度。</p><div class="table-wrap"><table><thead><tr><th>距離</th><th>難度</th><th>距離條件與效果</th></tr></thead><tbody><tr><td>至近</td><td>10</td><td>攻擊距離在1m以外且武器射程1%內；傷害取滿（仍計算過穿）。</td></tr><tr><td>近距離</td><td>15</td><td>攻擊距離在武器射程1/4內。</td></tr><tr><td>中距離</td><td>20</td><td>攻擊距離為武器射程1/2。</td></tr><tr><td>遠距離</td><td>25</td><td>攻擊距離等於武器射程。</td></tr><tr><td>極遠距離</td><td>30</td><td>攻擊距離為武器射程兩倍。</td></tr></tbody></table></div><h3 id="md-未命中偏移與連續射擊">未命中偏移與連續射擊</h3><p>未命中時做偏移檢定：1D12按鐘錶盤面決定子彈偏向。<br>偏移量為「（難度－命中檢定結果）×難度×1/5」，單位公分。<br>即使擲骰時不能保證命中，偏移檢定仍可能落在目標上；瞄準軀幹容錯率最高。玩家可據此考慮槍法等級、武器準度與瞄準次數。</p><p>同次攻擊對同一目標射擊一槍以上時，以前一槍落點為起點做後座力檢定：偏移量為「後座力×難度×1/5」公分，1D12按鐘錶盤面定方向，依序列出後續子彈落點，再計算目標中彈數。</p><h3 id="md-貼身射擊-雙持與對射">貼身射擊、雙持與對射</h3><ul><li>槍口與目標距離不到一公尺時，以近戰規則取代遠程攻擊規則。</li><li>雙持射擊（單動模式左輪除外）時，兩把武器射速分別計算。例如左手射速4/7、右手5/9，則一回合左手可射4次、右手5次；後座力互相累加。</li><li>對射由先攻對決決定誰先開槍。若結果相差小於等於5，敗者可在對方攻擊完成一半（至少射擊一發）後反擊。</li><li>槍枝普通攻擊只能靠回合開始時宣告的閃避躲開；例如回合開始宣告探頭＋閃避且先攻對決成功，可躲過敵方同時射擊。臨時宣告閃避無效。</li></ul><h3 id="md-切換目標-重新瞄準與瞄準">切換目標、重新瞄準與瞄準</h3><p>要攻擊一個以上目標，須在回合開始宣告對不同目標各開幾槍。<br>切換目標會重新做命中檢定，每切換一次檢定結果累計 <strong>-1</strong>。<br>自動武器切換目標須犧牲射擊數，每切換一次犧牲一發。</p><p>重新瞄準規則同切換目標；速射時不得重新瞄準。</p><p>每次額外瞄準使攻擊被瞄準目標命中 <strong>+1</strong>，對同一個目標最高可疊加20次。瞄準需穩定姿勢、持槍者靜止且能清楚看見目標；每回合可疊3層，若同回合射擊只可疊1層。停止瞄準或切換目標後加成歸零。</p></div></details><details class="fold-section"><summary><h2 id="md-槍械大成功-大失敗與故障">槍械大成功、大失敗與故障</h2></summary><div class="fold-body"><h3 id="md-大成功">大成功</h3><p>擲骰結果為10時大成功，額外獲得1d10加值。<br>若為攻擊時發生，再擲1d10，擲出9或10為特大成功。若特大成功，那麼參考以下表格：</p><div class="table-wrap"><table><thead><tr><th>擲骰或選擇</th><th>特大成功效果</th></tr></thead><tbody><tr><td>1</td><td>武器獲得雙倍傷害。</td></tr><tr><td>2</td><td>武器傷害視為零距離的最大傷害。</td></tr><tr><td>3</td><td>武器後座力減半。</td></tr><tr><td>4</td><td>命中護甲弱點，SP視為1/4。</td></tr><tr><td>5</td><td>武器因穿透、跳彈同時擊中兩個目標，第二個目標受到一半傷害。</td></tr><tr><td>6</td><td>武器引燃或引爆目標身上可燃物（目標須有此類物品）。</td></tr><tr><td>7</td><td>衝擊卸除對方武器。</td></tr><tr><td>8</td><td>血、破片等進入目標眼部，造成失明1回合。</td></tr><tr><td>9</td><td>武器衝擊力特別高，對方昏厥檢定-2。</td></tr><tr><td>10</td><td>武器將目標擊倒。</td></tr></tbody></table></div><h3 id="md-大失敗與技能檢定">大失敗與技能檢定</h3><p>擲骰結果為1時大失敗，再擲1d10做技能檢定；若結果能達成目標，則將擲骰結果視為1。<br>意味著：能力越高越不容易特大失敗；屬性＋技能已高於難度時不會失敗。</p><div class="table-wrap"><table><thead><tr><th>領域</th><th>1D10結果與效果</th></tr></thead><tbody><tr><td>反射：冷兵器戰鬥</td><td>1–4：搞砸；5：武器掉地；6：武器擊中無關緊要的東西；7：武器卡在其他東西上，以1D6決定拔出需幾回合；8：傷到自己，投骰判定受傷位置；9–10：傷到隊友。</td></tr><tr><td>反射：運動</td><td>1–4：搞砸、出糗；5–7：重大失誤，受1點小傷害（扭傷、摔倒或磕碰），做昏厥豁免；8–10：肢體動作因摔倒或拉傷肌肉受1D6傷害，做昏厥豁免且調整值-1。</td></tr><tr><td>技術：修理、製作</td><td>1–4：裝不回去；5–7：工具掉落或夾鉗丟失並使正在做的東西更糟，任務難度+5，再來過；8–10：正在修理或製作的東西變得無法修理。</td></tr><tr><td>同理心：勸說、欺騙、引誘</td><td>1–4：對方不理睬；5–6：未說服，對方不理會接下來說辭（下次同理心投骰-4）；7–10：對方明確、暴力反對，投1D10，結果1–4時會來打你。</td></tr><tr><td>智力：想辦法、觀察、獲取線索</td><td>1–4：不知道如何入手，也不知道發生什麼；5–7：不知道發生什麼且不知道如何處理，做勸說檢定、調整值-2，查看他人是否注意到你有多蠢；8–10：對目標完全找不著北，所有人都知道。</td></tr></tbody></table></div><h3 id="md-槍況與故障">槍況與故障</h3><p>射擊槍械大失敗即發生故障。槍況代表槍的完好程度，滿槍況10（不會故障）；每少1點，大失敗判定增加1點。<br>例如槍況8時擲出2也會故障。<br>每場戰鬥槍況-1；其他環境因素也可能降低槍況，可靠性高的槍較能抵抗環境因素。</p><div class="table-wrap"><table><thead><tr><th>可靠性</th><th>槍況上限</th></tr></thead><tbody><tr><td>U</td><td>8</td></tr><tr><td>S</td><td>9</td></tr><tr><td>V</td><td>10</td></tr></tbody></table></div><p>使用槍枝清潔用具並消耗一瓶WD-40清槍，可恢復至槍況上限。槍況歸零時，須找工匠使用維修工具組、WD-40和五金零件修復。</p><p>射擊大失敗後擲1D10決定故障等級：</p><div class="table-wrap"><table><thead><tr><th>1D10</th><th>故障結果及處理</th></tr></thead><tbody><tr><td>1–4</td><td>子彈成功擊發，但下一發上彈失敗；手動重新上膛可排除的小故障。用該回合剩餘戰鬥動作排除；手動槍械只需一個附贈動作，轉輪槍械犧牲一次射擊排除；單發槍械沒有此故障。</td></tr><tr><td>5–6</td><td>子彈啞火；用該回合剩餘戰鬥動作排除。手動槍械只需一個附贈動作；轉輪槍械犧牲一次射擊排除。</td></tr><tr><td>7–8</td><td>子彈成功擊發，但下一發上彈失敗，不能只靠重新上膛排除，需1D6回合。轉輪槍械視為子彈彈頭因後座力從彈殼彈出、卡住轉輪，視為結構損壞。</td></tr><tr><td>9</td><td>結構損壞，戰鬥結束後才能維修，難度15。</td></tr><tr><td>10</td><td>膛炸；持槍者受1D6傷害，平均分攤於頭部與手臂。</td></tr></tbody></table></div></div></details><details class="fold-section"><summary><h2 id="md-火力壓制與其他戰鬥規則">火力壓制與其他戰鬥規則</h2></summary><div class="fold-body"><h3 id="md-火力壓制">火力壓制</h3><p>射擊者決定射擊數（最高為武器循環射速），指定攻擊射程內一個區域（公尺）。區域內及通過區域的目標做找掩護檢定：</p><blockquote><p><strong>找掩護檢定</strong>＝反射＋幸運＋1D10；難度＝攻擊者射擊技能＋（發射子彈數／範圍）</p></blockquote><p>成功者不會中槍，但會被迫趴下或躲進掩體。失敗者以「（總子彈數／6）×1D6」決定受傷次數，小數點無條件進位。存活後可嘗試還擊，方法與難度同找掩護檢定；失敗同樣受傷。</p><div class="table-wrap"><table><thead><tr><th>視線／掩體狀況</th><th>難度調整</th></tr></thead><tbody><tr><td>被攻擊者因背景而輪廓清晰</td><td>+2</td></tr><tr><td>被攻擊者蹲姿</td><td>-1</td></tr><tr><td>目標僅露出一個部位</td><td>-4</td></tr><tr><td>目標露出半身</td><td>-2</td></tr><tr><td>攻擊者失明</td><td>-5</td></tr></tbody></table></div><p>每次受傷以1D6決定部位：1頭、2軀幹、3左臂、4右臂、5左腿、6右腿；傷害同子彈傷害。若有其他角色執行衝突動作（如對射或被第三人攻擊），須先攻對決。<br>可一次宣告連續數回合壓制；每回合受攻擊者都要重新找掩護，除非在對方無法擊穿的掩體內。<br>第一回合後的連續壓制絕對優先，直到因裝填、故障、受攻擊等中斷，才重新記數。<br>壓制時不能執行走動與說話以外的附贈動作。單動模式左輪壓制超過2發時，須空出另一隻手。</p><p>放火掃射是低角度掃射，屬火力壓制，但只命中腿部，適合對付下半身防禦較低的一般步兵。</p><h3 id="md-速射與警戒區">速射與警戒區</h3><p>速射僅採指向射擊，以命中 <strong>-3</strong> 且不享有瞄具加成為代價，換取先攻 <strong>+2</strong>，並可用最高射速射擊。火力壓制不能結合速射。單動模式左輪速射超過1發時，須空出另一隻手。</p><p>警戒區是主動動作。花一回合架設後，下回合攻擊區域內目標先攻+2，區域外目標先攻-2；解除警戒區不耗動作。</p><h3 id="md-複雜動作-士氣與找掩護">複雜動作、士氣與找掩護</h3><p>戰鬥中由GM判斷角色動作是否太複雜。需要冷靜或複雜思考的動作，須通過「1d10＋冷靜大於GM指定的15+」檢定，否則只能做一般普通動作。</p><p>負傷、中埋伏、數量劣勢或身處受損載具時，須做1d10＋冷靜檢定；失敗優先找掩護，大失敗逃跑。<br>小隊成員編制內且看得到／聯絡得到隊長時，隊長領導力技能疊加於所有隊員。</p><p>有戰鬥經驗的角色戰鬥開始時會找掩護或趴下；其他角色做1d10＋冷靜，難度13+。失敗則原地搞清狀況或射擊回去。<br>講求擬真時，被火力壓制者若要進入敵人攻擊範圍，可要求難度15+的1d10＋冷靜＋戰鬥感知檢定，成功才可進入。<br>面對大型載具須通過難度15+的冷靜＋1d10檢定，才能挺身面對。</p></div></details><details class="fold-section"><summary><h2 id="md-特殊遠距武器">特殊遠距武器</h2></summary><div class="fold-body"><h3 id="md-霰彈與獨頭彈">霰彈與獨頭彈</h3><p>含多顆彈丸的霰彈（鹿彈、火雞彈、龍之吐息）擊發後散布，形成面狀命中範圍：極近、近、中、遠分別 <strong>15cm、30cm、60cm、120cm</strong>。每顆彈丸對生物造成2點傷害、對機械造成3/4傷害；霰彈AP每10公尺衰退1。獨頭彈含單顆彈頭、無散布，如一般子彈；射程為一般射程4倍，AP每40公尺衰退1。本網站所有霰彈槍有效射程均指發射鹿彈射程。數據見採購書。</p><h3 id="md-飛鏢與針槍-弓與弩">飛鏢與針槍、弓與弩</h3><p>飛鏢與針槍可裝載藥物或毒物；命中造成1點傷害並施加藥物。</p><p>弓矢、弩箭與投擲武器可由搏擊／近戰技能或武術（+揮擊加值）丟出，或由弓術技能發射。<br>弓以體型為基礎攻擊射程；每個體型級數射程20公尺（可靠命中中型目標的射程）。<br>命中與落點判定同槍枝射擊，以弓術取代射擊技能。<br>體型級數是拉開弓／固定弩所需體型要求，並用於參照體型近戰修正的傷害加值<br>武器體型級數固定，由弦張力決定，不因使用者體型更大而增加加值。<br>例：普通短弓，級數3。意味著需要體型3(含)以上才能正常使用，且當體型達到6時具有最大射程(120公尺)</p><div class="table-wrap"><table><thead><tr><th>弓種</th><th>體型級數上限</th><th>每級射程</th></tr></thead><tbody><tr><td>短弓</td><td>6</td><td>20公尺</td></tr><tr><td>長弓</td><td>10</td><td>20公尺</td></tr><tr><td>大／小反曲弓</td><td>同長／短弓</td><td>30公尺</td></tr></tbody></table></div><p>十字弓／弩使用弓術；手弩可用手槍技能取半發射，其他較大弩可用步槍技能取半發射。<br>體型級數≥7的弩通常有蹬狀零件協助固定，通常需要用腳踩住來輔助上弦；<br>級數≥8通常使用輪軸絞盤協助固定，需要踩住的同時，雙手使用絞盤才能上弦。裝填弩需「2＋超過5的每2點體型級數（向上取整）」回合；例如級數8需4回合固定。</p><div class="table-wrap"><table><thead><tr><th>弩種</th><th>體型級數上限</th></tr></thead><tbody><tr><td>手弩</td><td>5</td></tr><tr><td>中、重型弩</td><td>10</td></tr></tbody></table></div><h4 id="md-箭矢與弩矢傷害">箭矢與弩矢傷害</h4><div class="table-wrap"><table><thead><tr><th>箭矢／弩矢大小</th><th>傷害</th><th>AP：對軟甲；對硬甲</th></tr></thead><tbody><tr><td>短弓／小反曲弓</td><td>3＋體型近戰修正</td><td>傷害+1；傷害×1/2</td></tr><tr><td>長弓／大反曲弓</td><td>6＋體型近戰修正</td><td>同上</td></tr><tr><td>手弩</td><td>4</td><td>同上</td></tr><tr><td>中型弩</td><td>6</td><td>同上</td></tr><tr><td>重型弩</td><td>9</td><td>同上</td></tr></tbody></table></div><p>不同箭頭影響傷害，來源範例如下：</p><div class="table-wrap"><table><thead><tr><th>箭頭</th><th>效果</th></tr></thead><tbody><tr><td>寬頭</td><td>護甲視為1.2倍，傷害1.2倍且難以拔出，射程-30%。拔出寬頭箭造成1傷害；難度6急救檢定可避免額外傷害。</td></tr><tr><td>有毒</td><td>傷害+2，並做難度20體型檢定；每失敗一點中毒1小時，每小時受3點傷害(作用於軀幹)。</td></tr><tr><td>加固</td><td>AP1.5。</td></tr><tr><td>爆炸</td><td>+炸藥爆炸傷害。</td></tr><tr><td>燃燒</td><td>額外1D3傷害，4回合。</td></tr><tr><td>鈍箭頭</td><td>只造成鈍擊傷害和昏厥。</td></tr></tbody></table></div><p>沒命中的箭矢有一半機率損壞；箭矢AP每50公尺減1。</p><h3 id="md-榴彈-手榴彈與槍榴彈">榴彈、手榴彈與槍榴彈</h3><p>榴彈有破片、暈眩、閃光、音爆、震撼、氣體等種類，可用延時引信、拌線鉤或無線引爆。</p><p>投擲距離表適用標準1kg、棒球大小物體（手榴彈約500g）；每增加1kg，投擲距離上限降一級。每點力量特技另增加2m。</p><div class="table-wrap"><table><thead><tr><th>體型</th><th>投擲距離</th></tr></thead><tbody><tr><td>1–2</td><td>20m</td></tr><tr><td>3–4</td><td>30m</td></tr><tr><td>5–6</td><td>40m</td></tr><tr><td>7–8</td><td>60m</td></tr><tr><td>9–10</td><td>80m</td></tr><tr><td>11–12</td><td>100m</td></tr><tr><td>13–14</td><td>120m</td></tr></tbody></table></div><p>投擲手榴彈依投擲距離與力量特技求最大射程，分至近、近、中、遠，難度分別5、10、15、20；</p><blockquote><p>命中檢定為田徑＋反射＋1D10。</p></blockquote><p>近距及以內，每低於難度1點落點偏離目標0.5公尺；中距每低1點偏1公尺；遠距偏離量除以2。1D12按鐘錶盤面決定偏向。</p><p>手榴彈每回合只能投一個。使用需手動點火的爆裂物（含燃燒瓶），點火（需雙手）與投擲各需一回合。普通手榴彈拉插銷可與取出或投擲合併，可用工具代替另一隻手；單手即可投擲。<br>超過一顆手榴彈以膠帶纏在一起為集束手榴彈，射程與顆數成反比；爆炸時破片類傷害疊加、炸藥類重量疊加，燃燒與特殊效果不疊加。</p><h4 id="md-破片-反制與氣體">破片、反制與氣體</h4><p>破片直擊或至近距離受全部傷害骰傷害；離爆炸點每1公尺少1顆傷害骰。<br>部位判定時，每顆傷害骰各以D6判定部位。<br>破片對軟甲AP為全部傷害骰子數、對硬甲AP為1/3骰子數。<br>受傷部位護甲未被穿透時只受鈍擊傷害，因此實際傷害減少；未穿透時，護甲可擋下來自另一側的所有破片。<br>人形與機器人有1/2破片傷害減免。</p><p>投擲爆裂物的攻擊不能閃避；但可在引爆前臨時宣告移動遠離爆炸、臥倒減半傷害、投擲回去，或以沙包／背包蓋住（冷靜＋反射，難度20）。也可臨時宣告拔短武對射，或持霰彈槍嘗試擊落手榴彈，方式同擊落無人機。</p><p>氣體榴彈引爆後，落點周圍3公尺立即受氣體效果。<br>引爆後三回合，擲1D12決定方向，氣體沿方向擴散1公尺（或是另述的氣體範圍），兩點一線的3公尺範圍內都受氣體效果。<br>氣體範圍時間以投擲物敘述為準。受效果時做體型豁免，成功效果減半。具體效果與對抗難度以榴彈敘述為準，下表供參考：</p><div class="table-wrap"><table><thead><tr><th>藥物與毒物種類</th><th>效果名</th><th>傷害／效果</th></tr></thead><tbody><tr><td>致幻劑</td><td>混亂</td><td>-4智力</td></tr><tr><td>暈眩劑</td><td>噁心</td><td>-4反射</td></tr><tr><td>安眠藥</td><td>睡著</td><td>--</td></tr><tr><td>有毒物質</td><td>中毒</td><td>6 (作用於軀幹)</td></tr><tr><td>麻醉藥粉</td><td>倦怠</td><td>所有屬性值-2</td></tr></tbody></table></div><h3 id="md-火焰噴射器-地雷與火箭武器">火焰噴射器、地雷與火箭武器</h3><blockquote><p>下列內容供參考用，效果以道具的具體敘述或GM解釋為準</p></blockquote><p>火焰噴射器使用時決定起點與終點，沿落點連線；每回合消耗，點燃線上所有物品。命中檢定只以1D10判定是否大成功或大失敗。<br>硬式護甲正常作用；軟式護甲至少15點SP才有防護效果，且每次被噴射器命中-2點SP。<br>小型火焰噴射器(燃料與武器為一體)用步槍技能，傷害1D3、持續4回合；<br>正式火焰噴射器(外接燃料罐)用重武器技能操作，傷害1D10、持續4回合。<br>繼續對目標噴射，每回合疊加5點傷害。</p><p>地雷分一般地雷與闊劍地雷。<br>一般地雷由壓力觸發；一般磁力金屬探測器有7/10機率找到地雷。<br>反人員闊劍地雷由拌線、計時或遙控引爆，破片範圍有指向性：正面殺傷範圍為正面50度、範圍250公尺的主殺傷區；正面180度扣除50度殺傷區為流彈區；背面180度、16公尺為主殺傷區，100公尺為1d6流彈破片區。</p><p>榴彈與槍榴彈由發射器按槍枝規則發射，命中同槍枝；失準時偏移距離為10倍。發射現代榴彈時，射手在爆炸半徑內，彈頭不會爆炸。手榴彈通常手投，少數榴彈發射器也能發射。</p><p>火箭推進榴彈（RPG）通常用重型武器技能，比導彈容易取得。<br>發射有30度、5m、傷害3D6的尾焰。<br>命中同槍枝；失準偏移距離為25倍。<br>射手在爆炸半徑內時彈頭不會爆炸。</p><p>無後座力炮通常用重型武器技能，比導彈容易取得，命中比RPG高；發射有30度、15m、傷害8D6尾焰。命中同槍枝；失準偏移距離為原始的25倍。</p><p>導彈和火箭彈可被肉眼捕捉，因此可以閃避。對載具射擊時，命中直接對抗駕駛操縱技術；直接對人射擊時對抗閃避，但不等於躲過爆破範圍。</p><h3 id="md-炸藥與爆炸物">炸藥與爆炸物</h3><p>來源說明原有爆裂物與傷害範圍表，但改用UN爆破傷害計算機列出常用爆裂物和不同重量影響範圍（半徑)<br><a href="https://unsaferguard.org/un-saferguard/b" target="_blank" rel="noopener">https://unsaferguard.org/un-saferguard/b</a>last-damage-estimation<br>矽藻土炸藥：TNT當量相當於Tetrytol。</p><p>致死範圍傷害20、肺部受傷範圍10點、耳膜破裂範圍5點。爆破視為鈍擊傷害；無特別描述時爆破AP為傷害的兩倍。<br>通過難度20的爆破檢定可塑形炸藥：範圍由圓形減為120度，破壞距離（半徑）變為雙倍。</p><p>燃燒瓶由布料、空瓶與燃油組成；每公升汽油覆蓋2m範圍（一般酒瓶1公升），造成持續1D10傷害4回合，不需擲部位命中。</p><p>使用炸藥時，未受訓者(爆破技能0)檢定失敗即為大失敗，再擲D10，8～10時炸藥在面前爆炸；未受訓檢定擲到1也代表直接爆炸。受過訓者大失敗後再擲到8～10才爆炸。</p><div class="table-wrap"><table><thead><tr><th>炸藥規則／用途</th><th>難度或結果</th></tr></thead><tbody><tr><td>使用榴彈破壞結構</td><td>20</td></tr><tr><td>用炸藥當作／製作投擲物</td><td>10</td></tr><tr><td>設置炸藥（至少需3分鐘，因為要挖洞）</td><td>15</td></tr><tr><td>減少1/3衝擊波範圍</td><td>20</td></tr><tr><td>增加一倍衝擊波範圍</td><td>20</td></tr><tr><td>為炸藥塑形</td><td>30</td></tr><tr><td>判斷結構弱點：三倍傷害</td><td>30</td></tr><tr><td>判斷結構弱點：雙倍傷害</td><td>20</td></tr><tr><td>判斷結構弱點：一倍傷害</td><td>失敗</td></tr><tr><td>判斷結構弱點：三分之一傷害</td><td>大失敗</td></tr><tr><td>製作硝化甘油（實驗室）</td><td>15</td></tr><tr><td>製作黑火藥</td><td>15</td></tr></tbody></table></div><h3 id="md-人群中射擊與重新裝填">人群中射擊與重新裝填</h3><p>在人群中射擊須做幸運豁免，調整值如下：</p><div class="table-wrap"><table><thead><tr><th>人群大小</th><th>幸運豁免調整值</th></tr></thead><tbody><tr><td>1–5</td><td>-1</td></tr><tr><td>6–10</td><td>-2</td></tr><tr><td>11–15</td><td>-3</td></tr><tr><td>16–25</td><td>-4</td></tr><tr><td>26–50</td><td>-5</td></tr><tr><td>51–100</td><td>-6</td></tr><tr><td>101–200</td><td>-8</td></tr></tbody></table></div><p>即使不在人群中也要小心流彈傷人。</p><p>重新裝填：<br>可更換彈匣的武器：換彈時先記下原本彈匣內剩下多少子彈，再換上彈匣袋內的其他彈匣<br>不可更換彈匣的武器：直接將彈匣袋內有的子彈塞入武器即可。<br>若其他彈匣不在彈匣袋或可快速拔取的空間，換彈回合數+1。</p></div></details></article><div class="reader-controls"><button class="control-btn" id="prev-btn">← 上一章</button><button class="control-btn" id="home-btn">回學習路徑</button><button class="control-btn primary" id="next-btn">下一章 →</button></div><details class="edit-area" id="edit-area" open=""><summary>EDIT SOURCE / 編輯本章 Markdown 原稿</summary><p>可直接修改本章文字、標題或表格；按「更新預覽」檢視，確認後按「匯出新版 HTML」下載自包含的新檔。請保留 Markdown 格式與其他章節的內容資料區。</p><label class="simple-note" for="chapter-title-editor">章節名稱</label><input id="chapter-title-editor" style="display:block;width:100%;margin:6px 0 10px;background:#0b1113;color:var(--ink);border:1px solid #344245;padding:10px" type="text"><label class="simple-note" for="chapter-desc-editor">簡介</label><input id="chapter-desc-editor" style="display:block;width:100%;margin:6px 0 10px;background:#0b1113;color:var(--ink);border:1px solid #344245;padding:10px" type="text"><label class="simple-note" for="chapter-scope-editor">規則分類</label><select id="chapter-scope-editor" style="display:block;width:100%;margin:6px 0 10px;background:#0b1113;color:var(--ink);border:1px solid #344245;padding:10px"><option value="CORE">核心規則</option><option value="OPTIONAL">可選規則</option></select><label class="simple-note" for="chapter-scope-label-editor">分類標記文字</label><input id="chapter-scope-label-editor" style="display:block;width:100%;margin:6px 0 10px;background:#0b1113;color:var(--ink);border:1px solid #344245;padding:10px" type="text"><label class="simple-note" for="chapter-level-editor">程度標記</label><input id="chapter-level-editor" style="display:block;width:100%;margin:6px 0 10px;background:#0b1113;color:var(--ink);border:1px solid #344245;padding:10px" type="text"><label class="simple-note" for="chapter-editor">章節內容（Markdown）</label><textarea id="chapter-editor" spellcheck="false" style="height: 265px;"></textarea><div class="edit-actions"><button class="control-btn primary" id="apply-edit">儲存章節變更</button><button class="control-btn" id="download-html">匯出新版 HTML</button><button class="control-btn" id="delete-chapter" style="border-color:#754747;color:#e69b8e">刪除此章</button></div></details></section>
+</main>
+<aside class="panel rightbar"><div class="panel-head">PAGE DATA / 頁面資訊</div><section class="right-section"><h3 id="right-title">CHAPTER 07 / PAGE INDEX</h3><nav class="toc" id="toc"><a href="#md-章節導覽與回合快速流程" style="padding-left:8px" class="">章節導覽與回合快速流程</a><a href="#md-快速查表" style="padding-left:8px" class="">快速查表</a><a href="#md-回合-行動與先攻" style="padding-left:8px" class="">回合、行動與先攻</a><a href="#md-回合與行動額度" style="padding-left:18px" class="">回合與行動額度</a><a href="#md-戰鬥動作與附贈動作" style="padding-left:18px" class="current">戰鬥動作與附贈動作</a><a href="#md-先攻對抗" style="padding-left:18px">先攻對抗</a><a href="#md-索敵與索敵狀態" style="padding-left:18px">索敵與索敵狀態</a><a href="#md-拔取武器" style="padding-left:18px">拔取武器</a><a href="#md-伏擊與背刺" style="padding-left:18px">伏擊與背刺</a><a href="#md-護甲-ap與掩體" style="padding-left:8px">護甲、AP與掩體</a><a href="#md-護甲與穿透" style="padding-left:18px">護甲與穿透</a><a href="#md-刃器與鈍器" style="padding-left:18px">刃器與鈍器</a><a href="#md-軟甲-硬甲與多層護甲" style="padding-left:18px">軟甲、硬甲與多層護甲</a><a href="#md-逐級破甲" style="padding-left:18px">逐級破甲</a><a href="#md-常用掩體" style="padding-left:18px">常用掩體</a><a href="#md-遠程一般攻擊" style="padding-left:8px">遠程一般攻擊</a><a href="#md-攻擊與目標切換" style="padding-left:18px">攻擊與目標切換</a><a href="#md-未命中偏移與連續射擊" style="padding-left:18px">未命中偏移與連續射擊</a><a href="#md-貼身射擊-雙持與對射" style="padding-left:18px">貼身射擊、雙持與對射</a><a href="#md-切換目標-重新瞄準與瞄準" style="padding-left:18px">切換目標、重新瞄準與瞄準</a><a href="#md-槍械大成功-大失敗與故障" style="padding-left:8px">槍械大成功、大失敗與故障</a><a href="#md-大成功" style="padding-left:18px">大成功</a><a href="#md-大失敗與技能檢定" style="padding-left:18px">大失敗與技能檢定</a><a href="#md-槍況與故障" style="padding-left:18px">槍況與故障</a><a href="#md-火力壓制與其他戰鬥規則" style="padding-left:8px">火力壓制與其他戰鬥規則</a><a href="#md-火力壓制" style="padding-left:18px">火力壓制</a><a href="#md-速射與警戒區" style="padding-left:18px">速射與警戒區</a><a href="#md-複雜動作-士氣與找掩護" style="padding-left:18px">複雜動作、士氣與找掩護</a><a href="#md-特殊遠距武器" style="padding-left:8px">特殊遠距武器</a><a href="#md-霰彈與獨頭彈" style="padding-left:18px">霰彈與獨頭彈</a><a href="#md-飛鏢與針槍-弓與弩" style="padding-left:18px">飛鏢與針槍、弓與弩</a><a href="#md-箭矢與弩矢傷害" style="padding-left:28px">箭矢與弩矢傷害</a><a href="#md-榴彈-手榴彈與槍榴彈" style="padding-left:18px">榴彈、手榴彈與槍榴彈</a><a href="#md-破片-反制與氣體" style="padding-left:28px">破片、反制與氣體</a><a href="#md-火焰噴射器-地雷與火箭武器" style="padding-left:18px">火焰噴射器、地雷與火箭武器</a><a href="#md-炸藥與爆炸物" style="padding-left:18px">炸藥與爆炸物</a><a href="#md-人群中射擊與重新裝填" style="padding-left:18px">人群中射擊與重新裝填</a></nav></section><section class="right-section"><h3>CONTENT STATUS</h3><div class="meta-grid"><div class="meta-card"><small>RULE SCOPE</small><b>CORE</b></div><div class="meta-card"><small>CHAPTERS</small><b>01—08</b></div><div class="meta-card"><small>EDIT MODE</small><b>LOCAL</b></div><div class="meta-card"><small>NETWORK</small><b>NOT USED</b></div></div></section><section class="right-section"><h3>USE / 使用方式</h3><p class="simple-note">下載或複製本 HTML 檔，即可用瀏覽器離線開啟。編輯章節原稿後可匯出一份新版檔案。</p></section></aside></div>
+<footer class="footer"><span>2053 FIELD MANUAL · OFFLINE EDITION</span><span>來源：專案第0章及 1–11 號整理稿；支援本機新增章節</span></footer>
+<div id="content-data">
+<textarea aria-hidden="true" class="source-store" id="home-source-intro">歡迎來到史某雷特-2053版規則書
+本章將會簡介一些關於此系統的資訊，如果你是老玩家，可以直接前往下一章節。
+## 這是什麼類型的系統？
+&gt;這個系統最初來自於cyberpunk 2020的規則，經過了多人長期迭代修改後所延伸出來的新系統。因此，這個系統主軸在於**戰鬥與RP(角色扮演)**，並且以寫實、刺激、自由為主要特色。又因為後續開發者對於寫實性更為重視，因此得名史某雷特(simulator)。
+
+## 玩家、GM與規則的互動方式
+在這個系統中，規則始終是GM與玩家的參考內容，我們鼓勵GM與玩家發揮創造力遊玩。若你有任何瘋狂、特別的想法，問自己兩個問題：
+1. 物理上做得到嗎？
+2. 這夠有趣嗎？
+如果都成立，就大膽提出你的想法吧！
+
+&gt;GM：好，現在兩個警衛站在門口，他們似乎不想讓你們進去。
+&gt;綠毛(玩家)：我想要在旁邊展現我的酷炫breaking技巧，然後吸引他們的注意力。
+&gt;GM：好，那麼請你過一個表演的判定，同理心+表演+1D10，看你跳得如何。
+&gt;(成功)
+&gt;GM：你跳得太好了，他們完全被你的街舞迷住，沒人在意大門了。
+
+## 主要判定方式
+在本系統中，一般會使用十面骰(D10)作為絕大多數的判定工具。至於在戰鬥中，部分動作也會用到六面骰(D6)與十二面骰(D12)，因此在進行前建議先準備好相關工具。
+
+大多數的判定通常以屬性+技能+1D10作為數值，難度則由GM參考情況來決定。部分判定(如射擊)只採計技能本身，而不加入屬性值，在執行前可以聽聽GM的提示以確認自己該怎麼做。
+
+## 規則閱讀順序
+若你是剛加入的新玩家，照著順序閱讀前九章即可，後續可選內容由GM決定是否使用。以下簡單說說每章節具有的內容：
+1. 屬性值：說明創立角色時的核心要素，是構成一個角色的關鍵。
+2. 職業：確立角色的定位，職業的特殊能力通常會與屬性互相搭配。
+3. 技能：遊戲過程中會用到的各項能力。
+4. 角色背景：一些特質，創立角色時參考。
+5. 起始資金：薪水
+6. 武器與護甲：武器與服飾的搭配是創角的最後關鍵，正常與瘋狂往往只有一線之隔。
+7. 遠程戰鬥：系統的核心之一，涵蓋回合、行動、先攻、遠程攻擊與特殊武器。初次入門建議先閱讀最開頭的導覽與快查表。
+8. 近戰戰鬥：近戰攻防、武術、傷害、防禦與特殊動作；本章收錄目前討論版。
+9. 醫療：受傷後的處理方式，在創立角色時可以留心。
+10. 裝甲載具(可選)：當前開發者之一玩warthunder時想到的，因此較為寫實且對血壓不好。
+11. 飛行載具(可選)：有陸戰就需要空戰吧。此章相當複雜，建議GM認真閱讀並尋求輔助工具的幫助，新成員不需要看。
+12. 心情值與個人特質(可選)：描述角色心情、崩潰事件與特質擴充。
+
+## 其他輔助工具
+因為射擊命中、裝甲載具、飛機等各式規則在計算上十分複雜，所以我們已經開發了幾個其他網頁工具輔助GM計算，詳情請看資料夾中的輔助工具檔案。
+另外，強烈建議GM自行設計電子或實體地圖，增加代入感的同時也能輔助戰鬥計算。</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-attributes">每個角色都有9個屬性值，屬性值介於1~10之間（有可能因為其他調整而超過）。
+1為最差，10為最佳，5~6為一般。請依照「角色的天生能力」將總屬性點分配在9個屬性之間。
+玩家創角時任一值都要大於等於3，小於10。
+
+## 種族
+創角時，可以選擇人類或人形。人類就是我們，故不特別介紹。
+### 人形
+人形是由AI驅動，內部是合金骨架、電線、CPU、顯卡組成的仿生機器人。
+人形的特色有：
+1. 生命力頑強：子彈對人形與機器人的傷害是子彈的AP值，且不會因為過穿減傷。當人形穿有護甲且子彈命中並穿透該護甲，造成的傷害為擊中前的AP值，而非穿透後的AP值。受到霰彈及破片手榴彈攻擊時，所受傷害降低1/4。此外，除非傷害來自近戰或爆破攻擊，否則人形不會受鈍擊傷害
+2. 多數時候和人類共用規則：一樣會殘廢、昏厥和死亡，只是原理不同，恢復方式也不同。除了能量飲料外，藥物對人形是無效的。治療詳情請見醫療章節的"急救與治療"。
+3. 擅長技術技能：人形學習技術類技能主要是靠安裝新程式，升級只要50%經驗值。
+4. 需要砸錢升級反射/體型技能：升級反射/體型技能時，人形則需要額外消耗一份人形零件來讓硬體跟上軟體。
+5. 社會地位低，社交技巧低：人形的情感學習能力比較差(畢竟本質上就是有物理身體的LLM)，需要兩倍經驗值才能升級同理心技能。此外，多數人類歧視人形，視之為奴隸和財產，沒有人權，做出吃飯喝水之類的人類行為也容易惹來非議，與人類社交時難度較高。人們更容易接納機器人而不是陌生人形。
+6. 以電力維生：人形不用進食，但普通電池只能撐20小時，運轉狀態必須每天換電池或充電。用家用240V插頭充飽電要8小時，用專用充電樁只要15分鐘。同時，畢竟是電子產品，因此會受EMP影響，嘗試重新通電幾次就會重新開機了。
+
+創角構思時的小參考：
+&gt; 普通人形有著仿生皮與仿生肌肉形成的外觀，情感高度模仿人類(陽光燦爛到陰鬱厭世都有)，但更加服從。各種行業都會購買人形員工，通常是因為各種原因沒人想幹的行業、需要技術與精準的行業，還有照護和服務業。也有社交困難的客群會把人形培養成親密伴侶。三戰期間，人們也透過安裝戰術程式和實施訓練，讓自己的民用人形改造成為士兵。這種戰術改造在汙染區相當普遍。另外，雖然多數普通人形是設定為女性，但那只是市場偏好而已，男性人形也是有的，兩者除了外觀之外零件相通。
+&gt;工程人形(俗稱獨眼巨人)則更接近電影中生硬的機器人，缺乏自我意識與情感，行為就像魔鬼終結者的T-800。但他們一樣能有效偵測他人的情緒並做出適當回應，只是明顯不像人類，也沒有模仿人類的意圖。不過他們的核心規格與普通人形通用，改造不難，所以想要成為有著超粗曠合金外觀，但擁有小綿羊柔軟心靈的工程人形是可以的。
+&gt;無論你想當哪種人形，在分配屬性點時可以自由發揮，不存在特定人形一定要哪個數值高哪個數值低這種規則。你想要做個超擅長社交，工作是心理諮商的人形也可以，情感學習能力差不代表做不到，只是需要克服社會偏見，而這種成長曲線反而會讓冒險變得更加立體。
+&gt;如果想當人形駭客，請記得要讓PC自備筆電，人形可以連GPS，但沒辦法無線連網，除非你做好了隨時面對駭入的準備。
+&gt;還有一種人形叫「戰術人形」，外觀同普通人形，但專為特種作戰設計，稀有且無敵。但你不會是戰術人形，畢竟如果你是戰術人形的話，何必來汙染區跟輻射老鼠打滾呢？
+
+## 智力（INT）
+
+智力決定人物解決問題的能力，如處理難題、觀察事物和記憶資訊，幾乎所有職業都用得到高智力。
+
+## 反應（REF）
+
+反應是一項綜合值，不僅僅代表人物的基本靈巧度，還涵蓋了人物在駕駛、操控、格鬥和運動方面的表現。涉及到大量戰鬥的人物應該把這項屬性點高。
+
+## 冷靜（CL／COOL）
+
+冷靜是一項綜合值，代表人物對焦慮、恐懼、壓力、疼痛和酷刑的抵抗力。人物在身負傷痛時的鬥志強弱、火力交鋒時的作戰能力高低，皆取決於冷靜值。這一屬性還用於決定你在他人眼中情緒有多穩定，以及意志多堅定。
+
+## 技術力（TECH）
+
+技術力是一項綜合值，表示人物對硬件和其他科技類的東西的掌控程度。使用和修理科技物件的能力在安裝、修理和使用不熟悉的技術時極為重要。
+
+## 運氣（LK）
+
+運氣是無形的，能讓事件朝著對你有利的方向發展。人物的運氣決定每局遊戲裡，當關鍵事件發生時有多少點數可用於影響事件結果。每段場景結束時會恢復。
+
+使用方法：
+1.值骰前聲明要使用多少點運氣，直接作為加值在骰子結果上 
+2.使用1點運氣避免大失敗 
+3.一口氣全部使用則自動成功。
+
+## 吸引力（ATTR）
+
+吸引力決定你的長相。光是長的好看還不夠——你必須做到每次舉手投足都賞心悅目。
+
+在魅惑技能上，大於6的每點ATTR會為檢定拿到+2加值(魅力10得到+8加值)。威嚇檢定上，小於5的每點ATTR會為檢定拿到+2加值(魅力1得到+8加值)
+
+## 行動力（MA）
+
+行動力是一項綜合值，表示你的人物能跑多快（戰鬥時這點很重要）。行動力越高，每輪可移動距離就越遠。
+
+跑：決定你的人物在戰鬥中每輪行動時可移動多少公尺。奔跑時可依每點行動力前進1公尺(如行動力7則能跑7公尺)，但不能執行複雜而仰賴精密度的動作(如瞄準、裝填或吃藥)；走路時只能依每點行動力前進0.5公尺(如行動力4只能走2公尺)，只能同時執行任何不須固定不動的動作(例如你不能邊走路邊修車，但可以邊走路邊吃藥)；匍匐前進只能依每點行動力前進0.25公尺。
+
+**跳**：決定你的人物能跳多遠（立定跳），用跑的距離/ 3算出，跳的高度則再減半。把這項數值填在角色紙的「跳」一欄裡。
+
+每點田徑技能增加跑、跳、舉的效果5%(MA6，田徑技能5級的角色一回合能跑6*1.25=7.5公尺)
+
+**攀爬**：普通田徑檢定成功則攀爬MA×0.5公尺，失敗則要通過普通力量特技檢定來避免掉落。沒有繩子的徒手攀爬距離減半，可能因為攀爬的材質和角度而有不同難度。
+
+**地形調整**：崎嶇（林地、沙灘），MA×1/2；非常崎嶇（雪地），MA×1/4
+
+**天氣調整**：大雨、大雪，MA×1/2；暴雪，MA×1/4
+
+**裝備調整**：攜帶長型武器和裝備並穿著重型護甲，MA×3/4
+
+## 同理心（EMP）
+
+這項數值表示你的人物和他人的關聯程度——魅力和同情心這類情感豐富程度。在人與人日漸疏離的社會，作為經受了未來衝擊的倖存者，保持“人性”的能力不再是白給的了。同理心在領導、勸說、引誘或感知各種隱含的情感方面非常重要。同理心也是衡量人物偏向人類還是冷血怪物的指標。
+
+## 體型（BOD/BT）
+
+人物的體型決定了力量、耐力和體質。體型決定人物能承受多少傷害、能舉起或攜帶多重的東西、能將東西投擲多遠、受到衝擊後的恢復時間、使用物理攻擊時能造成多少額外傷害。體型對所有類型的人物都是重要的屬性。另外，BT並不代表外表壯碩程度，請創角時自由發揮。
+
+你的人物最多可以攜帶體型×7 公斤的物品，最多可以搬動（標準為從地上提起至腰部高度）體型×15公斤的東西。
+
+### 體型調整值（BTM）
+
+人物遭到攻擊時，承受的傷害因人而異。比如要打倒終結者需要輸出的傷害要比打到一個宅男多得多。體型調整值體現了這種差異，這項屬性可以減輕人物受到的傷害。人物在戰鬥中受到的所有傷害，都會加上體型調整值計算。受到的傷害在加上體型調整值後若為負數視為0。
+
+在你的角色紙上找到體型調整值（BTM）一欄並填上。
+
+### 近戰修正
+
+你的體型也決定了近戰攻擊時的傷害加值，命中時請在總傷害上再加上近戰修正。
+
+每點力量特技技能增加負重、硬拉、投擲距離5%。
+
+|    體型 | 力量  | 體型受傷調整 | 近戰傷害調整 | 衝撞    | 投擲距離 |
+| ----: | --- | -----: | -----: | ----- | ---: |
+|   1-2 | 非常弱 |     -0 |     -1 | 1d6-2 |  20m |
+|   3-4 | 弱   |     -1 |      0 | 1d6   |  30m |
+|   5-6 | 平均  |     -2 |     +1 | 2d6   |  40m |
+|   7-8 | 強壯  |     -3 |     +2 | 2d6+1 |  60m |
+|  9-10 | 非常  |     -4 |     +3 | 2d6+2 |  80m |
+| 11-12 | 超人  |     -5 |     +4 | 3d6+4 | 100m |
+| 13-14 | 超人  |     -5 |     +5 | 3d6+6 | 120m |
+
+負重：10×BT公斤  
+硬拉：40×BT公斤
+
+### 耐力檢定
+
+耐力檢定：每「階段」結束時要做一次忍耐檢定，成功才能繼續。
+
+| 活動強度 | 階段長度 | 舉例 |
+|---|---|---|
+| 輕 | （BOD+忍耐技能級數）×2小時 | 開車、電腦辦公、走路、站崗 |
+| 中 | （BOD+忍耐技能級數）×10分鐘 | 勞動、慢跑、負重上限 |
+| 重 | （BOD+忍耐技能級數）×2回合 | 衝刺、硬拉極限 |
+超出第一階段的忍耐檢定難度為10，每再超出一階段，難度上升1並做檢定。
+
+### 調整值表
+
+| 例子 | 調整值 |
+|---|---:|
+| 不擅長(0點技能等級) | -3 |
+| 稍微擅長(1-3點技能等級) | 0 |
+| 普通擅長(3-5點技能等級) | +1 |
+| 非常擅長(6-8點技能等級) | +2 |
+| 專業(9-10點技能等級) | +3 |
+| 戰鬥中 | -1 |
+| 環境差(下雨、高溫、寒冷) | -2 |
+| 環境惡劣(暴雨、極端溫度、泥濘、凍結) | -4 |
+| 超出負重 | -4 |
+| 處於壓力下 | -3 |
+
+某些狀況下，可用冷靜取代體型做檢定，依照GM判斷。
+
+### 豁免檢定
+
+人物的豁免檢定難度等同(10-冷靜或體型值)。進行豁免檢定時，玩家要投擲1D10，結果要大於或等於難度才能成功豁免。在系統中有兩種類型的豁免檢定：
+
+#### 昏厥豁免（冷靜）
+
+當你的人物受到傷害，或吞下致暈的藥物時，你需要進行昏厥豁免的檢定。如果豁免失敗，你將直接無法戰鬥，等待下個回合繼續進行豁免檢定，直至豁免成功。每回合可以進行一次豁免檢定。
+
+#### 死亡豁免（體型）
+
+當你的人物受到致命傷害（或中了某些毒時），需要進行死亡豁免檢定。檢定失敗的話則死亡。
+
+在角色紙上找到相應的欄，將以上數值填進去。
+
+
+
+</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-careers">職業代表角色怎麼定位自己，影響得到的特殊能力(SA)效果。
+
+## 就業規則
+
+1. 只有一主職業 
+2. 副職業等級不能超過主職業 
+3. 不得超過三個職業，主職業要高第一副職業1級，第一副職業要高於第二副職業2級。
+4. 職業帶來的重疊效果不能疊加，取適合狀況或較高的。 
+5. 主副職業只差一級時可以轉換主職業，但原主職業降一級。
+6. 故事中取得新職業需要其獎勵技能至少4級，且花時間努力取得身分(GM判斷) 
+7. 特殊能力(SA)只有GM能提升，也就是說，通用增幅值(General IP)不能提升主職業等級。 
+8. 超過8等的發起人、運動員、學者不能兼職或當副業
+
+## 職業表
+
+#### 動物工作者(牛仔、牧民、訓獸師)
+
+你支配著所有動物，用棍棒與蘿蔔使所有動物臣服，被你訓練的動物對你害怕又服從。
+
+特殊能力-動物訓練：將職業等級疊加在馴養、教學（面對動物時）和繩索使用上。
+
+#### 藝術家(畫家、小說家、音樂家、導演)
+
+你創作藝術品並與世界分享。
+
+特殊能力-巨作：取得職業時挑選兩個媒材（畫、插畫、樂器、表演、攝影、舞蹈等），並疊加職業等級在其上。同時可以選擇用同理心取代技術力為選定的媒材進行檢定。
+
+#### 運動員（武術家、體育明星、運動員）
+
+你把身體鍛鍊到了極限，在意志力、力量和敏捷上因此有更好的表現。
+
+特殊能力-強健：取得職業時，選擇田徑、力量特技、忍耐三個技能中的其中兩個，並疊加職業等級在其上（會為跑、跳、舉等帶來加值）。
+
+#### 企業家（執行長、經理、官僚、交易員、主管）
+
+你是個企業人士，你擅長運用手上的資源和進行宣傳。你是掌管權利的人，是個CEO，是個VIP。
+
+特殊能力-資源調配：將職業等級疊加在人脈和商業洞察力兩個技能上。
+
+#### 執法人員（地方員警、聯邦治安官）
+
+你確保法律的執行並且有權力逮捕違法者、盤問可疑人士並使用武力保護自己與他人。
+
+特殊能力-公權力：將職業等級疊加在審問和威嚇兩個技能上。
+
+#### 教育工作者（基礎教育教師、師傅、哲學家）
+
+你追求知識並傳遞給那些願意學習的人。
+
+特殊能力-陶冶：將職業等級疊加在教學和演講兩個技能上。
+
+#### 中間人（黑市商人、毒販、軍火商、皮條客、星探、當舖經理、高利貸金主）
+
+你幫別人取得想要的物品或擺脫不要的東西。你接受交易，有些合法，有些則不，只要有人找不到想要的東西，他們就會去找中間人。
+
+特殊能力-街頭交易：將職業等級疊加在街頭知識和估價兩個技能上。
+
+#### 騙財者（詐欺犯、蛇油販子、老千）
+
+你透過顛倒是非黑白來賺錢維生。
+
+特殊能力-詐騙：將職業等級疊加在說服/花言巧語和察言觀色兩個技能上。
+
+#### 滲透者（間諜、演員、臥底探員、情報幹員）
+
+你到哪裡都能融入，甚至能成為被敵對組織信任的成員。你隱藏自己真實身份和真實目的的能力無其他職業能及。
+
+特殊能力-變色龍：將職業等級疊加在易容和表演兩個技能上。
+
+#### 發起人（政治家、革命家、行動家、牧師、薩滿、邪教領導）
+
+你是個領導者，人們跟隨並相信著你。你能控制追隨者的想法，並且試圖讓他們無條件追隨自己。你有影響力，而且知道如何運用。
+
+特殊能力-魅力型領導：將職業等級疊加在演講和領導兩個技能上。不過，違反原本行動準則的行為會難以說服人並可能導致職業等級降低。
+
+#### 調查員（警探、密探、偵探、調查官）
+
+你擅長解開謎團。你檢視證據、線索並審問證人、諮詢專家，最後得到真相。
+
+特殊能力-調查：尋找線索和判斷證詞時，將職業等級疊加在線索察覺和察言觀色兩個技能上。
+
+#### 學者（教授、智者、賢者、宗教導師）
+
+你畢生都在追求知識。
+
+特殊能力-智慧：選擇通識教育或兩個專業並將職業等級疊加在資料搜尋和選擇的技能上（資料搜尋+專業+專業or資料搜尋+通識教育）。
+
+#### 媒體（記者、特派員、專家、律師、吹哨者）
+
+你尋求真相並報導或爆料出來。你傳達的資訊被觀眾和聽眾用來認知世界。
+
+特殊能力-公信力：選擇寫作或攝影並將職業等級疊加在採訪和選擇的技能上。這個能力代表你的可信度、中立性和誠實，嚴重的偏頗、被揭穿捏造事實會導致你的職業等級下降，但對於立場相同的觀眾和聽眾維持原效果。
+
+#### 醫療人員（醫生、護士、醫官、治療師、藥師、外科醫師、獸醫）
+
+你奉獻生涯來治療他人，血與肉的知識存在於你的腦海中，儘管你很大機率沒有醫生證照。
+
+特殊能力-醫術：選擇一種醫療或診斷技能並將職業等級疊加在急救和所選技能上。白衣天使：若您在劇情中仍是執業狀態並且沒有(被發現)參與暴力行動，將不會被人找碴或搶劫
+
+#### 勞工（上班族、農民、工廠工人、電話接線生）
+
+你是個無人機，同時也是社會的中流砥柱，許多人討厭這個職業，但也有人偏好這種生活。
+
+特殊能力-順從：將職業等級疊加在忍耐技能上。根據GM判斷，可以疊加在一個跟工作直接相關的技能上。這個職業等級代表你忍耐惡劣工作環境和更換打工場所的適應力。
+
+#### 網路行者-駭客、通訊專家
+
+你專精於電腦與通訊，你能用這些知識取得機密資料、控制其他機器。
+
+特殊能力-介面操作：將職業等級疊加在程式設計和系統知識兩個技能上。
+
+#### 侍從
+
+收入最惡劣的工作，和奴隸的差別在於身分上是自由人而非財產。由於包吃包住，選擇這項職業的起始資金為4個月。
+
+特殊能力-順從：將職業等級疊加在忍耐技能上。根據GM判斷，可以疊加在跟工作直接相關的技能上。這個職業等級代表你忍耐惡劣工作環境和更換打工場所的適應力。
+
+#### 車手（航海士、車伕）
+
+你的生活圍繞著方向盤（或是操縱桿)，你擅長的載具儼然成為了身體的延伸，可以超於常人地靈活操縱。
+
+特殊能力-駕駛：取得職業時挑選兩種載具的操縱技能，並疊加職業等級在其上。
+
+#### 斥候（偵察兵、遊騎兵、獵人、游擊隊、高山民族）
+
+你將荒野視為家園，你擅長在複雜地形中跟蹤獵物和狩獵。你同時知道如何穿越惡劣的環境。
+
+特殊能力-循跡：將職業等級疊加在導航和追蹤察覺兩個技能上。
+
+#### 暗影（刺客、忍者、小偷）
+
+你依靠潛行來穿過敵人的防線並完成目標。
+
+特殊能力-隱身：職業等級疊加在潛行/迴避和翹鎖的技能上。
+
+#### 獨狼（軍人、殺手、保鑣、護衛）
+
+你的職涯選擇是純粹的戰鬥，你成為附近最不好惹的傢伙，用暴力弄髒雙手來賺錢。
+
+特殊能力-戰鬥感知：將職業等級疊加在戰術察覺和先攻兩個技能上。
+
+#### 工匠（機械師、發明家、工程師、鐵匠、工匠、藥劑師、大廚、化學家、煉金術士）
+
+你擅長任何機器相關的事物。你不只擅長修理，你確保東西正常運作，甚至依照情況創造出必須的裝備。
+
+特殊能力-學徒：選擇兩種技術技能，將職業等級疊加在臨時維修和選擇的技術技能上。
+
+#### 娼妓（男妓、妓女、情夫、情婦、小白臉、專業婚騙）
+
+你利用好看的外觀、性別和各種花招的能力就像殺手熟悉於使槍。你用天生的工具和能力去吸引能給你幫助的人。
+
+特殊能力-勾引：將職業等級疊加在魅惑、個人理容和著裝造型三個技能上。
+</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-skills"># 第三部分：技能
+技能點的數量等於屬性點，或由GM配合劇本難度決定。創角時，每一個技能點能提升一級技能等級。另外，玩家免費獲得8級母語。
+
+遊戲中，玩家可以使用技能增幅值（IP）來提升技能或學習新技能。請將IP紀錄在角色紙對應的技能旁。
+
+從(x-1)升到x級需要耗費10(x-1)點IP，有些帶有增幅值倍率的技能的花費要乘以倍率。除非GM規定/允許的特殊情況，否則一次一級一級慢慢升
+
+大多數技能升級消耗IP數請參此表
+
+| 技能等級 | IP消耗 | 總IP消耗 |
+| ---: | ---: | ---: |
+| 1 | 10 | 10 |
+| 2 | 10 | 20 |
+| 3 | 20 | 40 |
+| 4 | 30 | 70 |
+| 5 | 40 | 110 |
+| 6 | 50 | 160 |
+| 7 | 60 | 220 |
+| 8 | 70 | 290 |
+| 9 | 80 | 370 |
+| 10 | 90 | 460 |
+
+訓練是另一種提升技能的方法，每小時可以獲得1/24點IP，每天8小時並週休2日的訓練（每週40小時）會在6週後得到10點IP。
+
+角色點數為所有技能等級總和，也是你的等級，能用來幫助GM判斷中途加入的新玩家創角規則。
+
+## IP分配
+
+1.每階段結束時，請玩家總結自己的行動，並依照使用的技能分配IP  
+2.用通用增幅值（General IP）來獎勵存活，通用增幅值能用在任意非職業特殊能力的技能上。
+
+替代辦法為依照行為成功度來獎勵增幅值，大失敗到大成功分別獎勵-1至2點IP。
+
+建議GM給創角規則時限定能大於5的技能數量，並在非現代的背景下減少技能點來反映不成熟的教育制度和平衡較少的技能種類
+
+## 技能表
+
+
+| 分類   | 技能    |
+| ---- | ----- |
+| 特殊能力 | 學徒    |
+| 特殊能力 | 動物訓練  |
+| 特殊能力 | 馱獸親和  |
+| 特殊能力 | 動物驅趕  |
+| 特殊能力 | 套索大師  |
+| 特殊能力 | 勾引    |
+| 特殊能力 | 公權力   |
+| 特殊能力 | 變色龍   |
+| 特殊能力 | 魅力型領導 |
+| 特殊能力 | 戰鬥感知  |
+| 特殊能力 | 順從    |
+| 特殊能力 | 公信力   |
+| 特殊能力 | 調查    |
+| 特殊能力 | 詐騙    |
+| 特殊能力 | 介面操作  |
+| 特殊能力 | 巨作    |
+| 特殊能力 | 醫術    |
+| 特殊能力 | 白衣天使  |
+| 特殊能力 | 陶冶    |
+| 特殊能力 | 強健    |
+| 特殊能力 | 狂暴    |
+| 特殊能力 | 資源調配  |
+| 特殊能力 | 隱身    |
+| 特殊能力 | 接頭交易  |
+| 特殊能力 | 循跡    |
+| 特殊能力 | 駕駛    |
+| 特殊能力 | 智慧    |
+
+| 分類  | 技能      |
+| --- | ------- |
+| 冷靜  | 威嚇      |
+| 冷靜  | 審問      |
+| 冷靜  | 領導      |
+| 冷靜  | 演講      |
+| 冷靜  | 忍受折磨/藥物 |
+| 冷靜  | 街頭智慧    |
+
+| 分類  | 技能      |
+| --- | ------- |
+| 同理心 | 馴養      |
+| 同理心 | 設計      |
+| 同理心 | 察言觀色    |
+| 同理心 | 催眠/洗腦   |
+| 同理心 | 採訪      |
+| 同理心 | 讀唇      |
+| 同理心 | 按摩      |
+| 同理心 | 人脈      |
+| 同理心 | 養育      |
+| 同理心 | 表演      |
+| 同理心 | 說服/花言巧語 |
+| 同理心 | 魅惑      |
+| 同理心 | 唱歌      |
+| 同理心 | 社交禮儀    |
+| 同理心 | 講故事     |
+
+| 分類  | 技能   |
+| --- | ---- |
+| 吸引力 | 著裝造型 |
+| 吸引力 | 個人理容 |
+
+| 分類  | 技能      |
+| --- | ------- |
+| 智力  | 會計      |
+| 智力  | 估價      |
+| 智力  | 品酒      |
+| 智力  | 線索察覺    |
+| 智力  | 戰術察覺    |
+| 智力  | 追蹤察覺    |
+| 智力  | 製圖      |
+| 智力  | 商業洞察力   |
+| 智力  | 寫作      |
+| 智力  | 診斷疾病    |
+| 智力  | 通識教育    |
+| 智力  | 專業：（項目） |
+| 智力  | 賭博      |
+| 智力  | 園藝/種植   |
+| 智力  | 語言：（擇一） |
+| 智力  | 資料搜尋    |
+| 智力  | 導航      |
+| 智力  | 程式設計    |
+| 智力  | 浮潛      |
+| 智力  | 生存：（環境） |
+| 智力  | 系統知識    |
+| 智力  | 教學      |
+
+| 分類  | 技能        |
+| --- | --------- |
+| 反射  | 田徑        |
+| 反射  | 盲鬥        |
+| 反射  | 搏擊/近戰     |
+| 反射  | 跳舞        |
+| 反射  | 先攻        |
+| 反射  | 雜耍        |
+| 反射  | 驅趕動物      |
+| 反射  | 武術：（流派）   |
+| 反射  | 操縱：動物     |
+| 反射  | 操縱：汽車/卡車  |
+| 反射  | 操縱：飛船/熱氣球 |
+| 反射  | 操縱：艙外活動   |
+| 反射  | 操縱：飛機/滑翔翼 |
+| 反射  | 操縱：旋翼機    |
+| 反射  | 操縱：重型機具   |
+| 反射  | 操縱：機車     |
+| 反射  | 操縱：遙控載具   |
+| 反射  | 操縱：馬/牛車   |
+| 反射  | 操縱：自行車    |
+| 反射  | 操縱：人力車    |
+| 反射  | 操縱：風帆     |
+| 反射  | 操縱：大型船隻   |
+| 反射  | 操縱：太空梭    |
+| 反射  | 操縱：潛艇     |
+| 反射  | 操縱：小型船隻   |
+| 反射  | 溜冰/滑雪/衝浪  |
+| 反射  | 潛行/迴避     |
+| 反射  | 水下移動      |
+| 反射  | 武器：弓術     |
+| 反射  | 武器：手槍     |
+| 反射  | 武器：重型武器   |
+| 反射  | 武器：步槍     |
+
+| 分類  | 技能        |
+| --- | --------- |
+| 技術力 | 書法        |
+| 技術力 | 廚藝        |
+| 技術力 | 釀酒        |
+| 技術力 | 爆破        |
+| 技術力 | 易容        |
+| 技術力 | 電子安全      |
+| 技術力 | 偽造        |
+| 技術力 | 玻璃製品製造    |
+| 技術力 | 寶石匠       |
+| 技術力 | 臨時維修      |
+| 技術力 | 醫療：急救     |
+| 技術力 | 醫療：藥物     |
+| 技術力 | 醫療：手術     |
+| 技術力 | 摺紙        |
+| 技術力 | 攝影        |
+| 技術力 | 撬鎖        |
+| 技術力 | 手上功夫      |
+| 技術力 | 樂器演奏：（擇一） |
+| 技術力 | 繩索使用      |
+| 技術力 | 繪畫        |
+| 技術力 | 雕塑        |
+| 技術力 | 縫紉        |
+| 技術力 | 舞台魔術      |
+| 技術力 | 刺青        |
+| 技術力 | 陷阱架設      |
+| 技術力 | 馬術        |
+| 技術力 | 口哨/口技     |
+| 技術力 | 旗語        |
+| 技術力 | 技術：航空     |
+| 技術力 | 技術：基礎     |
+| 技術力 | 技術：木工     |
+| 技術力 | 技術：化學     |
+| 技術力 | 技術：機器改造   |
+| 技術力 | 技術：電器     |
+| 技術力 | 技術：旋翼機    |
+| 技術力 | 技術：鐵匠     |
+| 技術力 | 技術：水中器具   |
+| 技術力 | 技術：輪機     |
+| 技術力 | 技術：電機     |
+| 技術力 | 技術：無線電    |
+| 技術力 | 技術：光學     |
+| 技術力 | 技術：電話     |
+| 技術力 | 技術：潛艇     |
+| 技術力 | 技術：槍匠     |
+| 技術力 | 技術：電腦     |
+| 技術力 | 打字        |
+| 技術力 | 影像編輯      |
+
+| 分類  | 技能   |
+| --- | ---- |
+| 體型  | 忍耐   |
+| 體型  | 健身   |
+| 體型  | 划槳   |
+| 體型  | 力量特技 |
+| 體型  | 游泳   |
+
+## 技能詳述：（僅列出特別需要解釋的）
+
+### 體型
+
+**忍耐：**除了原本效果，+2可以多憋氣1分鐘，+5/2，+8/3，+10/4
+
+**健身：**每升級2點可以選擇體型、反射、技術力或行動力的一項並升級一點(上限10)。GM可以決定讓此技能超過10，超過10所需的增幅值翻倍，從10升到11級需要220IP。
+
+**力量特技：**每點力量特技技能增加負重、硬拉、投擲距離5%。這些動作的難度為15，每超過10%重量上限難度+3
+
+### 冷靜
+
+**威嚇：**小於5的每點ATTR會為檢定拿到+2加值（魅力1得到+8加值）
+
+**忍耐折磨/藥物：**成功的檢定使對方審問難度+5
+
+### 同理心
+
+**催眠/洗腦：**可以暗示目標，但不可能使對方違背自身意志。
+
+**魅惑：**大於6的每點ATTR會為檢定拿到+2加值（魅力10得到+8加值）
+
+### 智力
+
+**線索察覺：**當要調查的事情與特殊能力（職業）相關時，會獲得加值。
+
+### 反射
+
+**田徑：**每點田徑技能增加跑、跳、舉的效果5%(MA6，田徑技能5級的角色在戰鬥回合能跑18+18/4=22公尺)
+
+**盲鬥：**每提升3級盲鬥，失明時命中懲罰-1。
+
+**戰術察覺：**除了發現威脅，還有判斷最佳戰術的能力。
+
+**追蹤察覺：**高等級時可以透過痕跡得知目標大致的身高、體重等。
+
+**寫作：**包括作曲。
+
+**專業：**除了學科，任何技能等級取半再加上智力屬性能用來判斷相關事物。例：手槍等級6、智力7的警察可以用3+7+1d10來判斷對方手中的手槍型號。
+
+**語言：**創角時獲得免費8級母語。
+
+**導航：**針對特殊地形的專業技能也能用來導航
+
+**生存：**GM可以讓玩家用環境類似的生存技能做檢定，取一半的等級（例如用荒野生存再叢林找路）
+
+**教學：**訓練後，學生的等級上限為教學技能等級和老師的目標技能等級兩者較低得一個。訓練時間參照表格，但GM可以讓特別專業的老師縮短訓練時間。
+
+**搏擊/近戰：**包括徒手和使用武器的攻擊，但不屬於武術。狂暴特殊能力每級能增加傷害1點。
+
+**先攻：**會影響攻擊順序。
+
+**步槍/手槍：**射擊手槍時可用(步槍技能-4)代替手槍，反之亦然。替代技能值最低為1，因此若步槍技能僅有3，使用手槍時替代技能值為1。學習技能時，擁有替代技能者，IP需求減少50%，直到技能與替代技能同級為止。
+
+### 技術力
+
+**爆破：**除了設置，還包括知道要在哪裡裝設多少炸藥的能力。
+
+**醫療（藥學）：**至少要4點化學才能習得。
+
+**偽造：**除了製作假文件與照片，你還因此能分辨出眼前的文件真偽。
+
+**打字：**每分鐘能輸入技能等級×10個字
+
+**語言：**學習與已知語言同語系的語言增幅值消耗-1，學習新語言需要另一個已知語言（或同語系，等級取半）用來教學。此外，語言等級取半能作為該文化的專業：社交禮儀使用（智力檢定的社交禮儀）。語言、語系表
+
+## 技能與目標完成度
+
+這是用來決定技能檢定難度的參考：
+
+| 難度 | 數值 |
+|---|---:|
+| 簡單 | 10 |
+| 平均 | 15 |
+| 困難 | 20 |
+| 非常困難 | 25 |
+| 近乎不可能 | 30 |
+
+**調整值參考：**
+
+| 狀況 | 調整值 |
+|---|---:|
+| 複雜維修 | +2 |
+| 非常複雜的維修 | +4 |
+| 「從來沒人做成的」 | +6 |
+| 沒有合適的零件 | +2 |
+| 沒有合適的工具 | +3 |
+| 不熟悉的工具、武器或載具 | +4 |
+| 壓力之下做事 | +3 |
+| 受到攻擊 | +3~+4 |
+| 受傷 | +2~+6 |
+| 醉酒、嗑藥或勞累 | +4 |
+| 敵對環境 | +4 |
+| 非常敵對的環境 | +6 |
+| 缺少任務指南 | +2 |
+| 當你進行任務時，其他人在旁邊鬧騰 | +3 |
+| 從來沒做過 | +1 |
+| 需要做高難度動作 | +3 |
+| 需要最非常高難度的動作 | +4 |
+| 不可能做出的東西 | +5 |
+| 信息被隱藏、保密或看不清 | +3 |
+| 很隱秘的線索、暗門或操作台等 | +3 |
+| 複雜的程序 | +3 |
+| 非常複雜的程序 | +5 |
+| 複雜的鎖 | +3 |
+| 非常複雜的鎖 | +5 |
+| 目標有人看守或有警報 | +3 |
+| 光線明亮的場所 | +3 |
+| 光線不足 | +3 |
+| 伸手不見五指 | +4 |
+| 在有人盯著的情況下暗地裡操作 | +4 |
+| 適合的工具或裝備 | -1~-2 |
+| 良好的環境 | -1~-2 |
+| 趕時間 | +2 |
+
+### 需要多久？
+
+| 項目 | 時間 |
+|---|---|
+| 修理簡單電子儀器 | 5分鐘 |
+| 修理複雜電子儀器 | 20分鐘 |
+| 修理槍械 | 5分鐘 |
+| 修理引擎 | 10-20分鐘 |
+| 重建引擎 | 2天 |
+| 找藏起來的東西 | 2-5分鐘 |
+| 開簡單的機械鎖 | 1-2分鐘 |
+| 開複雜的機械鎖 | 5-10分鐘 |
+| 查詢數據庫 | 3~10小時 |
+| 穿上偽裝 | 3分鐘 |
+| 解密 | 每等級100小時 |
+</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-background">### 可選天生特質：（GM決定是否使用）
+
+**雙慣用手：**20%機會，非慣用手/非慣用側射擊不受減值，並獲得20點技術力和反射類別的技能點。人形自帶雙慣用手，但沒有技能點獎勵。
+
+**過目不忘：**10%機會，得到20%機會回憶任何場面，並獲得20點智力類別的技能點。
+
+**瞬間肌肉記憶：**1%機會，武術、舞蹈或搏擊/近戰技能升等時增幅值消耗減少1階。
+
+**雙關節：**20%機會（大於5的每一點體型減少4%機會），在抓、固定、逃脫檢定上獲得+4加值，可以在合理範圍內擠進更窄的地方。
+
+**嗜血：**50%（每一點同理心減少5%機會），昏厥檢定難度-4，判斷受傷的負面效果時視為-4點傷害。戰鬥後馬上進行難度+4的昏厥檢定。
+
+### 年齡
+
+年輕人會的東西較少，老年人體力不及年輕人，參照下表。
+
+A.每比16歲年輕2歲，將體型、反射、行動力、技術力和冷靜減去1點（對於大於4歲的角色，不會降到3以下）。所有低於16歲的角色同理心增加1點，但不能大於10。技能方面，所有16歲以下角色獲得雙倍增幅值，但每比16歲年輕1歲，失去5點起始技能點。
+
+B.每比40歲年長10歲，將體型、反射、行動力和吸引力減去1點。創造大於20歲的角色時獲得額外10點技能點，且每比20歲年長10歲會再得到額外10點技能點。
+
+C.生疏規則，劇情中一整年沒使用的技能會開始生疏，之後的每6個月會降低1級該技能等級。
+</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-funds">### 起始資金
+
+人類依照職業等級獲得1個月的月薪加50盧布(₽，可以偷懶打P)作為起始資金。人形的月薪是人類的60%，起始資金是10盧布。
+
+| 職業 | 1-5級 | 6級 | 7級 | 8級 | 9級 | 10級 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 訓獸師 | 40 | 60 | 85 | 100 | 120 | 140 |
+| 藝術家 | 15 | 40 | 70 | 90 | 150 | 220 |
+| 運動員 | 40 | 90 | 180 | 350 | 450 | 700 |
+| 企業家 | 45 | 110 | 190 | 250 | 420 | 550 |
+| 執法人員 | 65 | 110 | 140 | 220 | 300 | 380 |
+| 教育工作者 | 50 | 60 | 80 | 100 | 120 | 140 |
+| 中間人 | 50 | 90 | 100 | 130 | 190 | 260 |
+| 詐欺犯 | 45 | 65 | 95 | 120 | 200 | 300 |
+| 滲透者 | 45 | 55 | 85 | 110 | 200 | 360 |
+| 發起人 | 60 | 110 | 210 | 290 | 380 | 550 |
+| 調查員 | 40 | 75 | 105 | 135 | 210 | 260 |
+| 學者 | 70 | 120 | 170 | 220 | 270 | 320 |
+| 媒體人 | 80 | 140 | 170 | 300 | 550 | 700 |
+| 醫療人員 | 100 | 200 | 320 | 360 | 400 | 430 |
+| 勞工 | 40 | 60 | 80 | 100 | 120 | 140 |
+| 網路行者 | 45 | 85 | 150 | 250 | 400 | 650 |
+| 侍從 | 15 | 25 | 30 | 35 | 45 | 50 |
+| 車手 | 45 | 65 | 85 | 105 | 130 | 150 |
+| 斥候 | 35 | 70 | 100 | 150 | 200 | 300 |
+| 暗影 | 40 | 65 | 95 | 170 | 220 | 320 |
+| 獨狼 | 50 | 75 | 100 | 150 | 250 | 350 |
+| 工匠 | 80 | 100 | 120 | 140 | 160 | 200 |
+| 娼妓 | 80 | 160 | 300 | 600 | 700 | 800 |
+
+*單位：盧布/月
+</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-equipment">## 武器種類
+
+| 類別          | 附註                             |
+| ----------- | ------------------------------ |
+| 手槍（P）       | 任何能以單手進行準確射擊的武器都算在此類           |
+| 霰彈槍（SG）     | 發射霰彈的武器                        |
+| 步槍（RF）      | 需要雙手握持才能穩定使用的武器算在此類            |
+| 重型武器（HVY）   | 包括榴彈發射器，火箭筒等，需要架設才能使用的重機槍也算在此類 |
+| 近戰武器（MELEE） | 包括劍，匕首，刀，武術武器，長柄武器等            |
+| 異種武器（EX）    | 弓箭或其他非傳統武器                     |
+
+步槍、霰彈槍、長柄武器、長刃器、重型武器和弓箭屬於長型武器，人類角色若是正常攜行只能一次攜帶一樣長型武器(可以搬運超過一樣，但無法使用這些武器)
+騎乘馬/騾的鞍上只能攜帶兩樣(不包含騎手身上的)，運輸用馱獸則可攜帶無限數量，直到抵達承重上限為止。
+
+判斷技能使用：
+&gt;沒槍托或槍托折疊起來時用手槍技能，槍托抵上肩膀時用步槍技能，弓、十字弓、飛鏢用弓術技能，榴彈發射器或載具上的重機槍用重型武器技能。
+
+## 武器屬性
+武器的概況可簡單按以下順序描述：
+名稱•靈活度(AG)•命中(AC)•彈藥•彈藥容量(CA)•後座力(RC)•裝填(RL)• 射速(RoF)•射程•可靠性•隱蔽性•價格($)
+
+例：AK-74步槍，AG -1，AC -1，卡賓彈，CA 30+1，RC 7，RL 1，RoF 8/25，300m，U，N，C，20 $
+即是一把AK-74步槍，靈活度為-1，命中精準度為-1，彈藥規格為卡賓彈，彈藥容量為30發+槍膛內1發，後座力是7，裝填需1回合，正常射速為8，循環射速為25，射程為300公尺，不可靠（U），無法隱藏（N），價格20美金。
+
+## 屬性解釋
+
+### 靈活度(AG)
+在先攻對決時，武器的靈活度會成為先攻的影響值。
+例如決鬥時拔出靈活度0的迷你手槍不影響結果，從肩上取下靈活度-3的長步槍卻會使先攻結果-3。
+武器的大小與類別決定了靈活度，短而輕的武器靈活度較高，長而重則相反。
+修改槍管長度可以改變靈活度，例如卡賓槍(靈活度-1)槍管與射程都較步槍短，先攻對抗時先攻結果-1。
+徒手的靈活度預設為3。
+### 命中(AC)
+命中調整值， 0為平均準度。雙動左輪將按槍型有不同的命中懲罰，如「+1/-1」表示單動射擊時命中+1，雙動射擊時-1。
+### 彈種
+彈種決定了傷害與穿甲值(AP)。一般分成小手槍彈、中手槍彈、大手槍彈、麥格農、卡賓彈、步槍彈、重型步槍彈、.50HMG和霰彈共9個類別，傷害與穿透力分開計算。子彈款式的不同將呈現在命中加減值和後座力上。數據見採購書
+子彈的傷害在距離超過有效射程一半時減半(四捨五入取整)。
+子彈的穿透力(AP)在距離每超過100公尺減1。
+### 彈藥容量(CA)
+該槍本身能裝在槍內隨時待發的子彈量。多數彈匣武器寫為「X+Y」，Y是膛室內的子彈，X才是彈匣真正的容量，打空子彈才裝填時就只會有X顆子彈，而不是X+Y顆。如果沒有打空子彈就裝填，才會有X+Y顆。
+### 後座力(RC)
+綜合射擊之後槍口跳動與使用者控制的結果，得出最後槍口的晃動幅度，影響連續射擊的子彈落點與散布。後座力為0不等於每一槍都在同一個點上，是指差距可以忽略不計。趴射可以使後座力-1，置腳架後後座力-1，部分槍口裝置也能減少後座力。
+最終結果為負數的後座力將視為0。
+### 裝填方式(RL)
+每種武器的裝填方式與所需動作點標注於「裝填」。裝填欄顯示為「X/Y」，代表該武器有超過一種裝填方法，X是第一種的所需回合數，Y是第二種的所需回合數。
+
+不使用彈匣、彈鏈或速裝器等進行裝填時，一個回合按槍款可裝入1~3發。這種裝填方式可以隨時中斷，不一定要裝滿(例：10發的彈倉，可以只裝5發)。
+使用彈匣、彈鏈或速裝器等進行裝填時，會因機械結構決定消耗多少回合。
+### 射速(RoF)
+射速代表該武器在一回合中能射擊多少子彈。通常以「正常射速/循環射速」進行記錄。射速的設計考量包含武器的上膛與準星回歸的速度。
+範例：麥格農半自動手槍(3/5)，中型半自動手槍(4/7)，小型半自動手槍(5/9)；單動左輪(2/6)；轉栓(1/2)，射擊卡賓/步槍彈或霰彈的槓桿/直拉(2/4)，其他槓桿/汞動式(3/5)，多管霰彈(2/槍管數)；半自動步槍/霰彈(5/10)，半自動反器材步槍(2/4)；全自動武器(按照數據與彈種自行設定)
+正常射速：普通射擊的最高射速。正常射速再高，每回合能發射的子彈也不會高於剩餘彈容量。
+循環射速：掃射的最高射速。循環射速再高，每回合能發射的子彈也不會高於剩餘彈容量。
+特例-因射擊模式的不同，雙動左輪的射速分為三欄，前二欄仍為正常射速，第三欄才是循環射速。如雙動左輪：雙動左輪的射速顯示為「單動射速/雙動射速/循環射速」，通常為2/4/6，前兩者為不同射擊模式下的正常射速。
+
+### 射程
+最大有效射程(即「遠距」的極限，超過有效射程是超遠距)，單位是公尺。
+
+### 可靠性
+不可靠（U）；標準（S）；可靠（V）
+會影響到槍況上限，進而影響到槍械大失敗的可能性。詳見戰鬥章節的大失敗部分。
+
+### 隱蔽性：
+藏起武器的難易度。
+P：口袋，褲腿或袖子，搜出難度25
+J：外套或肩部裝備，搜出難度20
+L：大衣、雨披，搜出難度10
+N：不能隱藏
+註：為手槍加上槍托提供+2命中加值，射程為1.5倍（除了霰彈槍），並用步槍做檢定。去除槍托失去以上效果，並用手槍檢定。加裝槍托降低隱蔽性至L。
+
+### 價格
+縮寫$或其他幣值單位，詳見採購書
+
+## 投擲武器
+
+這類武器使用武術（+揮擊加值）或搏擊/近戰做技能檢定。投擲武器不得大於2公尺，使用以下的投擲距離表：
+
+| 體型    | 投擲距離 |
+| ----- | ---- |
+| 1-2   | 20M  |
+| 3-4   | 30M  |
+| 5-6   | 40M  |
+| 7-8   | 60M  |
+| 9-10  | 80M  |
+| 11-12 | 100M |
+| 13-14 | 120M |
+
+標準為1公斤內的棒球大小物體，每額外增加1公斤視為體型-2。手榴彈也使用此表，但使用田徑技能做檢定。
+
+每點力量特技技能增加投擲距離5%。
+
+## 護甲與衣物
+護甲有兩個數值
+EV：代表干擾行動的程度，為反射屬性減值，通常會以AG減值的方式呈現。
+SP：為阻滯力，或者說是防禦力。
+
+### 衣物材質與分類(詳見採購表)
+
+| 類型  | 範例              |
+| --- | --------------- |
+| 輕型  | 襯衫、洋裝、帽子、連身衣等   |
+| 中型  | 工作褲、輕皮夾克、鞋子、大衣等 |
+| 重型  | 重皮夾克或大衣、硬皮革外衣等  |
+改造：除了增加護甲外，也能依材質與外觀進行修改，詳見採購表
+#### 盾牌
+盾牌保護穿戴中的手臂，小盾牌不覆蓋其他部位，中型盾額外保護軀幹、部分頭部和腿部（依照形狀大小判斷），大型盾或塔盾額外保護軀幹、頭部（不探頭時）和腿部，有些塔盾附有觀測孔讓使用者看到前方。
+
+#### 衣服組合
+根據適當的場合作出適當的穿搭可以減少不必要的麻煩，同時也影響到與裝備攜帶的能力。
+
+必須有適合的裝備才能攜帶更多物品，例如彈帶、戰術腰帶、包包、馬鞍袋等都能協助攜帶更多子彈或裝備。請記得，武器與彈藥不是唯一要攜帶的，藥品、指南針、錶、清槍用具等同樣至關重要。
+一般而言，每個人衣服的口袋至少可以攜帶20發子彈，裝備槍腰帶或彈帶則可進一步增加彈藥攜帶。
+槍套：隱蔽值L的手槍必須用槍套來攜帶或隱藏。
+包包：背包容量計算空間上合理即可，側背包一次最多背兩個。
+
+
+## 與衣物有關的特殊效果
+### 失溫與中暑
+&gt;熱天裡保暖大於10會陷入中暑，冷天裡保暖小於18則會陷入失溫
+
+當天氣太冷或太熱時，將按照角色身上衣服的總保暖度計算是否失溫或中暑，反射-1外需進行一次0級昏厥判定，昏厥超過3小時需進行一次0級致死判定。
+衣服預設保暖度為1，並會因為改造而調整，也有些衣物原始即有不同保暖度。
+
+進行中暑判定與後續的昏厥判定時，帽子的反中暑抗性能都能協助角色保持正常或清醒。
+
+人形會中暑(熱當)，但在維持運轉的情況下不會失溫。
+
+### 防火
+防火衣物具抗火SP，與護甲SP分開計算。穿著防火衣物的角色被火燒時會被擋下，依然有鈍擊傷害。皮革每被燃燒一回合抗火SP下降2點。
+
+### 防水
+被嚴重淋溼會導致反射-3，總保暖度-5，之後必須清理武器(按照可靠性清潔2/10/20分鐘，若拖太久則要進行一次可靠性檢定，失敗則表示生鏽，之後操作該槍時動作消耗+1)。
+防水衣物可以免除所有懲罰(放在衣物外的槍不行)。
+讓角色脫到只剩內衣或全裸則可免除反射懲罰。
+
+武器因為水或降雨導致的生鏽，自行修復難度20(也可直接找專業工匠修復)，修復時間30分鐘
+
+### 防輻射
+在紅區，輻射會對人類造成每天5點傷害。最基礎的抗輻射方法就是全身包緊並使用防毒面具，避免吸入或傷口沾上任何放射塵。
+但灰域的輻射會每天造成10點傷害，因此除了全身包緊和防毒面具外，要使用鉛板來減少輻射對內臟的損傷。
+基礎防輻射裝備搭配兩片鉛板，每天的傷害會降至4點；搭配4片，則會降至2點。
+
+
+</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-combat">## 章節導覽與回合快速流程
+
+本章涵蓋回合與行動、先攻、索敵與伏擊、血量傷害、護甲與掩體、遠程與近戰攻擊、特殊武器及爆炸物。快速查找可依序查看：
+
+1. **回合開始**：宣告該回合全部動作及對象；需跨回合的動作可預支未來回合。
+2. **確認行動額度**：每回合選「一種戰鬥動作＋一個附贈動作」，或「三個附贈動作」；常識上不可能同時做的行為不能並行。
+3. **衝突時比先攻**：使用先攻公式，並套用本回合先前主動動作的減值。
+4. **確認目標狀態與攻擊方式**：索敵、伏擊、一般遠程或近戰等規則各自適用。
+5. **處理命中、防禦、傷害及後續狀態**：依相關小節處理偏移、護甲、部位、昏厥或致死等。
+
+## 快速查表
+| 主題     | 主要數值／入口                              |
+| ------ | ------------------------------------ |
+| 回合     | 約2秒；一種戰鬥動作＋一附贈動作，或三附贈動作。             |
+| 血量     | 20；12做0級昏厥、2做5級昏厥（難度+5）、0做0級致死。      |
+| 部位-頭部  | 累計8做4級昏厥；單次8做4級致死；非鈍擊傷害頭部×2。         |
+| 遠程距離難度 | 至近10、近15、中20、遠25、極遠30。               |
+| 射擊偏移   | 1D12；（難度－命中結果）×難度×1/5公分。             |
+| 火力壓制   | 反射＋幸運＋1D10；難度為射擊技能＋子彈數／範圍。           |
+| 爆破傷害   | 致死範圍20、肺部10、耳膜5；未特別描述時AP為傷害×2。       |
+| 近戰行動   | 快速4次、一般2次、全回合1次；詳見「快速、一般與全回合動作」。     |
+| 護甲掩體   | 掩體SP/SDP見「常用掩體」表；護甲與AP規則見「護甲、AP與掩體」。 |
+
+&gt; 本表僅供快速定位，不取代正文。
+
+
+## 回合、行動與先攻
+
+### 回合與行動額度
+
+每人每回合約為遊戲內 **2 秒**，可選下列其中一種：
+
+1. 一種（不是一次）戰鬥動作，以及一個附贈動作；若常識上不可能同時執行，則不能同時做。
+2. 三個附贈動作。
+
+所有玩家在回合開始時宣告角色該回合的所有動作，包含對象。
+部分戰鬥動作需消耗超過一回合，可預支到未來回合。
+例如第一回合宣告上刺刀，則第一、二回合都用於上刺刀。跨回合例子：上刺刀 **2回合**、裝填（依槍款）、設置器材、傷口包紮 **3～6回合**。
+
+### 戰鬥動作與附贈動作
+
+戰鬥動作分為主動動作與防禦動作。
+若要同時攻擊或防禦，拔出手槍、中型及以下冷兵器，或取下用槍背帶掛身上的長槍，視為動作的一部分、不需額外動作；該次先攻對抗 **-2**。攻擊每回合只能選一種武器，雙持除外。
+
+| 類別 | 動作或行為 |
+|---|---|
+| 主動動作 | 攻擊（一次動作中的攻擊次數可超過一次；攻擊屬於「一種」戰鬥動作）、架設警戒區、服藥、包紮（3～6回合）、裝填（按槍款）、設置器材（按器材）、取／收武器、趴下、從趴下站起、游泳前進。除特別說明外皆一回合完成。 |
+| 防禦動作 | 格擋／閃避（對方攻擊幾次就能執行幾次；兩者皆屬於「一種」防禦動作）、繳械、速射。 |
+| 附贈動作 | 額外瞄準、移動、立泳、趴下、蹲姿站起、探頭、踢倒桌椅等物件、拿取／收納小物品、開啟對講機等可與戰鬥動作同時進行的行為。 |
+
+奔跑時不能執行複雜且仰賴精密度的動作；依常識判斷哪些動作不能同時進行。
+以口發聲不受任何限制、可無限執行，但會暴露發聲者。
+### 先攻對抗
+
+兩方動作同時且互相衝突（如對射或攻擊對防禦）時，進行先攻對抗：
+
+&gt; **先攻檢定**＝反射＋先攻＋調整值（技能、招式加值、武器靈活度、先攻調整值等）＋1D10
+
+先攻檢定前每做過一次主動動作，檢定結果 **-1**。
+
+### 索敵與索敵狀態
+
+角色以任何方式取得目標位置，且沒有先攻對抗或對抗檢定成功時，可透過溝通（視情況可能解除自身潛行）使目標進入索敵狀態，持續至下回合。
+相同陣營者可以直接瞄準被索敵敵方，即使中間有遮蔽視線的掩體。
+索敵狀態可以重複施加；被索敵者可透過更高難度的潛行立刻解除索敵。
+
+目標不在索敵狀態時，不能瞄準或刻意攻擊，除非玩家清楚、合理說明角色如何猜測目標可能位置；此時以幸運檢定決定命中與否，並以D6決定部位：1頭、2軀幹、3左臂、4右臂、5左腿、6右腿。使用鹿彈時執行兩次幸運檢定，且難度 **-2**。
+火力壓制仍可影響或傷害非索敵狀態目標，不需解釋。
+
+### 拔取武器
+
+若攻擊前所選武器尚未拔出／預備，拔出／預備不算動作，但該次攻擊的先攻對決 **-2**。
+
+### 伏擊與背刺
+
+要伏擊目標，須說明躲藏或埋伏意圖。可以隨時準備伏擊：
+- 前提：對手不知道攻擊者位置或注意力在別處
+- 被伏擊者須做察覺檢定，難度為「攻擊者潛行技能＋反射＋1D10」，成功發現則伏擊失敗，進入一般戰鬥；失敗則伏擊成功。
+從遠處或背後伏擊必定先行，之後雙方進入戰鬥狀態並回歸正常流程。從正面伏擊須做先攻對決，伏擊者先攻 **+2**。伏擊者可在回合中途現身，或繼續觀察；攻擊前不處於索敵狀態，不會被刻意攻擊。一次伏擊只適用一次攻擊；下次伏擊須重新準備。
+
+## 護甲、AP與掩體
+
+### 護甲與穿透
+
+SP為護甲防護能力，護甲只保護穿戴部位。子彈穿甲能力為AP：
+AP高於SP時為穿透，承受全部真傷。
+AP大於敵方SP**10點**(含)以上時，為能量傳遞不完全、算過穿、半傷。
+AP等於或低於SP時子彈被擋下，只計鈍擊傷害。
+穿透一層護甲後，當前AP減去該層SP；每穿透一層無護甲物體（如人體），AP -1。
+### 刃器與鈍器
+- 刃器對硬甲AP為0～1；對軟甲，揮擊AP為傷害1/4，刺擊AP為傷害2倍（刺擊傷害為揮擊的一半）。穿透後，揮擊傷害被護甲抵消一倍SP，刺擊不受影響。
+- 鈍器只造成鈍擊傷害，AP為0；鈍擊傷害被護甲抵銷一倍SP後，直接作用於目標，不是完全擋下。帶尖刺鈍器有實際AP，僅為傷害1/4，刺擊亦同。
+
+### 軟甲、硬甲與多層護甲
+
+軟甲主要由纖維製作，硬甲主要由金屬或複合材料製作。
+軟護甲每吸收3傷害使目標受1點鈍擊傷害；硬護甲每吸收4傷害使目標受1點鈍擊傷害。鎖子甲計算銳器傷害時視為硬甲，計算鈍擊傷害時視為無護甲。
+
+除EV影響外，一個部位最多裝備3層護甲，且最多1層硬甲。第二層護甲額外EV懲罰1點，第三層額外EV懲罰2點。
+受擊時子彈／刀刃逐層挑戰命中部位護甲。
+人形穿護甲且子彈命中並穿透時，傷害為擊中前AP，而非穿透後AP。
+
+### 逐級破甲
+
+同一部位每次受到超過SP值3/4的AP，該部位護甲失去1點SDP。
+每被穿透5點AP再額外失去1點SDP。
+鈍器攻擊硬甲且傷害超過硬甲SP時，護甲SDP也減1。
+
+### 常用掩體
+
+以下以SP/SDP表示，SDP為物品耐久度。
+
+| 掩體  |   SP/SDP |
+| --- | -------: |
+| 實木牆 | 12/30每公尺 |
+| 水泥牆 | 25/75每公尺 |
+| 薄牆  |     6/18 |
+| 土牆  |    15/45 |
+| 木板  |      2/6 |
+| 樹桿  |    40/30 |
+
+## 遠程一般攻擊
+
+### 攻擊與目標切換
+
+攻擊分遠程與近戰。
+切換目標時（壓制與範圍武器除外），只能選人物左右各45度角內的目標作為下一對象，且先攻對抗與命中檢定結果 **-1**。
+
+射擊最高射速為正常射速。除非切換目標或停止射擊，每回合只執行一次命中檢定；之後依後座力與1D12偏向檢定決定其餘子彈落點。
+
+命中判定使用 **1D10＋加減值**（武器性能、射擊技能、其他效果），由射擊者直接指定部位：頭、胸、腹、左／右手臂、左／右大腿、左／右小腿；
+無部位減值，可具體至單點，並以命中判定對抗命中難度。
+
+
+| 距離   |  難度 | 距離條件與效果|
+|---|---:|---|
+| 至近   |  10 | 攻擊距離在1m以外且武器射程1%內；傷害取滿（仍計算過穿）。 |
+| 近距離  |  15 | 攻擊距離在武器射程1/4內。                 |
+| 中距離  |  20 | 攻擊距離為武器射程1/2。                  |
+| 遠距離  |  25 | 攻擊距離等於武器射程。                    |
+| 極遠距離 |  30 | 攻擊距離為武器射程兩倍。                   |
+
+### 未命中偏移與連續射擊
+
+未命中時做偏移檢定：1D12按鐘錶盤面決定子彈偏向。
+偏移量為「（難度－命中檢定結果）×難度×1/5」，單位公分。
+即使擲骰時不能保證命中，偏移檢定仍可能落在目標上；瞄準軀幹容錯率最高。玩家可據此考慮槍法等級、武器準度與瞄準次數。
+
+同次攻擊對同一目標射擊一槍以上時，以前一槍落點為起點做後座力檢定：偏移量為「後座力×難度×1/5」公分，1D12按鐘錶盤面定方向，依序列出後續子彈落點，再計算目標中彈數。
+
+### 貼身射擊、雙持與對射
+
+- 槍口與目標距離不到一公尺時，以近戰規則取代遠程攻擊規則。
+- 雙持射擊（單動模式左輪除外）時，兩把武器射速分別計算。例如左手射速4/7、右手5/9，則一回合左手可射4次、右手5次；後座力互相累加。
+- 對射由先攻對決決定誰先開槍。若結果相差小於等於5，敗者可在對方攻擊完成一半（至少射擊一發）後反擊。
+- 槍枝普通攻擊只能靠回合開始時宣告的閃避躲開；例如回合開始宣告探頭＋閃避且先攻對決成功，可躲過敵方同時射擊。臨時宣告閃避無效。
+
+### 切換目標、重新瞄準與瞄準
+
+要攻擊一個以上目標，須在回合開始宣告對不同目標各開幾槍。
+切換目標會重新做命中檢定，每切換一次檢定結果累計 **-1**。
+自動武器切換目標須犧牲射擊數，每切換一次犧牲一發。
+
+重新瞄準規則同切換目標；速射時不得重新瞄準。
+
+每次額外瞄準使攻擊被瞄準目標命中 **+1**，對同一個目標最高可疊加20次。瞄準需穩定姿勢、持槍者靜止且能清楚看見目標；每回合可疊3層，若同回合射擊只可疊1層。停止瞄準或切換目標後加成歸零。
+
+## 槍械大成功、大失敗與故障
+
+### 大成功
+
+擲骰結果為10時大成功，額外獲得1d10加值。
+若為攻擊時發生，再擲1d10，擲出9或10為特大成功。若特大成功，那麼參考以下表格：
+
+| 擲骰或選擇 | 特大成功效果                        |
+| ----: | ----------------------------- |
+|     1 | 武器獲得雙倍傷害。                     |
+|     2 | 武器傷害視為零距離的最大傷害。               |
+|     3 | 武器後座力減半。                      |
+|     4 | 命中護甲弱點，SP視為1/4。               |
+|     5 | 武器因穿透、跳彈同時擊中兩個目標，第二個目標受到一半傷害。 |
+|     6 | 武器引燃或引爆目標身上可燃物（目標須有此類物品）。     |
+|     7 | 衝擊卸除對方武器。                     |
+|     8 | 血、破片等進入目標眼部，造成失明1回合。          |
+|     9 | 武器衝擊力特別高，對方昏厥檢定-2。            |
+|    10 | 武器將目標擊倒。                      |
+
+### 大失敗與技能檢定
+
+擲骰結果為1時大失敗，再擲1d10做技能檢定；若結果能達成目標，則將擲骰結果視為1。
+意味著：能力越高越不容易特大失敗；屬性＋技能已高於難度時不會失敗。
+
+| 領域             | 1D10結果與效果                                                                                 |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| 反射：冷兵器戰鬥       | 1–4：搞砸；5：武器掉地；6：武器擊中無關緊要的東西；7：武器卡在其他東西上，以1D6決定拔出需幾回合；8：傷到自己，投骰判定受傷位置；9–10：傷到隊友。           |
+| 反射：運動          | 1–4：搞砸、出糗；5–7：重大失誤，受1點小傷害（扭傷、摔倒或磕碰），做昏厥豁免；8–10：肢體動作因摔倒或拉傷肌肉受1D6傷害，做昏厥豁免且調整值-1。            |
+| 技術：修理、製作       | 1–4：裝不回去；5–7：工具掉落或夾鉗丟失並使正在做的東西更糟，任務難度+5，再來過；8–10：正在修理或製作的東西變得無法修理。                        |
+| 同理心：勸說、欺騙、引誘   | 1–4：對方不理睬；5–6：未說服，對方不理會接下來說辭（下次同理心投骰-4）；7–10：對方明確、暴力反對，投1D10，結果1–4時會來打你。                  |
+| 智力：想辦法、觀察、獲取線索 | 1–4：不知道如何入手，也不知道發生什麼；5–7：不知道發生什麼且不知道如何處理，做勸說檢定、調整值-2，查看他人是否注意到你有多蠢；8–10：對目標完全找不著北，所有人都知道。 |
+
+### 槍況與故障
+
+射擊槍械大失敗即發生故障。槍況代表槍的完好程度，滿槍況10（不會故障）；每少1點，大失敗判定增加1點。
+例如槍況8時擲出2也會故障。
+每場戰鬥槍況-1；其他環境因素也可能降低槍況，可靠性高的槍較能抵抗環境因素。
+
+| 可靠性 | 槍況上限 |
+|---|---:|
+| U | 8 |
+| S | 9 |
+| V | 10 |
+
+使用槍枝清潔用具並消耗一瓶WD-40清槍，可恢復至槍況上限。槍況歸零時，須找工匠使用維修工具組、WD-40和五金零件修復。
+
+射擊大失敗後擲1D10決定故障等級：
+
+| 1D10 | 故障結果及處理 |
+|---:|---|
+| 1–4 | 子彈成功擊發，但下一發上彈失敗；手動重新上膛可排除的小故障。用該回合剩餘戰鬥動作排除；手動槍械只需一個附贈動作，轉輪槍械犧牲一次射擊排除；單發槍械沒有此故障。 |
+| 5–6 | 子彈啞火；用該回合剩餘戰鬥動作排除。手動槍械只需一個附贈動作；轉輪槍械犧牲一次射擊排除。 |
+| 7–8 | 子彈成功擊發，但下一發上彈失敗，不能只靠重新上膛排除，需1D6回合。轉輪槍械視為子彈彈頭因後座力從彈殼彈出、卡住轉輪，視為結構損壞。 |
+| 9 | 結構損壞，戰鬥結束後才能維修，難度15。 |
+| 10 | 膛炸；持槍者受1D6傷害，平均分攤於頭部與手臂。 |
+## 火力壓制與其他戰鬥規則
+
+### 火力壓制
+
+射擊者決定射擊數（最高為武器循環射速），指定攻擊射程內一個區域（公尺）。區域內及通過區域的目標做找掩護檢定：
+
+&gt; **找掩護檢定**＝反射＋幸運＋1D10；難度＝攻擊者射擊技能＋（發射子彈數／範圍）
+
+成功者不會中槍，但會被迫趴下或躲進掩體。失敗者以「（總子彈數／6）×1D6」決定受傷次數，小數點無條件進位。存活後可嘗試還擊，方法與難度同找掩護檢定；失敗同樣受傷。
+
+| 視線／掩體狀況 | 難度調整 |
+|---|---:|
+| 被攻擊者因背景而輪廓清晰 | +2 |
+| 被攻擊者蹲姿 | -1 |
+| 目標僅露出一個部位 | -4 |
+| 目標露出半身 | -2 |
+| 攻擊者失明 | -5 |
+
+每次受傷以1D6決定部位：1頭、2軀幹、3左臂、4右臂、5左腿、6右腿；傷害同子彈傷害。若有其他角色執行衝突動作（如對射或被第三人攻擊），須先攻對決。
+可一次宣告連續數回合壓制；每回合受攻擊者都要重新找掩護，除非在對方無法擊穿的掩體內。
+第一回合後的連續壓制絕對優先，直到因裝填、故障、受攻擊等中斷，才重新記數。
+壓制時不能執行走動與說話以外的附贈動作。單動模式左輪壓制超過2發時，須空出另一隻手。
+
+放火掃射是低角度掃射，屬火力壓制，但只命中腿部，適合對付下半身防禦較低的一般步兵。
+
+### 速射與警戒區
+
+速射僅採指向射擊，以命中 **-3** 且不享有瞄具加成為代價，換取先攻 **+2**，並可用最高射速射擊。火力壓制不能結合速射。單動模式左輪速射超過1發時，須空出另一隻手。
+
+警戒區是主動動作。花一回合架設後，下回合攻擊區域內目標先攻+2，區域外目標先攻-2；解除警戒區不耗動作。
+
+### 複雜動作、士氣與找掩護
+
+戰鬥中由GM判斷角色動作是否太複雜。需要冷靜或複雜思考的動作，須通過「1d10＋冷靜大於GM指定的15+」檢定，否則只能做一般普通動作。
+
+負傷、中埋伏、數量劣勢或身處受損載具時，須做1d10＋冷靜檢定；失敗優先找掩護，大失敗逃跑。
+小隊成員編制內且看得到／聯絡得到隊長時，隊長領導力技能疊加於所有隊員。
+
+有戰鬥經驗的角色戰鬥開始時會找掩護或趴下；其他角色做1d10＋冷靜，難度13+。失敗則原地搞清狀況或射擊回去。
+講求擬真時，被火力壓制者若要進入敵人攻擊範圍，可要求難度15+的1d10＋冷靜＋戰鬥感知檢定，成功才可進入。
+面對大型載具須通過難度15+的冷靜＋1d10檢定，才能挺身面對。
+
+## 特殊遠距武器
+
+### 霰彈與獨頭彈
+
+含多顆彈丸的霰彈（鹿彈、火雞彈、龍之吐息）擊發後散布，形成面狀命中範圍：極近、近、中、遠分別 **15cm、30cm、60cm、120cm**。每顆彈丸對生物造成2點傷害、對機械造成3/4傷害；霰彈AP每10公尺衰退1。獨頭彈含單顆彈頭、無散布，如一般子彈；射程為一般射程4倍，AP每40公尺衰退1。本網站所有霰彈槍有效射程均指發射鹿彈射程。數據見採購書。
+
+### 飛鏢與針槍、弓與弩
+
+飛鏢與針槍可裝載藥物或毒物；命中造成1點傷害並施加藥物。
+
+弓矢、弩箭與投擲武器可由搏擊／近戰技能或武術（+揮擊加值）丟出，或由弓術技能發射。
+弓以體型為基礎攻擊射程；每個體型級數射程20公尺（可靠命中中型目標的射程）。
+命中與落點判定同槍枝射擊，以弓術取代射擊技能。
+體型級數是拉開弓／固定弩所需體型要求，並用於參照體型近戰修正的傷害加值
+武器體型級數固定，由弦張力決定，不因使用者體型更大而增加加值。
+例：普通短弓，級數3。意味著需要體型3(含)以上才能正常使用，且當體型達到6時具有最大射程(120公尺)
+
+| 弓種 | 體型級數上限 | 每級射程 |
+|---|---:|---:|
+| 短弓 | 6 | 20公尺 |
+| 長弓 | 10 | 20公尺 |
+| 大／小反曲弓 | 同長／短弓 | 30公尺 |
+
+十字弓／弩使用弓術；手弩可用手槍技能取半發射，其他較大弩可用步槍技能取半發射。
+體型級數≥7的弩通常有蹬狀零件協助固定，通常需要用腳踩住來輔助上弦；
+級數≥8通常使用輪軸絞盤協助固定，需要踩住的同時，雙手使用絞盤才能上弦。裝填弩需「2＋超過5的每2點體型級數（向上取整）」回合；例如級數8需4回合固定。
+
+| 弩種 | 體型級數上限 |
+|---|---:|
+| 手弩 | 5 |
+| 中、重型弩 | 10 |
+
+#### 箭矢與弩矢傷害
+
+| 箭矢／弩矢大小 | 傷害       | AP：對軟甲；對硬甲  |
+| ------- | -------- | ----------- |
+| 短弓／小反曲弓 | 3＋體型近戰修正 | 傷害+1；傷害×1/2 |
+| 長弓／大反曲弓 | 6＋體型近戰修正 | 同上          |
+| 手弩      | 4        | 同上          |
+| 中型弩     | 6        | 同上          |
+| 重型弩     | 9        | 同上          |
+
+不同箭頭影響傷害，來源範例如下：
+
+| 箭頭 | 效果 |
+|---|---|
+| 寬頭 | 護甲視為1.2倍，傷害1.2倍且難以拔出，射程-30%。拔出寬頭箭造成1傷害；難度6急救檢定可避免額外傷害。 |
+| 有毒 | 傷害+2，並做難度20體型檢定；每失敗一點中毒1小時，每小時受3點傷害(作用於軀幹)。 |
+| 加固 | AP1.5。 |
+| 爆炸 | +炸藥爆炸傷害。 |
+| 燃燒 | 額外1D3傷害，4回合。 |
+| 鈍箭頭 | 只造成鈍擊傷害和昏厥。 |
+
+沒命中的箭矢有一半機率損壞；箭矢AP每50公尺減1。
+
+### 榴彈、手榴彈與槍榴彈
+
+榴彈有破片、暈眩、閃光、音爆、震撼、氣體等種類，可用延時引信、拌線鉤或無線引爆。
+
+投擲距離表適用標準1kg、棒球大小物體（手榴彈約500g）；每增加1kg，投擲距離上限降一級。每點力量特技另增加2m。
+
+| 體型 | 投擲距離 |
+|---|---:|
+| 1–2 | 20m |
+| 3–4 | 30m |
+| 5–6 | 40m |
+| 7–8 | 60m |
+| 9–10 | 80m |
+| 11–12 | 100m |
+| 13–14 | 120m |
+
+投擲手榴彈依投擲距離與力量特技求最大射程，分至近、近、中、遠，難度分別5、10、15、20；
+&gt;命中檢定為田徑＋反射＋1D10。
+
+近距及以內，每低於難度1點落點偏離目標0.5公尺；中距每低1點偏1公尺；遠距偏離量除以2。1D12按鐘錶盤面決定偏向。
+
+手榴彈每回合只能投一個。使用需手動點火的爆裂物（含燃燒瓶），點火（需雙手）與投擲各需一回合。普通手榴彈拉插銷可與取出或投擲合併，可用工具代替另一隻手；單手即可投擲。
+超過一顆手榴彈以膠帶纏在一起為集束手榴彈，射程與顆數成反比；爆炸時破片類傷害疊加、炸藥類重量疊加，燃燒與特殊效果不疊加。
+
+#### 破片、反制與氣體
+
+破片直擊或至近距離受全部傷害骰傷害；離爆炸點每1公尺少1顆傷害骰。
+部位判定時，每顆傷害骰各以D6判定部位。
+破片對軟甲AP為全部傷害骰子數、對硬甲AP為1/3骰子數。
+受傷部位護甲未被穿透時只受鈍擊傷害，因此實際傷害減少；未穿透時，護甲可擋下來自另一側的所有破片。
+人形與機器人有1/2破片傷害減免。
+
+投擲爆裂物的攻擊不能閃避；但可在引爆前臨時宣告移動遠離爆炸、臥倒減半傷害、投擲回去，或以沙包／背包蓋住（冷靜＋反射，難度20）。也可臨時宣告拔短武對射，或持霰彈槍嘗試擊落手榴彈，方式同擊落無人機。
+
+氣體榴彈引爆後，落點周圍3公尺立即受氣體效果。
+引爆後三回合，擲1D12決定方向，氣體沿方向擴散1公尺（或是另述的氣體範圍），兩點一線的3公尺範圍內都受氣體效果。
+氣體範圍時間以投擲物敘述為準。受效果時做體型豁免，成功效果減半。具體效果與對抗難度以榴彈敘述為準，下表供參考：
+
+| 藥物與毒物種類 | 效果名 | 傷害／效果   |
+| ------- | --- | ------- |
+| 致幻劑     | 混亂  | -4智力    |
+| 暈眩劑     | 噁心  | -4反射    |
+| 安眠藥     | 睡著  | --      |
+| 有毒物質    | 中毒  | 6 (作用於軀幹)      |
+| 麻醉藥粉    | 倦怠  | 所有屬性值-2 |
+
+### 火焰噴射器、地雷與火箭武器
+
+&gt; 下列內容供參考用，效果以道具的具體敘述或GM解釋為準
+
+火焰噴射器使用時決定起點與終點，沿落點連線；每回合消耗，點燃線上所有物品。命中檢定只以1D10判定是否大成功或大失敗。
+硬式護甲正常作用；軟式護甲至少15點SP才有防護效果，且每次被噴射器命中-2點SP。
+小型火焰噴射器(燃料與武器為一體)用步槍技能，傷害1D3、持續4回合；
+正式火焰噴射器(外接燃料罐)用重武器技能操作，傷害1D10、持續4回合。
+繼續對目標噴射，每回合疊加5點傷害。
+
+地雷分一般地雷與闊劍地雷。
+一般地雷由壓力觸發；一般磁力金屬探測器有7/10機率找到地雷。
+反人員闊劍地雷由拌線、計時或遙控引爆，破片範圍有指向性：正面殺傷範圍為正面50度、範圍250公尺的主殺傷區；正面180度扣除50度殺傷區為流彈區；背面180度、16公尺為主殺傷區，100公尺為1d6流彈破片區。
+
+榴彈與槍榴彈由發射器按槍枝規則發射，命中同槍枝；失準時偏移距離為10倍。發射現代榴彈時，射手在爆炸半徑內，彈頭不會爆炸。手榴彈通常手投，少數榴彈發射器也能發射。
+
+火箭推進榴彈（RPG）通常用重型武器技能，比導彈容易取得。
+發射有30度、5m、傷害3D6的尾焰。
+命中同槍枝；失準偏移距離為25倍。
+射手在爆炸半徑內時彈頭不會爆炸。
+
+無後座力炮通常用重型武器技能，比導彈容易取得，命中比RPG高；發射有30度、15m、傷害8D6尾焰。命中同槍枝；失準偏移距離為原始的25倍。
+
+導彈和火箭彈可被肉眼捕捉，因此可以閃避。對載具射擊時，命中直接對抗駕駛操縱技術；直接對人射擊時對抗閃避，但不等於躲過爆破範圍。
+
+### 炸藥與爆炸物
+
+來源說明原有爆裂物與傷害範圍表，但改用UN爆破傷害計算機列出常用爆裂物和不同重量影響範圍（半徑)
+https://unsaferguard.org/un-saferguard/blast-damage-estimation 
+矽藻土炸藥：TNT當量相當於Tetrytol。
+
+致死範圍傷害20、肺部受傷範圍10點、耳膜破裂範圍5點。爆破視為鈍擊傷害；無特別描述時爆破AP為傷害的兩倍。
+通過難度20的爆破檢定可塑形炸藥：範圍由圓形減為120度，破壞距離（半徑）變為雙倍。
+
+燃燒瓶由布料、空瓶與燃油組成；每公升汽油覆蓋2m範圍（一般酒瓶1公升），造成持續1D10傷害4回合，不需擲部位命中。
+
+使用炸藥時，未受訓者(爆破技能0)檢定失敗即為大失敗，再擲D10，8～10時炸藥在面前爆炸；未受訓檢定擲到1也代表直接爆炸。受過訓者大失敗後再擲到8～10才爆炸。
+
+| 炸藥規則／用途 | 難度或結果 |
+|---|---:|
+| 使用榴彈破壞結構 | 20 |
+| 用炸藥當作／製作投擲物 | 10 |
+| 設置炸藥（至少需3分鐘，因為要挖洞） | 15 |
+| 減少1/3衝擊波範圍 | 20 |
+| 增加一倍衝擊波範圍 | 20 |
+| 為炸藥塑形 | 30 |
+| 判斷結構弱點：三倍傷害 | 30 |
+| 判斷結構弱點：雙倍傷害 | 20 |
+| 判斷結構弱點：一倍傷害 | 失敗 |
+| 判斷結構弱點：三分之一傷害 | 大失敗 |
+| 製作硝化甘油（實驗室） | 15 |
+| 製作黑火藥 | 15 |
+
+### 人群中射擊與重新裝填
+
+在人群中射擊須做幸運豁免，調整值如下：
+
+| 人群大小 | 幸運豁免調整值 |
+|---:|---:|
+| 1–5 | -1 |
+| 6–10 | -2 |
+| 11–15 | -3 |
+| 16–25 | -4 |
+| 26–50 | -5 |
+| 51–100 | -6 |
+| 101–200 | -8 |
+即使不在人群中也要小心流彈傷人。
+
+重新裝填：
+可更換彈匣的武器：換彈時先記下原本彈匣內剩下多少子彈，再換上彈匣袋內的其他彈匣
+不可更換彈匣的武器：直接將彈匣袋內有的子彈塞入武器即可。
+若其他彈匣不在彈匣袋或可快速拔取的空間，換彈回合數+1。
+
+</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-medical">## 血量、傷害與部位
+
+### 血量與檢定
+每人血量 **20**點。
+血量降至 **12**點：進行0級昏厥檢定
+降至 **2**點：進行5級昏厥檢定（難度+5）
+歸零：進行0級致死檢定。
+傷勢穩定前，每分鐘致死檢定增加1級，難度也依級數等量增加。
+
+| 傷勢      | 效果                                               |
+| ------- | ------------------------------------------------ |
+| 輕傷      | 沒有減值                                             |
+| 重傷(12點) | 所有行動受到-2的減值，並進行0級昏厥檢定                            |
+| 致命傷(2點) | 所有行動受到-4的減值，並進行5級昏厥檢定(難度+5)，每兩分鐘受額外一點傷害          |
+| 致死傷(0點) | 陷入昏厥無法行動，並進行0級死亡檢定，每分鐘增加1級。戰鬥外被穩定傷勢前每分鐘要做一次致死檢定。 |
+昏厥檢定：
+&gt;1D10決定，難度為(1D10-冷靜)，高於難度則豁免成功。檢定階級分成0和5，5乃將難度+5。
+
+死亡檢定：
+&gt;1D10決定，難度為(1D10-體型)，高於難度則本回合維持昏厥但能存活，每兩回合提升1級。
+### 部位殘廢與傷害
+
+#### 四肢：
+	- 累積受傷9點為殘廢，治療前無法使用。
+	- 單次受傷9點為破壞，治療後需1D10周復健才能重新使用。
+	- 單次受傷16點則脫落或幾乎脫落，每兩分鐘受1點傷害，直到傷勢穩定或血量歸零。
+	- 每累積4點傷害會使該肢在使用時受到-2減值，腿部受傷則會受到50%行動力減值。
+#### 頭部：
+	- 累計受傷8點做4級昏厥檢定。
+	- 單次受傷8點改做4級致死檢定；存活後有50%機率腦損傷，以1D6決定智力、吸引力、反射、技術、冷靜、同理心其中一項永久損失1d6/2點。
+	- 除鈍擊傷害外，作用於頭部的所有傷害變為2倍。
+#### 軀幹：
+	- 沒有殘廢或爆擊；命中檢定失敗但失誤不大時，體積龐大的軀幹在落點判定時更容易命中。例如落點往1點鐘方向偏20公分，結果仍可能命中軀幹。
+	- 受傷負面效果依總傷害計算；另在空白處記錄單次最大傷害，治療時間由最重傷勢決定。
+
+### 鈍擊傷害
+單次4點(含)以下鈍擊傷害不造成骨折或內出血，每分鐘自動回復1點。
+
+### 特殊受傷效果
+
+| 攻擊類型／弱點  | 效果                                                               |
+| -------- | ---------------------------------------------------------------- |
+| 徒手或鈍器：頭  | 單次4點傷害會壓陷軟骨並破壞腦部，50%機率死亡。                                        |
+| 徒手或鈍器：喉  | 單次4點傷害壓毀氣管；單次6點有50%機率毀壞聲帶。                                       |
+| 徒手或鈍器：脊椎 | 單次超過5點傷害後，一半機率死亡，否則癱瘓。                                           |
+| 徒手或鈍器：膝蓋 | 單次5點可使其殘廢；即使治療，終身行動力-2。                                          |
+| 刃器：頸動脈   | 一次造成3點傷害後，1D6分鐘後失血致死。                                            |
+| 刃器：眼     | 超過3點傷害會穿進腦部，立即死亡，否則該眼失明。                                         |
+| 刃器：心臟與肺臟 | 命中心臟的攻擊單次超過6點傷害後，1D10回合後死亡；不拔出武器有機會(?)存活至醫療抵達。肺臟相同，但1D10×2回合後死亡。 |
+| 刃器：膝蓋    | 單次5點可使其殘廢；即使治療，終身行動力-2。                                          |
+| 刃器：腳踝    | 瞄準後單次造成2點傷害，永久要成行動力-2。                                           |
+
+
+## 急救與治療
+### 穩定傷勢(急救)
+除了傷患以外的人可以幫忙穩定傷勢，穩定後的傷者不再需要每回合進行死亡檢定。
+&gt;傷患是人類：技術＋急救技能＋1D10
+&gt;傷患是人型或機器人：技術＋維修技能＋1D10
+&gt;難度為目標所受的總傷害量。
+
+特殊急救：服用特定藥物可以解除所有負面狀態，無視受傷帶來的減值，血量暫時恢復12點，昏厥豁免難度-1，持續1D3+1小時。
+
+以下為穩定傷勢檢定調整值：
+
+| 穩定傷勢檢定調整值 | 加值 |
+|---|---:|
+| 醫生的工具包(非現代) | +2 |
+| 中世紀內科醫生的研究所(非現代) | +1 |
+| 巫醫或薩滿的工具(非現代) | +1 |
+| 完整醫院與手術室 | +5 |
+| 創傷小隊救護車 | +3 |
+| 診所 | +2 |
+| 獸醫診所 | +2 |
+| 急救包 | +1 |
+| 完整的創傷處理組 | +2 |
+
+### 治療
+沒有接受治療會因為傷口擴大或感染而每天受2點傷害，且致死傷狀態要每天做死亡檢定。
+進行包紮可恢復6點血量，受傷帶來的減值減半。
+醫療相關技能對自己使用時有著-5減值，且身上的傷害減值正常作用的同時要進行昏厥檢定，可能導致昏厥並失血致死。
+
+#### 回復
+不同受傷級別回復會有不同限制。
+
+| 傷勢  | 效果                                                     |
+| --- | ------------------------------------------------------ |
+| 輕傷  | 無限制，包紮完後可在戰鬥之後每3小時恢復2點血量並移除皮肉傷造成的減值。膝蓋殘廢、眼睛失明等懲罰無法被移除。 |
+| 重傷  | 每天換藥可恢復2點血量，恢復完全前-2反射                                  |
+| 致命傷 | 每天換二次藥且需要照顧，一天花超過一半時間臥床才會回復傷害，恢復完全前-4反射，只能做簡單的事。       |
+| 致死傷 | 需要維生設備而不能下床，有一半時間昏迷，需要隨時照顧。                            |
+
+### 人型維修
+維修人形時，以電機或電器做為檢定技能。若涉及安裝新肢體，核心遷移等工作，也可採用機器改造。維修完成後生命直接恢復至上限。維修時參考以下耗材表：
+
+| 傷勢  | 效果                  |
+| --- | ------------------- |
+| 輕傷  | 消耗一份五金零件，可移除殘廢、失明懲罰 |
+| 重傷  | 消耗兩份五金零件並可在12小時內修復  |
+| 致命傷 | 消耗一份人形零件並可在3天內修復    |
+| 致死傷 | 消耗兩份人形零件，需要一周進行修復   |
+如果能找到其他身體，也能直接安裝進去，但冷靜、技術、反射、吸引力、行動力和體型都會變成新身體的屬性。
+
+## 特殊傷害
+### 燒傷
+人類的回復速度減慢4倍，體型調整值不能減傷
+### 電擊傷害
+除特製護甲外不能保護電擊傷害，受傷時必須做檢定，失敗則昏厥。體型調整值不能減傷。
+&gt;冷靜+忍耐折磨/藥物+1D10 vs.電擊傷害+1D10
+### 輻射傷害
+若沒有穿著適合的防護(如防毒面具、生化防護服)，視輻射濃度(GM決定)對軀幹造成傷害。
+在強輻射環境(如紅區)中，人形不需要防護裝備，但各屬性暫時-1，且最多停留30天否則會當機。</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-vehicles"># 裝甲載具相關
+## 載具類別
+
+| 裝甲類別 | 正面裝甲（SP） | 側面／背面裝甲（SP） |
+|---|---:|---:|
+| 無裝甲（民用車輛） | 0 | 0 |
+| 極輕裝甲（GAZ等） | 15-20 | 15-20 |
+| 輕裝甲（Stryker等） | 95-120 | 75-90 |
+| 中裝甲（BMP-3等） | 180-250 | 110-150 |
+| 重裝甲（T-80U等） | 650-800 | 180-220 |
+
+注：
+由於一些物理學原因，同一塊裝甲與同樣的子彈在不同的入射角會有不同的結果。為了簡化GM與PC的計算，此數值表為裝甲可能的上下限。最小值為彈丸直射(90度)裝甲時的厚度，最大值為彈丸幾乎與裝甲平行時的厚度。
+
+## 載具損壞
+
+一般人攻擊載具時只會用一堆爆裂物想辦法弄死乘員，但專家會記憶各項載具的弱點部位並集中攻擊，用最少的彈藥癱瘓載具，逼乘員棄車投降。
+攻擊前進行檢定：
+&gt;智慧+重武器技能+1D10，難度20
+
+確實命中並穿透後可以針對該部位造成傷害，效果見下表：
+
+| 部位 | 初次命中（損傷） | 二次命中（破壞） |
+|---|---|---|
+| 彈藥架 | 裝填速度下降為一半 | 無法裝填下一發彈藥 |
+| 引擎 | 最大速度降低三分之一 | 無法移動，基礎維修難度20 |
+| 傳動裝置 | 操控性下降1 | 無法移動，基礎維修難度15 |
+| 車輪/履帶 | 越野下降1 | 無法移動，基礎維修難度10 |
+| 砲塔軸 | 砲塔轉向速度下降一半 | 無法轉動砲塔 |
+| 觀瞄設備 | 瞄準難度+5 | 瞄準難度+15 |
+
+若沒有辦法通過部位檢定，則以受擊面的中心為基準點做一般的命中檢定。至於是否仍會造成部位損害則由GM決定。
+## 載具穿透傷害
+
+彈丸命中並擊穿載具後，可分為兩種結果：
+
+若彈丸主要是實心金屬(如子彈)，將同正常子彈殺傷飛行路徑的目標
+
+若彈丸為高爆裂物(榴彈及以上)，彈頭會沿著飛行方向對車內噴射45度角寬的超高速金屬射流，其中中央30度角的乘員將受到必死破片傷害，左右15度角的乘員將受到8點燒傷與破片傷害，一般情況下作用於軀幹
+
+## 載具震盪傷害(Impact Damage)
+
+一般來說，一臺裝甲載具沒被擊穿都只是小傷，但卻無法擋下命中與爆炸造成的震盪傷害，因此未穿透時先計算裝甲吸收掉的傷害，為：
+&gt;(載具SP-子彈AP)/5
+
+接著再考慮以下震盪傷害表：
+
+| 彈種 | 震盪值 |
+|---|---:|
+| 步槍彈及以下命中 | 0 |
+| 重步槍/.50HMG命中 | 2 |
+| 榴彈(限破甲榴彈)命中 | 4 |
+| RPG命中 | 6 |
+| 坦克砲命中 | 8 |
+
+最終傷害為：
+
+(震盪值+1D10)-吸收傷害=對乘員造成的鈍器傷害，一般情況下作用於軀幹，僅採用當回合最高的傷害(例：1發HE+1發.50命中，最終只會算傷害最高的HE傷害)
+
+## 額外改裝-ERA(爆炸反應裝甲)
+
+中型與重型的載具可加裝，視作一次性的額外裝甲，其效果是給予來襲的彈丸-150AP的減值。在有ERA的情況下，先進行減值後再判斷震盪傷害。
+
+如：一枚標準彈頭的RPG有300AP，對象為180SP的中型正面裝甲，同時這個部位具有ERA保護。在計算時先將300AP減去150，得到的實際AP是150。因此該枚砲彈沒有擊穿裝甲，並以150AP去計算裝甲實際吸收的傷害。最終該載具受到的傷害為(180-150)/5=6點震盪傷害。
+
+## 爆裂物大成功
+
+爆裂物大成功：命中擲骰結果為10的狀況為大成功。接著，再擲1d10，擲出9或10為特大成功
+特大成功表：
+
+| 擲骰或選擇 | 特大成功表                    |
+| ----: | ------------------------ |
+|     1 | 彈藥殉爆，全車死光                |
+|     2 | 金屬射流的非致死破片範圍往左右各增加15度    |
+|     3 | 衝擊力特別高，對全體乘員額外造成3點鈍器傷害   |
+|     4 | 引燃車內可燃物，造成全體乘員1D3燃燒傷害4回合 |
+|   5-7 | 爆炸破壞一組載具部位               |
+|  8-10 | 爆炸損傷一組載具部位               |
+</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-aircraft">## 定翼機
+
+**飛行檢定** ：
+&gt;飛行+反射+1D10。失敗時，以1D12決定垂直面偏向
+&gt;「移動距離x(難度-檢定結果)/難度」決定偏移距離。
+
+**對地炸射：**
+難度為8+攻擊者當回合時速/100+目標當回合移動距離/4。配有CCIP時，難度為8+目標當回合移動距離/4。若目標反擊，實際攻擊前須進行先攻對決。
+
+**水平機砲掃射：**沿飛行路徑對前方(當前速度/4)外的目標上進行火力壓制，惟射擊技能改為飛行技能，寬度與機翼等寬。壓制範圍最低為當回合飛行距離的1/4。
+
+**俯衝機砲掃射**：前進方向與地面夾角大於45度時，沿飛行路徑對前方進行火力壓制，惟射擊技能改為飛行技能，最小範圍須與機翼等寬。然而，若目標反擊，攻擊者會被視為沒有移動而更容易命中。
+
+**火箭攻擊**：檢定後沿飛行路徑選擇一個前方(當前速度/4)外的目標發射，命中判定為：重武器or /飛行+反射+1D10。難度為8+攻擊者當回合時速/100+目標當回合移動距離/4。如果沒命中，偏移量為(難度－命中檢定結果)*難度*1/5（單位為公尺）。若戰機擁有彈道計算機（CCIP），難度為8+目標當回合移動距離/4
+
+### 對地轟炸
+
+**高度表**
+
+| 高度          | 階段     | 垂直攻擊調整 | 水平攻擊調整 |
+| ----------- | ------ | -----: | -----: |
+| 3000M以上     | 巡航高度   |     +2 |     -3 |
+| 2000M-3000M | 俯衝攻擊高度 |     +1 |     -2 |
+| 1000M-2000M | 觀察高度   |      0 |     +1 |
+| 1000M以下     | 近接攻擊高度 |     -1 |     +2 |
+
+**水平轟炸**：在飛行路徑上選擇一個目標投出單組投擲物，或一段距離內投出數組投擲物。
+命中判定：飛行+反射+1D10+水平攻擊調整，難度為攻擊者當回合時速/30+目標當回合移動距離+3。如果沒命中，偏移量為(難度－命中檢定結果)*難度*1/5（單位為公尺）
+若戰機擁有彈道計算機（CCIP），難度為攻擊者當回合時速/90+目標當回合移動距離+3
+
+**俯衝轟炸**：前進方向與地面夾角大於45度時，選定一個目標進行投彈攻擊。
+命中判定為：飛行+反射+1D10+垂直攻擊調整，難度為攻擊者當回合時速/(20+CCIP加值)+目標當回合移動距離+3。如果沒命中，偏移量為(難度－命中檢定結果)*難度*1/10（單位為公尺）
+若戰機擁有彈道計算機（CCIP），難度為攻擊者當回合時速/80+目標當回合移動距離+3
+
+### 空對地飛彈攻擊
+
+選擇一個前方(當前速度/4)外的目標進行鎖定
+鎖定判定為：飛行+反射+1D10。難度為15。判定成功即發射。
+接著地面目標以(1D10+干擾加值)來迴避飛彈，一般難度為9。干擾方式包含機動躲避(+1)、煙幕與誘彈(+2)、電子干擾(+4)、APS系統(+4)和CIWS(+5)等。
+
+### 狗鬥/閃避檢定
+
+飛行+先攻+反射+1D10的對抗檢定。在側面攻擊或追尾的情況下，除非被攻擊方的飛機的被攻擊側能夠反擊(例如有數個旋轉砲塔的轟炸機，能夠同時抵抗來自兩側、上方、下方、後方的攻擊)，否則被攻擊方檢定成功只代表閃過攻擊，而不能反擊。在可以反擊或面對面對射的情況下，若結果相差小於等於5，敗者可以在對方攻擊完成一半(至少射擊一發)後即反擊，惟射擊數不會高於勝者的射擊數。
+
+**機砲命中判定**：射擊數x(雙方檢定差)/(雙方檢定平均)，四捨五入；命中部位以1D6決定，1為機首，2為機身，3及4為主機翼，5及6為尾翼。最高射速為正常射速。
+
+**飛彈攻擊**：選擇一個前方(當前速度/4)外的目標，以狗鬥閃避的對抗檢定進行鎖定，成功即發射。接著被攻擊方以(1D10+干擾加值)來迴避飛彈，一般難度為9。干擾方式包含機動躲避(+1)、誘彈(+2)、電子干擾(+4)等。
+
+## 旋翼機
+
+旋翼機的機砲通常安裝在旋轉砲塔上，沒有只能攻擊正面目標的問題。
+
+**飛行檢定**：飛行+反射+1D10。失敗時，以1D12決定水平面偏向，「移動距離x(難度-檢定結果)/難度」決定偏移距離。
+
+**對地攻擊**：難度為8+攻擊者當回合時速/100+目標當回合移動距離/4。若目標反擊，實際攻擊前須進行先攻對決。
+
+**機砲掃射**：對目標區域實施火力壓制，使用重武器技能。飛行檢定失敗時，火力壓制結果須減去飛行檢定與難度的差值，因此目標會更容易躲過攻擊進入掩體，但彈幕不至於完全偏離攻擊區域。
+
+**機砲點射**：同一般射擊檢定。飛行檢定失敗時，與難度的差值會變成命中減值。
+
+**轟炸**：檢定後在飛行路徑上選擇一個目標投出單組投擲物，或一段距離內投出數組投擲物。
+
+**火箭攻擊**：檢定後選擇一個前方(當前速度/4)外的目標發射
+命中判定為：重武器or /飛行+反射+1D10。難度為8+攻擊者當回合時速/100+目標當回合移動距離/4。如果沒命中，偏移量為(難度－命中檢定結果)*難度*1/5（單位為公尺）
+若戰機擁有彈道計算機（CCIP），難度為8+目標當回合移動距離/4
+
+**飛彈攻擊**：選擇一個前方(當前速度/4)外的目標進行鎖定
+鎖定判定為：飛行+反射+1D10。難度為15。判定成功即發射。
+接著地面目標以(1D10+干擾加值)來迴避飛彈，一般難度為9。干擾方式包含機動躲避(+1)、煙幕與誘彈(+2)、電子干擾(+4)、APS系統(+4)和CIWS(+5)等。
+
+### 狗鬥/閃避檢定
+
+攻擊時檢定同正常的載具射擊檢定，惟在可以反擊或面對面對射的情況下，若結果相差小於等於5，敗者可以在對方攻擊完成一半(至少射擊一發)後即反擊，惟射擊數不會高於勝者的射擊數。
+
+**機砲攻擊**：如上所述。飛行檢定失敗時，與難度的差值會變成命中減值。
+
+**飛彈攻擊**：選擇一個前方(當前速度/4)外的目標進行鎖定
+鎖定判定為：飛行+反射+1D10。難度為15。判定成功即發射。
+接著地面目標以(1D10+干擾加值)來迴避飛彈，一般難度為9。干擾方式包含機動躲避(+1)、煙幕與誘彈(+2)、電子干擾(+4)、APS系統(+4)和CIWS(+5)等。
+
+### 超視距空戰
+
+透過戰術察覺技能尋找目標。若以主動雷達發現目標，或雙方發現彼此，則進行狗鬥閃避對抗檢定，檢定成功即發射。
+接著被攻擊方以(1D10+干擾加值)來迴避飛彈，一般難度為7。干擾方式包含機動躲避(+2)、誘彈(+2)、電子干擾(+4)等。
+
+### 關於飛彈
+
+攻擊方可以用反干擾(1D10)來增加目標干擾成功的難度。反干擾設備包含狙擊手夾艙、電子壓制、抗干擾彈頭、IRST、友軍支援等。
+</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-mood">## 心情值簡介
+
+類似於CoC的SAN值，模擬了角色的精神狀態，在大多數情況下不會影響玩家。但是當發生崩潰事件後，角色的控制權將會暫時轉交給GM，然後發生完對應的崩潰事件後，會將權限交還給玩家。
+
+當玩家在戰鬥回合時，暫時忽略重度崩潰以外的崩潰判定，待戰鬥結束後才考慮。  
+
+### 運作機制
+
+冷靜判定：冷靜+忍受折磨/藥物+1D10
+
+心情值上限為25，以下為狀態表格：
+
+| 狀態   | 數值    | 效果                                           |
+| ---- | ----- | -------------------------------------------- |
+| 高昂   | 24-25 | 所有判定+2，此階段心情值下降速度x2                          |
+| 愉悅   | 19-23 | 所有判定+1                                       |
+| 普通   | 10-18 | 無                                            |
+| 輕度崩潰 | 5-9   | 進行一次冷靜判定(難度12)，失敗觸發輕度崩潰表，在提升心情前，每一小時重新進行一次判定 |
+| 中度崩潰 | 2-4   | 進行一次冷靜判定(難度17)，失敗觸發中度崩潰表，在提升心情前，每半小時重新進行一次判定 |
+| 重度崩潰 | &lt;=1   | 進行一次冷靜判定(難度22)，失敗觸發重度崩潰表，在提升心情前，每半小時重新進行一次判定 |
+
+正常狀態下，每個角色以15點心情為基礎，若發生事件則由GM決定增減。持續時間依照事件不同而更改。(受傷導致的悲傷會持續到傷痛消失，因失敗而生的羞愧只要一會就能消散)
+
+一般而言，每經過一小時會向基礎值移動1點(超過15則-1，低於15則+1)，以調整後的心情值判斷是否處在崩潰範圍。
+
+在進行崩潰判定時，若判定大成功，則立即恢復心情值至10點，若最終加總超過25，則恢復到15點。
+## 崩潰事件
+這個機制模擬了當角色崩潰後會發生的事情，此狀態下的心情值將會暫停計算，當事件結束後，會將心情值恢復到10點，確保玩家的遊戲能夠繼續。
+
+除去事件分級由數值決定外，具體事件可以由1D10或GM決定。
+
+### 如何冷靜
+若沒有特別說明，每次事件時長約十分鐘能進行一次對應等級的冷靜判定，每失敗一次為下次判定+1，直到判定通過視為事件結束。
+若在戰鬥開始前已經觸發崩潰事件，那麼事件仍然繼續，戰鬥後回到正常的判定機制。
+若角色進入昏厥狀態，清醒後視作崩潰事件結束。
+其他角色(玩家)能夠協助冷靜，但協助者本身需要先進行一次冷靜判定(當下事件等級的難度-5)，失敗則無法協助。協助時進行社交類型的判定，難度等同於當下的崩潰等級。
+
+輕度崩潰表：
+
+| 編號   | 名稱   | 效果                                                   |
+| ---- | ---- | ---------------------------------------------------- |
+| 1    | 輕微恍神 | 漫無目地的開始亂走，在當前地圖的可移動範圍內隨機行走，會避免限制區域。                  |
+| 2    | 戶外恐懼 | 前往室內區域，無法主動前往沒有遮蔽的區域。若沒有可以前往的室內區域，則原地抱頭趴下。           |
+| 3    | 焦躁不安 | 所有對他人的社交檢定-2，被他人社交時難度+2，並且社交對象的心情值-1。                |
+| 4    | 憤怒支配 | 徒手攻擊最近的事物(非生物優先)。攻擊後重新尋找下一個目標。                       |
+| 5    | 穢語如珠 | 隨機對附近⻆⾊進⾏辱罵一次，使對⽅⼼情值−1；若引發衝突，暫時中斷，並在衝突結束後立即進行一次冷靜判定。 |
+| 6-8  | 心不在焉 | 判定時的大失敗範圍+1，射擊判定的範圍不受影響，但AC-1。                       |
+| 9-10 | 崩潰大哭 | 除了哭以外不能主動進行任何活動。受到攻擊時，暫時中斷並逃離威脅。                     |
+中度崩潰表：
+
+| 編號   | 名稱   | 效果                                                  |
+| ---- | ---- | --------------------------------------------------- |
+| 1    | 精神恍惚 | 漫無目地的開始亂走，在當前地圖內的可行走範圍裡隨機移動。無視限制區域。                 |
+| 2    | 暴躁破壞 | 使用裝備的武器破壞周遭的物品，不主動以生物為目標。                           |
+| 3    | 拆遷渴望 | 選定可視範圍內價值最高物品進行破壞，若成功完全摧毀至不可修復，則直接結束崩潰事件。           |
+| 4    | 毆打洩憤 | 主動尋找附近最令其不滿的生物，進行一次近戰攻擊；每次使目標失去生命值後，重新選擇目標。不使用遠程武器。 |
+| 5    | 踱步呢喃 | 在崩潰地點周圍漫步，不斷開始低聲碎念，周圍的角色心情-1，每十分鐘計算一次。              |
+| 6-8  | 重度分心 | 所有判定-3，判定時的大失敗範圍+1，射擊判定的範圍不受影響，但AC-2。               |
+| 9-10 | 泣不成聲 | 除了哭以外不能主動進行任何活動。受到傷害並導致生命值下降時暫時中斷並逃離威脅。             |
+重度崩潰表：
+
+| 編號   | 名稱   | 效果                                                  |
+| ---- | ---- | --------------------------------------------------- |
+| 1    | 狂暴失控 | 近戰攻擊所有看見的生物，目標倒地則切換至下一個目標。                          |
+| 2    | 嗜血渴望 | 隨機選定一個生物作為獵殺對象，若擊殺目標則進行一次冷靜檢定，失敗則轉換狀態為"狂暴失控”。       |
+| 3    | 破壞之神 | 破壞周圍的所有物品，優先尋找並使用爆裂物，由高價值物品作為優先目標。                  |
+| 4    | 縱火狂潮 | 尋找可燃物並點燃，若手邊沒有點燃用工具則改為觸發”破壞之神”。                     |
+| 5    | 社交癲狂 | 無視情境開始與周邊的任何物品進行社交，對象心情-1，每完成兩次行動心情+1。每次目標優先選擇不同對象。 |
+| 6    | 鬼哭神號 | 大聲嚎叫與自言自語，周遭所有聽見的對象心情-3，每十分鐘計算一次。                   |
+| 7-8  | 精神解離 | 所有判定-5，判定時的大失敗範圍+2，射擊判定視為失敗(AC-30)。                 |
+| 9-10 | 空虛狀態 | 倒地啜泣，在狀態結束前不會有任何其他行為。                               |
+
+與心情有關的事件表(負面)：
+
+| 事件        | 敘述                                             | 心情值      |
+| --------- | ---------------------------------------------- | -------- |
+| 熟識角色失蹤/死亡 | 一個角色的親朋好友失蹤/死亡了，依照熟識程度給予心情減值。                  | -1~-10   |
+| 受到傷害      | 依角色受傷程度而感到痛苦。根據輕/重/致命傷作為依據。若接受包紮則減半。持續至受傷狀態消失。 | -1/-2/-4 |
+| 睡眠不足      | 長時間訓練/戰鬥/學習，角色感到疲勞並尋求休息。                       | -1~-3    |
+| 搞砸事情      | 大失敗時，角色對自己的失敗感到懊惱。                             | -1       |
+| 搞砸簡單事情    | 當難度小於等於15並失敗時，角色對自己的失敗感到羞愧。                    | -3       |
+| 惡劣環境      | 進入到令人不適的空間，角色對身處環境感到噁心，離開此環境後減值消失。             | -1~-5    |
+| 靈能/超自然攻擊  | 受到靈能輻射或超自然現象有關的傷害或事件時，角色對未知的恐懼佔滿全身。            | -2~-4    |
+與心情有關的事件表(正面)：
+
+| 事件       | 敘述                                      |       |
+| -------- | --------------------------------------- | ----- |
+| 美味的餐食    | 角色對吃到美味食物或喝酒而感到放鬆。                      | +1~+3 |
+| 戰鬥勝利     | 角色沉浸在短暫勝利的喜悅中，視整體難度，越艱難提升越多。            | +1~+5 |
+| 睡眠充足     | 角色具有充足的休息時間並好好享受了一番。                    | +1~+2 |
+| 出色表現     | 大成功時，角色對自己的超常表現感到滿意                     | +1    |
+| 完成艱難挑戰   | 當難度大於等於25並成功時，角色對自己的能力感到十分滿足。           | +3    |
+| 舒適環境     | 當角色進入華麗或者舒適的環境時，角色對身處的地點感到愉悅，離開環境後加值消失。 | +1~+4 |
+| 靈能/超自然奇蹟 | 經歷了不可思議，但沒有威脅性的體驗後，角色對剛才經歷的事物感到驚奇。      | +2~+4 |
+
+## 特質表擴充
+為原本較少琢磨的先天特質加入了新的特質表。具體使用規則由GM決定。
+
+預設方案：
+玩家可以挑選想要抽幾次正面特質，但也需要抽取同等次數的反面特質，中性特質則可挑選。正面特質+中性特質不超過2個，全部特質不超過4個。依先後順序決定得到效果。
+
+正面特質表：
+  
+| 編號  | 名稱   | 敘述與效果                      | 限制條件          |
+| --- | ---- | -------------------------- | ------------- |
+| 1   | 樂觀態度 | 心情值基礎值+1，嘗試協助他人冷靜下來時，判定+2。 | 冷靜&gt;4          |
+| 2   | 堅韌不拔 | 不因輕傷導致心情減值。                | 體型&gt;5          |
+| 3   | 善於學習 | 在訓練或學習技能時，效率增加50%          | 智力&gt;4          |
+| 4   | 心靈抗性 | 當遭遇靈能輻射所造成的傷害或效果時，數值減半。    | 體質&gt;3，智力&gt;3     |
+| 5   | 社交親和 | 進行社交判定時，判定成功時心情+1          | 同理心&gt;4         |
+| 6   | 小心謹慎 | 發生大失敗時，進行補救骰的判定+3。         | 僅發生在該領域屬性&gt;5時。 |
+| 7   | 情緒淡定 | 將崩潰表中與社交有關的項目更改為相同等級的大哭。   | 無             |
+| 8   | 無    | 無                          | 無             |
+| 9   | 無    | 無                          | 無             |
+| 10  | 無    | 無                          | 無             |
+負面特質表：
+
+| 編號  | 名稱   | 敘述與效果                      | 限制條件         |
+| --- | ---- | -------------------------- | ------------ |
+| 1   | 悲觀態度 | 心情值基礎值-1，被協助冷靜時，協助者判定+2。   | 無            |
+| 2   | 脆弱身軀 | 因受傷而造成的心情減值+1              | 體型&lt;7         |
+| 3   | 學習遲鈍 | 在訓練或學習技能時，效率減少50%          | 無            |
+| 4   | 心靈敏感 | 當遭遇靈能輻射所造成的傷害或效果時，數值提升50%。 | 無            |
+| 5   | 社交厭惡 | 進行社交判定時，失敗的判定會導致心情-1       | 同理心&lt;6        |
+| 6   | 笨手笨腳 | 發生大失敗時，無法進行補救骰。            | 僅發生在該領域屬性&lt;5時 |
+| 7   | 易怒性質 | 將崩潰表中，各等級10號的效果改成”穢語如珠”    | 無            |
+| 8   | 無    | 無                          | 無            |
+| 9   | 無    | 無                          | 無            |
+| 10  | 無    | 無                          | 無            |
+中性特質表：
+
+| 編號  | 名稱   | 敘述與效果                                                                   | 限制條件                    |
+| --- | ---- | ----------------------------------------------------------------------- | ----------------------- |
+| 1   | 偏才   | 在進行擅長領域的判定時，判定結果+2。&lt;br&gt;&lt;br&gt;對於所有其他領域的判定結果-1。                             | 只具有一個最高的屬性值，且大於等於次高屬性2點 |
+| 2   | 反社交者 | 所有同理心判定-5，崩潰事件發生時，選中社交相關的選項視為成功冷靜下來。                                    | 同理心&lt;=3。與社交親和、慈悲為懷互斥。    |
+| 3   | 快槍俠  | 手槍先攻判定結果+3。&lt;br&gt;&lt;br&gt;步槍先攻判定結果+1。&lt;br&gt;&lt;br&gt;每回合瞄準層數-1。                        | 反射&gt;5，具有手槍或步槍技能。與細心射手互斥。 |
+| 4   | 細心射手 | 步槍先攻判定結果-2。&lt;br&gt;&lt;br&gt;每回合瞄準自動層數+1                                          | 反射&gt;5，步槍技能&gt;3。與快槍俠互斥。     |
+| 5   | 縱火狂  | 攜帶燃燒工具或武器時，心情值+1。&lt;br&gt;&lt;br&gt;看到明火在燃燒時，心情+1。&lt;br&gt;&lt;br&gt;發生重度崩潰時，”空虛狀態”等同於”縱火狂潮”。 | 無                       |
+| 6   | 慈悲為懷 | 進行醫療、救援、捐獻等行為時，獲得心情+2，一小時內至多3次。進行戰鬥時，每擊殺一人心情-1。                         | 同理心&gt;4。與反社交者互斥。          |
+| 7   | 決鬥者  | 若與敵人正面交戰，勝利後心情+1，一小時內至多3次。潛行判定心情-1                                      | 無。與狡猾獵手互斥。              |
+| 8   | 狡猾獵手 | 每次進行潛行判定，成功後心情+1，一小時內只能觸發2次。若自身潛行失敗，則心情-1。                              | 無。與決鬥者互斥。               |
+| 9   | 無    | 無                                                                       | 無                       |
+| 10  | 無    | 無                                                                       | 無                       |</textarea>
+<textarea aria-hidden="true" class="source-store" id="source-melee">## 1. 核心規則
+
+### 1.1 近戰攻防與命中
+
+近戰攻擊裡，以先攻對抗等同於命中判定。
+攻擊者宣告攻擊方式及攻擊部位；目標可以選擇防禦，或不防禦。
+目標不防禦時，攻擊視為命中。
+目標防禦時，雙方進行先攻對抗。結果相同或防禦方較高，防禦成功；否則攻擊命中。
+
+目標可付出先攻對抗 -1，將當前動作改為防禦動作。防禦方式包括閃避、格擋及繳械等；具體防禦方式仍依其動作規則處理。
+
+&gt;**近戰先攻對抗=反射+先攻+相關技能(近戰)+對應武術調整值+武器靈活度+其他調整值+1D10**
+
+- 攻擊方使用與攻擊方式相符的相關技能及武術調整值。
+- 防禦方的防禦武術調整值加在公式中的「相關技能／武術」項目。
+- 若雙方數值相同，或防禦高於攻擊，則防禦成功。
+- 進行近戰時，徒手的AG視作+2
+
+### 1.2 武術類型與調整值
+
+武術分為三類，各自只提供指定用途的調整值：
+
+| 武術類型 | 用途              |
+| ---- | --------------- |
+| 近戰武術 | 作用在徒手近戰的情況。     |
+| 武器武術 | 作用在使用武器近戰的情況。   |
+| 防禦武術 | 作用在與近戰有關的防禦動作上。 |
+**武術調整值＝武術等級 ÷ 2，四捨五入至整數。**
+
+|    武術等級 | 調整值 |
+| ----: | ------: |
+|   1–2 |      +1 |
+|   3–4 |       +2 |
+|   5–6 |      +3 |
+|   7–8 |      +4 |
+|  9–10 |      +5 |
+不同類型的調整值不可互相替代。
+### 1.3 傷害
+
+一般武器近戰攻擊：
+&gt;**基礎傷害＝武器本身傷害+體型近戰傷害調整值＋武器武術調整值**
+
+徒手近戰攻擊：
+&gt;**基礎傷害＝1＋體型近戰傷害調整值＋近戰武術調整值**
+
+|    體型 | 近戰傷害調整值 |
+| ----: | ------: |
+|   1–2 |      -1 |
+|   3–4 |       0 |
+|   5–6 |      +1 |
+|   7–8 |      +2 |
+|  9–10 |      +3 |
+| 11–12 |      +4 |
+| 13–14 |      +6 |
+|   15+ |      +8 |
+## 2. 每回合進行方式
+區分成普通近戰攻擊與特殊近戰攻擊。兩者各是一種主動動作，同一回合只能選擇一種。
+
+**普通近戰：**
+1. 普通近戰攻擊每回合最多攻擊兩次。
+2. 雙持時，每次攻擊可自行選擇使用左手或右手武器；仍受普通近戰攻擊每回合兩次的上限限制。
+
+**特殊近戰：**
+1. 每回合只能進行一種特殊近戰。
+2. 每種特殊近戰都有補充行動規則，行動時以該行動的補充為準。
+
+不同的普通近戰方式可以混用(刺擊+揮擊、兩次揮擊等)，但特殊近戰(如上述)依照各自規則決定。
+
+### 拔出武器
+拔出手槍、中型及以下冷兵器，或取下用槍背帶掛身上的長槍。拔出後下一個緊接的攻擊，其先攻對抗 -2；此減值不影響中間的其他動作，也不影響後續攻擊或防禦。
+### 切換目標
+切換攻擊目標時，該次先攻對抗 -1，每次切換均適用。
+
+### 先攻累積減值
+每次近戰攻擊、閃避或格擋後，本回合後續先攻對抗 -1，累計至回合結束。這代表多人連續攻擊同一人時，即使防守者很強，也較可能被突破。
+
+### 衝撞
+在執行下列的特定動作前，可以決定是否加入衝撞。若決定進行衝撞，開始衝刺至目標前不能閃避或格擋。
+命中公式為：
+&gt;**近戰先攻對抗+距離的命中減值**
+
+| 衝刺距離 |    傷害加值 | 命中減值 |
+| ---: | ------: | ---: |
+| 0–2m |       0 |    0 |
+|   5m | +1/4行動力 |   -2 |
+|  10m | +1/3行動力 |   -4 |
+|  15m | +1/2行動力 |   -6 |
+|  20m |    +行動力 |   -8 |
+|  25m | +5/4行動力 |  -10 |
+|  30m | +4/3行動力 |  -10 |
+同時，被命中的防守方需要進行防擊倒檢定：
+&gt;**防擊倒＝防守者體型＋力量特技＋1D10，對抗傷害×2**
+&gt;**失敗則被擊倒，下個回合前無法行動，站立前與站立後的第一個行動先攻-5**
+
+#### 重拳
+在拳擊前加入衝撞。
+傷害為：2+衝刺距離調整值。
+#### 擒抱
+在抓取前加入衝撞。
+傷害為：2+體型傷害調整值+衝刺距離調整值。
+行動後可以立刻執行丟擲動作。
+#### 飛踢
+在重踢擊前加入衝撞。
+傷害為：正常踢擊傷害+2+衝刺距離調整值。
+若失敗，進行一次反射+閃避+1d10，難度為剛才的衝刺命中/2。
+再次失敗會跌倒，下個回合前無法行動，站立前與站立後的第一個行動先攻-5
+#### 刺刀衝鋒
+衝撞的變體，算是一種刺擊。需要使用帶有刺擊能力的雙手近戰武器(例：上刺刀的步槍、長劍、長矛等)。
+傷害為：正常刺擊傷害+2+衝刺距離調整值。
+如果成功刺中目標，可以立即用此武器開槍，最高為正常射速上限，但因為沒有拔出刺刀，下一個動作先攻-3
+
+### 反擊
+在命中判定時，攻擊方低於防禦方超過5點或大失敗時，防守者可立即反擊；反擊方式合理即可。反擊本身不能被執行反反擊。
+
+## 3. 防禦與武器狀態
+
+### 閃避
+
+閃避是以蹲低、平移、跳躍等方式完全避開傷害。每次閃避後，本回合後續先攻對抗 -1。
+田徑不適合近戰防禦，作為最後手段；以田徑取代正常戰鬥技能(如潛行/迴避)時，技能等級視為一半。
+若沒有手持任何武器，先攻對抗的靈活度+3。
+
+### 格擋
+
+可以用手、腳、武器或盾牌格擋。徒手（含腳）格擋必須比攻擊方的對抗結果高出 5 點以上，才能完全避免傷害；否則格擋部位承受傷害。
+格擋可能使防守武器損壞。每次格擋後，本回合後續先攻對抗 -1。
+
+#### 格擋時武器損壞機率
+
+依攻擊武器與防守武器大小，以 1D10 判定防守方武器是否損壞。表中數字代表擲出該結果範圍時損壞；0 代表不會因該次格擋損壞。若主動嘗試破壞武器，可做力量特技檢定；檢定超過 15 的每 5 點，破壞機率數值 +1。
+
+| 直：攻擊方/橫：防守方 | 非常重 |   重 |   中 |   輕 |
+| ----------- | -----:| ----:| -----: | -----:|
+| 非常重         |   1 | 1–2 | 1–3 | 1–4 |
+| 重           |   0 |   1 | 1–2 | 1–3 |
+| 中           |   0 |   0 |   1 | 1–2 |
+| 輕           |   0 |   0 |   0 |   1 |
+
+木製武器重量上限為中型；單分子武器視為輕型；玻璃瓶及更脆弱物品一次撞擊後破裂。
+
+#### 武器品質
+
+|    品質 | 規則 |
+| ----: | ------: |
+|  0 |易碎；大失敗時損毀，每次使用後有一半機率損毀。|
+|   1| 劣質品，命中 -2；大失敗時擲 1D10，≤4 損毀；格擋損壞表下降 2 階。 |
+|   2 |      便宜貨，命中 -1；大失敗時擲 1D10，≤2 損毀；格擋損壞表下降 1 階。 |
+|   3 |      標準，不易破壞；特大失敗時損毀（兩次 1D10 均擲到 1）。 |
+|   4 |   高品質，命中 +1，除非特別嘗試，不易損毀；格擋損壞表上升 1 階。 |
+|   5 |      大師級，命中 +2；頂尖品質，即使嘗試也幾乎不可能損毀；格擋損壞表上升 2 階。 |
+
+
+## 4. 各類近戰動作
+
+### 徒手攻擊：拳、肘、頭擊等
+
+拳擊包括直拳、刺拳、指戳、掌劈、咬、頭擊、肘擊等。其傷害依徒手傷害公式計算。
+使用穿戴、固定或植入手上的武器時，轉用武器攻擊傷害公式。
+### 踢擊
+踢擊以腿、膝、足攻擊，並且沒有附帶武器或裝備，以徒手傷害公式計算。
+使用穿戴、固定或植入腿部的武器時，轉用武器攻擊傷害公式。
+
+不涉及到重心轉移的小動作，視作普通近戰。如：輕踢、踩腳等。
+涉及到重心轉移的大動作，視作特殊近戰，如：正/側踢、掃腿等。
+#### 重踢擊
+特殊攻擊，行動前後可移動。
+基礎傷害同普通踢擊，但命中後防禦方需要做一次防擊倒檢定，公式為：
+&gt;**防守者體型＋力量特技＋1D10，對抗傷害x2**
+&gt;**失敗則被擊倒，下個回合前無法行動，站立前與站立後的第一個行動先攻-5**
+### 揮擊與刺擊
+鈍器只造成鈍擊傷害，AP為0；鈍擊傷害被護甲抵銷一倍SP後，直接作用於目標(不需進行鈍傷計算)。帶尖刺鈍器有實際AP，僅為傷害1/4，刺擊亦同。
+
+銳器對硬甲不造成AP；對軟甲，則參考下方敘述：
+**揮擊：**
+&gt;**AP為1/4傷害。若穿透，最終傷害為基礎傷害-護甲SP。**
+&gt;**如果使用雙手握持的武器(球棒、長劍等)，基礎傷害×2**
+
+**刺擊：**
+&gt;**1/2基礎傷害，AP等同基礎傷害。若穿透，最終傷害與基礎傷害相同。**
+&gt;**沒有雙手翻倍，但AG+1。**
+
+### 扭打與掙脫
+特殊攻擊，在此類動作中，一回合中可以選擇以下其中一種行動方式：
+1. 移動後抓取敵人，成功後能接續進行丟擲。
+2. 原地抓取敵人，成功後可選擇接續丟、鎖頸或固定。
+3. 在原地抓取敵人前後，選擇進行一次普通攻擊。
+
+不論哪種方式，這類糾纏的動作每回合最多嘗試一次。
+同時，抓取是這系列動作的第一階段，固定(索頸)、丟擲是第二階段，關節技(勒頸)是第三階段。
+每當被抓取方進行一次掙脫並成功，會回到上一階段。(例：如果有人正被關節技，但在對抗中成功而成功掙脫一次，那麼雙方狀態回到固定；如果有人從固定狀態中掙脫，那麼回到抓取狀態。)
+
+**抓取**：
+用手或武器纏住對手，是丟、固定、鎖頸的前置動作。被抓取者不能進行掙脫以外的動作。
+發生時，用近戰命中決定是否成功，防禦方可用搏擊／近戰、防禦武術、迴避等技能反制。
+防禦成功可以選擇用抓取或丟擲進行反擊，同樣需進行一次近戰命中決定。也可以選擇用移動拉開距離。
+反擊失敗則雙方都進入纏鬥，不能進行任何行動(含防禦)直到下一回合。
+
+
+**丟擲**：
+抓住對方後可嘗試丟擲，包括過肩摔或推離對方。進行近戰命中對抗，防禦成功則不會被丟出，留在抓取狀態。
+若成功丟擲敵人，以攻擊者體型決定直線距離，如果碰到其他物體或高低差，由GM判斷是否停下或掉落。最終傷害為投擲基礎傷害+追加傷害。
+&gt;**丟擲基礎傷害=2+體型傷害調整值，一般作用於軀幹。**
+
+追加傷害：
+&gt;**如果被丟向的地點有其他物件，由GM根據物件性質決定追加傷害。**
+&gt;(例，如果被丟擲到有尖刺的牆上，GM可以用短刃器的刺擊傷害做為參考。)
+&gt;**追加傷害可以不止一個，也不僅限於一種。**
+&gt;(例：如果有人被推經過火焰噴射器再撞到有刺的牆壁，那麼先計算火焰噴射器命中的傷害再加上尖刺墻的傷害。)
+
+**投擲距離表**
+
+|    體型 |   丟擲距離 |
+| ----: | -----: |
+|   1–2 | 0m(原地) |
+|   3–4 | 0m(原地) |
+|   5–6 |     1m |
+|   7–8 |     2m |
+|  9–10 |     3m |
+| 11–12 |     4m |
+| 13–14 |     5m |
+
+**固定**：
+抓住對方後嘗試固定。成功程度影響效果；攻擊方每超越對抗數值 2 點，可固定對方一肢。
+固定持續至對方掙脫或攻擊方釋放。
+防禦方每被限制一個肢體，在對抗中獲得-2調整值。
+固定方可繼續控制更多四肢，且防禦方的行動只能試圖掙脫。
+掙脫用力量特技進行對抗，公式為：
+&gt;**體型+力量特技+1D10**
+
+防禦方等同或超越攻擊方則掙脫，反之失敗。
+
+**關節技**：
+在已經固定的狀態下可以進行，用力量特技檢定進行對抗。
+攻擊方可嘗試破壞固定中的一肢。
+傷害為：
+&gt;**徒手近戰傷害+1/2對抗差值**
+&gt;**依照部位與傷害決定是否發生弱點部位效果。**
+
+
+**鎖頸**：
+固定的變種，規則相同。
+此外，被鎖頸時需要進行忍耐檢定，難度為攻擊方的傷害，失敗陷入昏迷。
+鎖頸傷害為：
+&gt;**徒手近戰傷害/2**
+&gt;**依照傷害決定是否發生弱點部位效果**
+
+**勒頸：**
+關節技的變種，規則相似。
+攻擊方命中對抗若高於防禦方，不採計傷害，而由攻擊方決定勒暈或勒斃防禦方。
+勒暈：防禦方進行忍耐檢定，難度為攻擊方徒手近戰傷害，防禦成功能保持清醒，失敗昏迷。
+勒斃：同勒暈，防禦成功時對喉嚨(軀幹)造成6點傷害，失敗時死亡。
+
+### 投擲武器
+特殊近戰攻擊，行動前後能移動。
+一回合能投擲一次武器，武器武術大於6後，每2點能多投擲一把特輕刃器(小飛刀)，每4點可以多投一把輕刃器(飛斧)。
+投擲命中與防禦方近戰防禦結果對抗，投擲命中檢定為：
+&gt;**反射＋武器武術、近戰、田徑＋距離調整＋武器靈活度＋1D10**
+
+傷害為：
+&gt;**武器傷害+武器武術調整值**
+&gt;**AP同刺擊**
+
+| 距離   |  難度 | 距離條件與效果|
+|---|---:|---|
+| 至近   |  -5 | 攻擊距離在1m以外且武器射程1%內；傷害取滿（仍計算過穿）。 |
+| 近距離  |  0 | 攻擊距離在武器射程1/4內。                 |
+| 中距離  |  -5 | 攻擊距離為武器射程1/2。                  |
+| 遠距離  |  -10 | 攻擊距離等於武器射程。                    |
+| 極遠距離 |  -15 | 攻擊距離為武器射程兩倍。                   |
+
+
+| 體型 | 飛刀／飛斧投擲距離 |
+|---:|---:|
+| 1–2 | 4m |
+| 3–4 | 6m |
+| 5–6 | 10m |
+| 7–8 | 15m |
+| 9–10 | 20m |
+| 11–12 | 25m |
+| 13–14 | 30m |
+每點力量技能再增加 2m 距離。
+
+### 繳械
+特殊攻擊，行動前後可移動。
+可卸除、偏移或破壞對方正在使用的武器，也可搶走對方叼著的物品。
+判定方式為：
+&gt;**攻擊方：近戰命中判定+武器大小調整值**
+&gt;**防禦方：近戰命中判定+1/2力量特技**
+
+| 武器大小（影響攻擊方數值） | 調整值 |
+|---:|---:|
+| 非常重：巨劍、全身盾  | 0 |
+| 重：步槍、長劍、¾盾、半身盾 | 0 |
+| 中：手槍、衝鋒槍、刀、臂盾 | -3 |
+| 輕：手裡劍、小刀 | -6 |
+
+### 貼身射擊
+特殊攻擊，行動前後可移動。
+判定同近戰先攻判定，使用射擊進行近戰攻擊，傷害為武器子彈傷害。
+不參考武器配件的加值，但採計槍械自身的AG且額外+2。(例：AG+1的手槍用作貼身射擊則判定時調整值+3)
+命中部位1D6決定，射擊次數為槍械的正常射速。
+
+
+
+## 5.命中調整與弱點
+### 近戰命中調整
+
+| 情況            | 原調整值 |
+| ------------- | ---: |
+| 目標躲避中         |   -2 |
+| 強光或沙塵干擾視線     |   -3 |
+| 天生雙關節：抓、逃脫、固定 |   +1 |
+| 僅半身可見         |   -1 |
+| 僅頭肩可見         |   -1 |
+| 僅頭可見          |   -2 |
+| 目標在另一人背後      |   -2 |
+| 瞄準大型弱點        |   -4 |
+| 瞄準小型弱點        |   -6 |
+| 臨時武器          |   -2 |
+
+### 徒手殺人
+
+&gt;**建議由 GM 管理，而非硬性規定。**
+&gt;**徒手殺人須通過同理心檢定：擲 1D10 且結果高於同理心，才能徒手殺人。**
+
+| 情況 | 檢定調整 |
+|---|---:|
+| 角色普遍厭惡人類 | 難度（同理心）-2 |
+| 對方是人民公敵，已／正執行慘無人道計畫 | 難度 -2；GM 極端情況可增加調整值 |
+| 角色普遍正面看待人類 | 難度 +2 |
+| 對方無辜，或無武裝且投降 | 難度 +2 |
+
+
+### 弱點傷害
+
+| 攻擊類型／弱點  | 原規則效果                                                            |
+| -------- | ---------------------------------------------------------------- |
+| 徒手或鈍器：頭  | 單次 4 點傷害會壓陷軟骨並破壞腦部，50% 機率死亡。                                     |
+| 徒手或鈍器：喉  | 單次 4 點傷害壓毀氣管；單次 6 點有 50% 機率毀壞聲帶。                                 |
+| 徒手或鈍器：脊椎 | 單次超過 5 點傷害後，50% 機率死亡，否則癱瘓。                                       |
+| 徒手或鈍器：膝蓋 | 單次 5 點可使其殘廢；即使治療，終身行動力 -2。                                       |
+| 刃器：眼     | 超過 3 點傷害會穿進腦部，立即死亡，否則該眼失明。                                       |
+| 刃器：頸動脈   | 一次造成 3 點傷害後，1D6 分鐘後失血致死。                                         |
+| 刃器：心臟與肺臟 | 心臟單次傷害超過 6 點後，1D10 回合後死亡；若不拔出武器，有機會存活至醫療抵達。肺臟相同，但為 1D10×2 回合後死亡。 |
+| 刃器：膝蓋    | 單次 5 點可使其殘廢；即使治療，終身行動力 -2。                                       |
+| 刃器：腳踝    | 瞄準後單次造成 2 點傷害，永久行動力 -2。                                          |
+
+## 6. 近戰奇襲
+成功的近戰奇襲自動命中且造成最大傷害。被奇襲目標必須不知道攻擊者存在或攻擊意圖；知道其存在但不知道攻擊意圖時，做表演對察言觀色對抗檢定。
+
+不論是否知道攻擊者意圖，攻擊發生時，被攻擊者都可做戰術察覺對攻擊者潛行的對抗檢定；成功可應對，且不算成功奇襲。
+
+潛行奇襲且潛行成功時，攻擊者仍須做命中檢定，以判斷能否無聲擊殺。刺殺睡著敵人難度 15、神智不清敵人 18、清醒敵人 20。失敗仍擊殺成功，但不能阻止敵人在死前發聲。
+
+| 察言觀色調整因素 | 調整值 |
+|---|---:|
+| 戰鬥中 | -5 |
+| 中立環境 | +1 |
+| 和平環境 | -1 |
+| 公共或擁擠環境 | -1 |
+| 孤立地區 | +2 |
+| 敵對環境 | +3 |
+| 家或庇護所 | -2 |
+| 攻擊者是敵人 | +5 |
+| 攻擊者是中立或陌生人 | +1 |
+| 攻擊者是友軍或認識的人 | 0 |
+| 攻擊者是密友、戀人或家人 | -5 |
+| 攻擊者被認定為幫手或殘障人士 | -2 |
+| 攻擊者是小孩或長者 | -2 |
+</textarea></div>
+<script>
+// /* CHAPTERS_START */
+const chapters=[{"id":"attributes","n":"01","title":"屬性","desc":"角色的九項屬性與衍生規則","level":"入門","source":"1_屬性值.md","warning":"屬性點數總額在目前整理稿中未明載。人性值段落有刪除線，保留原稿狀態，不視為現行規則。","scope":"CORE","scopeLabel":"CORE RULE"},{"id":"careers","n":"02","title":"職業","desc":"職業定位、特殊能力與兼職規則","level":"入門","source":"2_職業.md","warning":"職業表目前標示「第一欄」，整理稿未見其他欄內容；建議之後回查來源文件確認是否缺欄。"},{"id":"skills","n":"03","title":"技能","desc":"技能分類、提升方式與技能細節","level":"入門／一般","source":"3_技能.md","warning":"本章原稿附有六項待確認事項；請參見章末清單，不在網站中自行裁定。","scope":"CORE","scopeLabel":"CORE RULE"},{"id":"background","n":"04","title":"角色背景","desc":"天生特質與年齡規則","level":"入門","source":"4_角色背景.md","warning":"天生特質原文註明由 GM 決定是否使用；此條件不改變本章核心規則分類。"},{"id":"funds","n":"05","title":"起始資金","desc":"依職業與等級查閱起始資金","level":"入門","source":"5_起始資料.md","warning":"目前只含起始資金表；其他起始配備或創角流程若有規則，仍待補充來源。"},{"id":"equipment","n":"06","title":"武器與護甲","desc":"裝備分類、代碼、護甲與攜行規則","level":"一般","source":"6_武器與護甲.md","warning":"武器、彈藥及改造數據有多處引用未上傳的採購書／採購表；本版不虛構商品資料。"},{"id":"combat","n":"07","title":"遠程戰鬥","desc":"回合、行動、先攻、索敵、遠程攻擊與特殊武器","level":"進階","source":"7_戰鬥+.md","warning":"依新版整理稿重新排版；原文中的未解釋欄位、外部資料依賴與規則敘述均保留，未代為裁定。","scope":"CORE","scopeLabel":"CORE RULE"},{"id":"melee","n":"08","title":"近戰戰鬥","desc":"近戰攻防、武術、傷害、防禦、特殊動作與奇襲","level":"進階","source":"近戰規則｜目前討論版.md","warning":"本章收錄目前討論版；章末列有尚待討論項目，尚未裁定的內容應視為討論稿。","scope":"CORE","scopeLabel":"CORE RULE"},{"id":"medical","n":"09","title":"醫療相關","desc":"血量、傷害、部位、急救、治療與特殊傷害","level":"一般／進階","source":"8_醫療相關.md","warning":"本章依提供原稿列為核心規則；原稿中的疑問標記與未明確處理處均保留，規則內容未代為修訂。","scope":"CORE","scopeLabel":"CORE RULE"},{"id":"vehicles","n":"10","title":"裝甲載具相關","desc":"裝甲、載具損壞、穿透與震盪傷害","level":"進階","scope":"OPTIONAL","source":"9_裝甲載具相關.md","warning":"進階可選規則；是否採用由 GM 與團體決定。此章依專案提供原稿收錄，未補寫或裁定規則。"},{"id":"aircraft","n":"11","title":"飛機相關","desc":"定翼機、旋翼機、空對地與空戰規則","level":"進階","scope":"OPTIONAL","source":"10_飛機相關.md","warning":"進階可選規則；是否採用由 GM 與團體決定。此章依專案提供原稿收錄，未補寫或裁定規則。"},{"id":"mood","n":"12","title":"心情值與個人特質","desc":"心情值、崩潰事件與特質表擴充","level":"進階","scope":"OPTIONAL","scopeLabel":"OPTIONAL RULE","source":"11_心情值與個人特質.md","warning":"可選章節；具體使用規則由 GM 決定。依專案提供原稿收錄。"}];
+// /* CHAPTERS_END */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let pendingSearch=null;
+function normalizedSearchMap(text){let normalized='',starts=[],ends=[];for(let i=0;i<text.length;){const cp=String.fromCodePoint(text.codePointAt(i)),end=i+cp.length;for(const ch of cp.normalize('NFKC').toLocaleLowerCase()){if(/[\s\p{P}\p{S}]/u.test(ch))continue;normalized+=ch;starts.push(i);ends.push(end)}i=end}return{normalized,starts,ends}}
+function focusSearchMatch(term){const root=$('#chapter-content');if(!root||!term)return false;root.querySelectorAll('mark.search-hit').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));root.normalize();const needle=normalizedSearchMap(term).normalized;if(!needle)return false;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){const text=node.nodeValue||'';if(!text.trim())continue;const map=normalizedSearchMap(text),at=map.normalized.indexOf(needle);if(at<0)continue;const start=map.starts[at],end=map.ends[at+needle.length-1];if(start==null||end==null)continue;const tail=node.splitText(end),hit=node.splitText(start),mark=document.createElement('mark');mark.className='search-hit';hit.parentNode.insertBefore(mark,hit);mark.appendChild(hit);const fold=mark.closest('details.fold-section');if(fold)fold.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>mark.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'})));return true}return false}
+
+function escapeHtml(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
+function slugify(s){return s.toLowerCase().replace(/<[^>]*>/g,'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'section'}
+function inline(s){
+ let raw=[]; const hold=x=>{let k=`@@RAW${raw.length}@@`;raw.push(x);return k};
+ s=s.replace(/<br\s*\/?>/gi,()=>hold('<br>')).replace(/<mark data-background="(?:ff9999|f4cccc)">/g,m=>hold(m)).replace(/<\/mark>/g,()=>hold('</mark>')).replace(/<span style="color:#0000ff">/g,()=>hold('<span style="color:#0000ff">')).replace(/<\/span>/g,()=>hold('</span>'));
+ let out=escapeHtml(s);
+ out=out.replace(/`([^`]+)`/g,'<code>$1</code>');out=out.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+ out=out.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/~~(.+?)~~/g,'<del>$1</del>').replace(/(^|[^*])\*([^*]+)\*(?!\*)/g,'$1<em>$2</em>');
+ out=out.replace(/https?:\/\/[^\s&lt;]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+ out=out.replace(/@@RAW(\d+)@@/g,(_,i)=>raw[Number(i)]);return out;
+}
+function splitCells(line){let s=line.trim();if(s.startsWith('|'))s=s.slice(1);if(s.endsWith('|'))s=s.slice(0,-1);return s.split(/(?<!\\)\|/).map(x=>x.trim().replaceAll('\\|','|'))}
+function renderMarkdown(md){
+ const lines=md.replace(/\r/g,'').split('\n');let out='',toc=[],i=0,seenH1=false;
+ const isTableSep=s=>/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(s);
+ const isBlock=s=>/^\s*(#{1,6}\s|>\s?|[-*+]\s+|\d+[.)]\s+|\|)/.test(s);
+ while(i<lines.length){let line=lines[i];if(!line.trim()){i++;continue}
+  let m=line.match(/^\s*(#{1,6})\s+(.+?)\s*#*\s*$/);if(m){let lev=m[1].length,text=m[2].trim(),slug=slugify(text);let count=0,base=slug;while(document.getElementById('md-'+slug)||toc.some(x=>x.id==='md-'+slug))slug=base+'-'+(++count);let id='md-'+slug;if(lev===1&&!seenH1){seenH1=true;i++;continue}out+=`<h${lev} id="${id}">${inline(text)}</h${lev}>`;if(lev>=2&&lev<=4)toc.push({id,text:text.replace(/\*\*/g,'').replace(/~~/g,''),level:lev});i++;continue}
+  if(i+1<lines.length&&line.includes('|')&&isTableSep(lines[i+1])){let heads=splitCells(line);i+=2;let rows=[];while(i<lines.length&&lines[i].includes('|')&&lines[i].trim()){rows.push(splitCells(lines[i]));i++}out+='<div class="table-wrap"><table><thead><tr>'+heads.map(c=>`<th>${inline(c)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+heads.map((_,j)=>`<td>${inline(r[j]||'')}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>';continue}
+  if(/^\s*>/.test(line)){let q=[];while(i<lines.length&&/^\s*>/.test(lines[i]))q.push(lines[i++].replace(/^\s*>\s?/,'').trim());out+=`<blockquote>${q.map(x=>`<p>${inline(x)}</p>`).join('')}</blockquote>`;continue}
+  if(/^\s*([-*+]\s+|\d+[.)]\s+)/.test(line)){let ordered=/^\s*\d+[.)]\s+/.test(line),tag=ordered?'ol':'ul',items=[];while(i<lines.length&&/^\s*([-*+]\s+|\d+[.)]\s+)/.test(lines[i]))items.push(lines[i++].replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/,''));out+=`<${tag}>${items.map(x=>`<li>${inline(x)}</li>`).join('')}</${tag}>`;continue}
+  if(/^\s*---+\s*$/.test(line)){out+='<hr>';i++;continue}
+  let p=[line.trim()];i++;while(i<lines.length&&lines[i].trim()&&!isBlock(lines[i]))p.push(lines[i++].trim());out+=`<p>${p.map(inline).join('<br>')}</p>`;
+ }
+ return {html:out,toc};
+}
+function addChapter(title,desc,md,scope,scopeLabel,level){const id='custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);const n=String(chapters.length+1).padStart(2,'0');const c={id,n,title,desc:desc||'自訂章節',level:level||'一般',scope:scope||'CORE',scopeLabel:scopeLabel||((scope||'CORE')==='OPTIONAL'?'OPTIONAL RULE':'CORE RULE'),source:'使用者新增',warning:'使用者建立的自訂章節。'};chapters.push(c);const ta=document.createElement('textarea');ta.className='source-store';ta.id='source-'+id;ta.setAttribute('aria-hidden','true');ta.value=md;ta.textContent=md;$('#content-data').appendChild(ta);makeNav();go('chapter/'+id);return c}
+function makeNav(){chapters.forEach((c,i)=>c.n=String(i+1).padStart(2,'0'));let nav=$('#chapter-nav');nav.innerHTML=chapters.map(c=>`<a class="nav-item" data-chapter="${c.id}" href="#chapter/${c.id}"><span>${c.n}　${c.title}</span><small>${c.scope||'CORE'}</small></a>`).join('');if($('#path-grid'))$('#path-grid').innerHTML=chapters.map(c=>`<a class="path-card" href="#chapter/${c.id}"><span class="n">STEP ${c.n}</span><b>${c.title}</b><small>${c.desc}</small></a>`).join('');$('#chapter-grid').innerHTML=chapters.map(c=>`<a class="chapter-card" href="#chapter/${c.id}"><div class="cardtop"><span class="n">CHAPTER ${c.n}</span><span class="scope">${c.scope||'CORE'}</span></div><b>${c.title}</b><small>${c.desc} · ${c.level}</small></a>`).join('');}
+function setActive(id){$$('.nav-item').forEach(a=>a.classList.toggle('active',a.dataset.chapter===id||(!id&&a.dataset.route==='home')||false))}
+function go(route){location.hash=route}
+function foldSections(root){
+ const headings=[...root.querySelectorAll(':scope > h2')];
+ headings.forEach(h=>{
+  if(h.closest('details.fold-section'))return;
+  const details=document.createElement('details');details.className='fold-section';
+  const summary=document.createElement('summary');
+  const body=document.createElement('div');body.className='fold-body';
+  h.parentNode.insertBefore(details,h);details.append(summary,body);summary.appendChild(h);
+  let node=details.nextSibling;
+  while(node){if(node.nodeType===1&&node.matches('h2'))break;const next=node.nextSibling;body.appendChild(node);node=next}
+ });
+}
+function updateTocHighlight(){
+ const links=$$('#toc a[href^="#"]');
+ if(!links.length)return;
+ let current=links[0];
+ const offset=110;
+ for(const a of links){
+  const target=document.getElementById(a.getAttribute('href').slice(1));
+  if(!target)continue;
+  const rect=target.getBoundingClientRect();
+  if(rect.top<=offset)current=a;
+  else break;
+ }
+ links.forEach(a=>a.classList.toggle('current',a===current));
+}
+function renderReader(id){let c=chapters.find(x=>x.id===id);if(!c){go('home');return}$('#home-view').classList.add('hide');$('#reader-view').classList.remove('hide');$('#reader-title').textContent=`${c.n}　${c.title}`;$('#reader-desc').textContent=c.desc;$('#crumb').textContent=`FIELD MANUAL / ${c.scope==='OPTIONAL'?'OPTIONAL RULES':'CORE RULES'} / CHAPTER ${c.n}`;$('#reader-meta').innerHTML=`<span class="tag">${escapeHtml(c.scopeLabel||((c.scope==='OPTIONAL')?'OPTIONAL RULE':'CORE RULE'))}</span><span class="tag gray">${escapeHtml(c.level)}</span><span class="tag gray">SOURCE · ${c.source}</span>`;$('#reader-warning').innerHTML=`<div class="warning"><b>來源與編輯提醒</b>　${escapeHtml(c.warning)}</div>`;let src=$(`#source-${c.id}`).value;let parsed=renderMarkdown(src);$('#chapter-content').innerHTML=parsed.html;foldSections($('#chapter-content'));$('#chapter-editor').value=src;$('#chapter-title-editor').value=c.title;$('#chapter-desc-editor').value=c.desc||'';$('#chapter-scope-editor').value=c.scope||'CORE';$('#chapter-scope-label-editor').value=c.scopeLabel||((c.scope==='OPTIONAL')?'OPTIONAL RULE':'CORE RULE');$('#chapter-level-editor').value=c.level||'一般';$('#toc').innerHTML=parsed.toc.length?parsed.toc.map(t=>`<a href="#${t.id}" style="padding-left:${8+(t.level-2)*10}px">${escapeHtml(t.text)}</a>`).join(''):'<a>本章沒有次標題</a>';$('#right-title').textContent=`CHAPTER ${c.n} / PAGE INDEX`;let idx=chapters.findIndex(x=>x.id===id);$('#prev-btn').disabled=idx===0;$('#next-btn').disabled=idx===chapters.length-1;$('#prev-btn').onclick=()=>idx>0&&go('chapter/'+chapters[idx-1].id);$('#next-btn').onclick=()=>idx<chapters.length-1&&go('chapter/'+chapters[idx+1].id);$('#home-btn').onclick=()=>go('home');$('#edit-area').open=false;setActive(id);window.scrollTo(0,0);updateTocHighlight();if(pendingSearch){const term=pendingSearch.term;pendingSearch=null;setTimeout(()=>focusSearchMatch(term),40)}}
+function renderRoute(){let h=decodeURIComponent(location.hash.slice(1)||'home');if(h==='home'||h===''){ $('#reader-view').classList.add('hide');$('#home-view').classList.remove('hide');let introEl=$('#home-source-intro');let parsed=renderMarkdown(introEl?introEl.value:'');$('#home-intro').innerHTML=parsed.html;foldSections($('#home-intro'));if($('#home-editor')&&!$('#home-edit-area').open)$('#home-editor').value=introEl?introEl.value:'';$('#right-title').textContent='HOME / PAGE INDEX';$('#toc').innerHTML=parsed.toc.length?parsed.toc.map(t=>`<a href="#${t.id}">${escapeHtml(t.text)}</a>`).join(''):'<a href="#chapter-grid">章節目錄</a>';setActive(null);window.scrollTo(0,0);updateTocHighlight();return}if(h.startsWith('chapter/')){renderReader(h.split('/')[1]);return}go('home')}
+function setupSearch(){
+ const input=$('#search'),box=$('#search-results');
+ const normalize=t=>String(t||'').normalize('NFKC').toLocaleLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
+ function find(){
+  const q=input.value.trim(), nq=normalize(q);
+  if(!nq){box.classList.remove('show');box.innerHTML='';return}
+  if(nq.length<2){box.innerHTML='<div class="sr-empty">請輸入至少兩個字元。</div>';box.classList.add('show');return}
+  const hits=[],seen=new Set();
+  for(const c of chapters){
+   const src=$(`#source-${c.id}`);
+   if(!src)continue;
+   const md=(src.value||src.textContent||'').replace(/\r/g,'');
+   for(const line of md.split('\n')){
+    const plain=line.replace(/^\s*#{1,6}\s*/, '').replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/,'').replace(/[|*_~`>]/g,'').trim();
+    if(!plain||!normalize(plain).includes(nq))continue;
+    const key=c.id+'|'+plain;if(seen.has(key))continue;seen.add(key);
+    hits.push({c,line:plain});if(hits.length>=40)break;
+   }
+   if(hits.length>=40)break;
+  }
+  box.innerHTML=hits.length?hits.slice(0,30).map(h=>`<a class="sr-item" href="#chapter/${h.c.id}"><b>${h.c.n}　${escapeHtml(h.c.title)}${h.c.scope==='OPTIONAL'?' · 可選':''}</b><small>${escapeHtml(h.line.slice(0,180))}</small></a>`).join(''):'<div class="sr-empty">找不到符合的文字。</div>';
+  box.classList.add('show');
+ }
+ input.addEventListener('input',find);input.addEventListener('search',find);
+ input.addEventListener('keydown',e=>{if(e.key==='Escape'){box.classList.remove('show');input.blur()}if(e.key==='Enter'){const first=box.querySelector('a');if(first){const href=first.getAttribute('href'),term=input.value.trim();box.classList.remove('show');if(location.hash==='#'+href.slice(1)){pendingSearch=null;focusSearchMatch(term)}else{pendingSearch={term};location.hash=href}}}});
+ document.addEventListener('click',e=>{if(!e.target.closest('.searchbox'))box.classList.remove('show')});
+ box.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;box.classList.remove('show');const href=a.getAttribute('href'),term=input.value.trim();if(location.hash==='#'+href.slice(1)){pendingSearch=null;focusSearchMatch(term)}else pendingSearch={term}});
+}
+function saveCurrentChapterFields(){
+ const h=decodeURIComponent(location.hash.slice(1)||'');
+ if(!h.startsWith('chapter/'))return;
+ const id=h.split('/')[1],c=chapters.find(x=>x.id===id);
+ if(!c)return;
+ const src=$(`#source-${id}`);
+ if(src&&$('#chapter-editor')){src.value=$('#chapter-editor').value;src.textContent=src.value}
+ if($('#chapter-title-editor'))c.title=$('#chapter-title-editor').value.trim()||c.title;
+ if($('#chapter-desc-editor'))c.desc=$('#chapter-desc-editor').value.trim();
+ if($('#chapter-scope-editor'))c.scope=$('#chapter-scope-editor').value;
+ if($('#chapter-scope-label-editor'))c.scopeLabel=$('#chapter-scope-label-editor').value.trim()||(c.scope==='OPTIONAL'?'OPTIONAL RULE':'CORE RULE');
+ if($('#chapter-level-editor'))c.level=$('#chapter-level-editor').value.trim()||'一般';
+}
+function exportOfflineHtml(){
+ const homeSrc=$('#home-source-intro');
+ if(homeSrc&&$('#home-editor')){homeSrc.value=$('#home-editor').value;homeSrc.textContent=homeSrc.value}
+ saveCurrentChapterFields();
+ makeNav();
+ $$('.source-store').forEach(el=>{el.textContent=el.value});
+ let exported='<!doctype html>\n'+document.documentElement.outerHTML;
+ const startMarker='// /* CHAPTERS_START */';
+ const endMarker='// /* CHAPTERS_END */';
+ const sIdx=exported.indexOf(startMarker);
+ const eIdx=exported.indexOf(endMarker);
+ if(sIdx!==-1&&eIdx!==-1&&eIdx>sIdx){
+  const safeJson=JSON.stringify(chapters).replace(/<\/script>/gi,'<\\/script>');
+  exported=exported.slice(0,sIdx)+startMarker+'\nconst chapters='+safeJson+';\n'+exported.slice(eIdx);
+ }
+ const blob=new Blob([exported],{type:'text/html;charset=utf-8'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='2053_規則手冊_完稿.html';
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('#apply-edit').addEventListener('click',()=>{const id=decodeURIComponent(location.hash.slice(1)).split('/')[1];if(!chapters.find(x=>x.id===id))return;saveCurrentChapterFields();makeNav();renderReader(id);$('#edit-area').open=true});
+$('#chapter-scope-editor').addEventListener('change',e=>{const f=$('#chapter-scope-label-editor');if(!f.value||f.value==='CORE RULE'||f.value==='OPTIONAL RULE')f.value=e.target.value==='OPTIONAL'?'OPTIONAL RULE':'CORE RULE'});
+$('#home-apply').addEventListener('click',()=>{const src=$('#home-source-intro');src.value=$('#home-editor').value;src.textContent=src.value;const wasOpen=$('#home-edit-area').open;renderRoute();$('#home-editor').value=src.value;$('#home-edit-area').open=wasOpen});
+$('#home-export').addEventListener('click',exportOfflineHtml);
+$('#delete-chapter').addEventListener('click',()=>{const id=decodeURIComponent(location.hash.slice(1)).split('/')[1],c=chapters.find(x=>x.id===id);if(!c)return;if(!confirm(`確定刪除「${c.title}」？此變更只會留在目前瀏覽狀態，匯出新版 HTML 後才會寫入檔案。`))return;const i=chapters.findIndex(x=>x.id===id);chapters.splice(i,1);const store=$(`#source-${id}`);if(store)store.remove();makeNav();go('home')});
+$('#download-html').addEventListener('click',exportOfflineHtml);
+$('#new-chapter-scope').addEventListener('change',e=>{const f=$('#new-chapter-scope-label');if(!f.value||f.value==='CORE RULE'||f.value==='OPTIONAL RULE')f.value=e.target.value==='OPTIONAL'?'OPTIONAL RULE':'CORE RULE'});
+$('#add-chapter-open').addEventListener('click',()=>$('#add-chapter-form').classList.remove('hide'));
+$('#add-chapter-cancel').addEventListener('click',()=>$('#add-chapter-form').classList.add('hide'));
+$('#add-chapter-confirm').addEventListener('click',()=>{const title=$('#new-chapter-title').value.trim();const md=$('#new-chapter-content').value.trim();if(!title){alert('請先輸入章節名稱。');return}if(!md){alert('請輸入章節內容。');return}addChapter(title,$('#new-chapter-desc').value.trim(),md,$('#new-chapter-scope').value,$('#new-chapter-scope-label').value.trim(),$('#new-chapter-level').value.trim());$('#add-chapter-form').classList.add('hide');$('#new-chapter-title').value='';$('#new-chapter-desc').value='';$('#new-chapter-content').value='';$('#new-chapter-scope').value='OPTIONAL';$('#new-chapter-scope-label').value='OPTIONAL RULE';$('#new-chapter-level').value='進階';});
+makeNav();setupSearch();document.addEventListener('click',e=>{const a=e.target.closest('.toc a');if(!a)return;const target=document.getElementById(a.getAttribute('href').slice(1));if(target){e.preventDefault();const fold=target.closest('details.fold-section');if(fold)fold.open=true;requestAnimationFrame(()=>target.scrollIntoView({behavior:'smooth',block:'start'}))}});window.addEventListener('scroll',updateTocHighlight,{passive:true});window.addEventListener('hashchange',renderRoute);renderRoute();
+</script>
+</body></html>
