@@ -3,325 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1215">
     <title>史某雷特彈道模擬器</title>
-    <!-- Tailwind CSS CDN for styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f0f4f8;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start; 
-            min-height: 100vh; 
-            padding: 20px;
-        }
-        .container {
-            background-color: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            padding: 30px;
-            max-width: 900px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        .image-container-wrapper {
-            position: relative;
-            width: 100%;
-            height: min(500px, 70vh);
-            min-height: 260px;
-            border: 2px dashed #cbd5e1; 
-            border-radius: 8px;
-            overflow: hidden; 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #e2e8f0; 
-        }
-        #targetImage {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain; 
-            display: block; 
-        }
-        #drawingCanvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%; 
-            height: 100%;
-            z-index: 10; 
-            cursor: crosshair; 
-        }
-        .input-group {
-            display: flex;
-            flex-wrap: wrap; 
-            gap: 15px;
-            justify-content: center;
-            align-items: center;
-        }
-        .input-item {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-        .input-item label {
-            font-size: 0.9rem;
-            color: #475569; 
-            margin-bottom: 4px;
-        }
-        .input-item input,
-        .input-item select {
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1; 
-            border-radius: 6px;
-            font-size: 1rem;
-            width: 100px; 
-            text-align: center;
-            background-color: #fff;
-        }
-        .button-primary {
-            background-color: #3b82f6; /* Blue 500 */
-            color: white;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
-        .button-primary:hover {
-            background-color: #2563eb; /* Blue 600 */
-        }
-        .button-primary:disabled {
-            background-color: #9ca3af;
-            cursor: not-allowed;
-        }
-        .message-box {
-            background-color: #f8fafc; 
-            border: 1px solid #e2e8f0; 
-            border-radius: 8px;
-            padding: 20px;
-            white-space: pre-wrap; 
-            line-height: 1.5; 
-            font-size: 0.95rem;
-            color: #334155; 
-            min-height: 150px;
-            overflow-y: auto; 
-        }
-        .target-library {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            padding: 10px;
-            background-color: #f1f5f9; 
-            border-radius: 8px;
-        }
-        .target-library-item {
-            width: 60px; 
-            height: 60px;
-            object-fit: cover;
-            border-radius: 6px;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: border-color 0.2s ease;
-        }
-        .target-library-item.selected {
-            border-color: #3b82f6; 
-        }
-        .target-library-item:hover {
-            border-color: #60a5fa; 
-        }
-        .target-library-item:disabled {
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
-        .impact-point {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-weight: bold;
-            font-size: 0.6rem;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            box-sizing: border-box;
-        }
-        .point-A { background-color: #1e3a8a; }
-        .point-impact { background-color: #dc2626; }
-        .pellet-point {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background-color: #fb923c;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            z-index: 11;
-        }
-        /* Preset styles */
-        .preset-section {
-            background-color: #f1f5f9;
-            border-radius: 8px;
-            padding: 12px 16px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-        }
-        .preset-section label {
-            font-size: 0.9rem;
-            color: #475569;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        .preset-slots {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            flex: 1;
-        }
-        .preset-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            cursor: pointer;
-            border: none;
-            background: none;
-            padding: 0;
-        }
-        .preset-slot {
-            width: 52px;
-            height: 36px;
-            border-radius: 6px;
-            border: 2px solid #cbd5e1;
-            background-color: #fff;
-            font-size: 0.7rem;
-            color: #94a3b8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            position: relative;
-            overflow: hidden;
-            padding: 2px 4px;
-            text-align: center;
-            line-height: 1.2;
-        }
-        .preset-slot.filled {
-            border-color: #3b82f6;
-            background-color: #eff6ff;
-            color: #1e40af;
-            font-size: 0.65rem;
-            font-weight: 600;
-        }
-        .preset-slot.filled:hover {
-            background-color: #dbeafe;
-        }
-        .preset-slot:not(.filled):hover {
-            border-color: #60a5fa;
-            background-color: #f0f9ff;
-        }
-        .preset-slot-name {
-            font-size: 0.6rem;
-            color: #64748b;
-            text-align: center;
-            max-width: 52px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .preset-actions {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-        .button-save-preset {
-            background-color: #10b981;
-            color: white;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            border: none;
-            transition: background-color 0.2s ease;
-        }
-        .button-save-preset:hover { background-color: #059669; }
-        .button-delete-preset {
-            background-color: #ef4444;
-            color: white;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            border: none;
-            transition: background-color 0.2s ease;
-        }
-        .button-delete-preset:hover { background-color: #dc2626; }
-        .preset-selected-indicator {
-            font-size: 0.8rem;
-            color: #3b82f6;
-            font-weight: 600;
-        }
-        .preset-name-input {
-            padding: 6px 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            width: 120px;
-        }
-        .button-export-preset {
-            background-color: #8b5cf6;
-            color: white;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            border: none;
-            transition: background-color 0.2s ease;
-        }
-        .button-export-preset:hover { background-color: #7c3aed; }
-        .button-import-preset {
-            background-color: #f59e0b;
-            color: white;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            border: none;
-            transition: background-color 0.2s ease;
-        }
-        .button-import-preset:hover { background-color: #d97706; }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.7; transform: scale(1.06); }
-        }
+        :root{color-scheme:dark;--bg:#0d1215;--panel:#141c20;--panel2:#11191c;--line:#2a383b;--ink:#e1e8e4;--muted:#94a29d;--soft:#70807a;--lime:#bcda78;--cyan:#75c7c1;--orange:#e7a064;--sans:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+        *{box-sizing:border-box}
+        body{margin:0;font-family:var(--sans);background:radial-gradient(ellipse at 50% 0,#182326 0,transparent 60%),var(--bg);color:var(--ink);display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:20px 16px 32px}
+        .container{background:var(--panel2);border:1px solid var(--line);padding:24px;max-width:920px;width:100%;display:flex;flex-direction:column;gap:16px}
+        .tool-head{border-bottom:1px solid var(--line);padding-bottom:14px}
+        .tool-head .label{font:12px var(--mono);letter-spacing:.16em;color:var(--lime)}
+        .tool-head h1{font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.25;margin:8px 0 4px}
+        .tool-head p{color:var(--muted);margin:4px 0 0}
+        .tool-nav{font-size:.875rem;margin-top:10px}
+        .tool-nav a{color:var(--lime);text-decoration:none}
+        .tool-nav a:hover{text-decoration:underline}
+        .image-container-wrapper{position:relative;width:100%;height:min(500px,70vh);min-height:260px;border:1px dashed #3d4f52;border-radius:2px;overflow:hidden;display:flex;justify-content:center;align-items:center;background:#0b1113}
+        #targetImage{max-width:100%;max-height:100%;object-fit:contain;display:block}
+        #drawingCanvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:10;cursor:crosshair}
+        #imagePlaceholder{color:var(--muted);font-size:1.05rem;padding:0 16px;text-align:center;z-index:1}.image-container-wrapper:has(#targetImage:not([src=""])) #imagePlaceholder{display:none}
+        .toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+        .input-group{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-end;background:var(--panel);border:1px solid var(--line);padding:16px}
+        .input-item{display:flex;flex-direction:column;align-items:flex-start}
+        .input-item label{font:11px var(--mono);letter-spacing:.08em;color:var(--lime);margin-bottom:5px}
+        .input-item input,.input-item select{padding:9px 10px;border:1px solid #344346;background:#0b1113;color:var(--ink);font-size:.95rem;width:112px;text-align:center}
+        .input-item select{width:150px;text-align:left}
+        .input-item input:focus,.input-item select:focus,.preset-name-input:focus{outline:none;border-color:var(--lime)}
+        .button-primary{display:inline-block;background:var(--panel);border:1px solid #344346;color:var(--lime);padding:10px 18px;font-size:.95rem;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s,background .15s;text-decoration:none}
+        .button-primary:hover{border-color:var(--lime);background:#1c2828}
+        .button-primary:disabled{color:var(--soft);border-color:var(--line);cursor:not-allowed}
+        .button-primary.shoot{border-color:#647b48;background:#172124;color:var(--lime);padding:11px 22px}
+        .button-primary.shoot:hover{border-color:var(--lime)}
+        .button-primary.sound{color:var(--cyan)}
+        .message-box{background:#0b1113;border:1px solid var(--line);padding:16px 18px;white-space:pre-wrap;line-height:1.6;font-size:.95rem;color:var(--ink);min-height:140px;overflow-y:auto}
+        .target-library{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line)}
+        .target-library-label{color:var(--muted);font-size:.875rem}
+        .target-library-item{width:60px;height:60px;object-fit:cover;border-radius:2px;cursor:pointer;border:2px solid transparent;transition:border-color .2s ease}
+        .target-library-item.selected{border-color:var(--lime)}
+        .target-library-item:hover{border-color:var(--cyan)}
+        .target-library-item:disabled{cursor:not-allowed;opacity:.7}
+        .impact-point{position:absolute;width:10px;height:10px;border-radius:50%;display:flex;justify-content:center;align-items:center;color:#0d1215;font-weight:bold;font-size:.6rem;pointer-events:none;transform:translate(-50%,-50%);box-sizing:border-box;z-index:12}
+        .point-A{background-color:var(--cyan)}
+        .point-impact{background-color:#e5534b}
+        .pellet-point{position:absolute;width:4px;height:4px;border-radius:50%;background-color:var(--orange);pointer-events:none;transform:translate(-50%,-50%);z-index:11}
+        .preset-section{background:var(--panel);border:1px solid var(--line);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+        .preset-section-label{font:11px var(--mono);letter-spacing:.1em;color:var(--lime);white-space:nowrap}
+        .preset-slots{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 340px;max-width:520px}
+        .preset-btn{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border:none;background:none;padding:0}
+        .preset-slot{width:52px;height:36px;border-radius:2px;border:1px solid #344346;background:#0b1113;font-size:.7rem;color:var(--soft);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s ease,color .15s ease,background .15s ease;position:relative;overflow:hidden;padding:2px 4px;text-align:center;line-height:1.2}
+        .preset-slot.filled{border-color:#647b48;background:#172124;color:var(--lime);font-size:.65rem;font-weight:600}
+        .preset-slot.filled:hover{border-color:var(--lime)}
+        .preset-slot:not(.filled):hover{border-color:var(--cyan);color:var(--cyan)}
+        .preset-slot-name{font-size:.6rem;color:var(--soft);text-align:center;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .preset-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+        .preset-name-input{padding:8px 10px;border:1px solid #344346;background:#0b1113;color:var(--ink);font-size:.85rem;width:120px}
+        .preset-name-input::placeholder{color:var(--soft)}
+        .preset-selected-indicator{font-size:.8rem;color:var(--lime);font-weight:600}
+        .hidden{display:none!important}
+        @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.06)}}
     </style>
 </head>
 <body>
     <div class="container">
+        <header class="tool-head">
+            <div class="label">TOOLS / SHOOTING SIMULATOR</div>
+            <h1>史某雷特彈道模擬器</h1>
+            <p>射擊命中與偏移模擬：上傳目標圖、點選 A 點，設定參數後開始射擊。</p>
+            <div class="tool-nav"><a href="../../">← 返回首頁</a> · <a href="../">輔助工具</a> · <a href="../../manual/">規則手冊</a></div>
+        </header>
         <div class="image-container-wrapper" id="imageContainerWrapper">
             <img id="targetImage" src="" alt="Target Image" class="hidden">
             <canvas id="drawingCanvas"></canvas>
-            <span id="imagePlaceholder" class="text-gray-500 text-lg">上傳圖像或從圖庫選擇(最多十張)</span>
+            <span id="imagePlaceholder">上傳圖像或從圖庫選擇(最多十張)</span>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <label for="imageUpload" class="button-primary cursor-pointer text-center">上傳圖像</label>
+        <div class="toolbar">
+            <label for="imageUpload" class="button-primary">上傳圖像</label>
             <input type="file" id="imageUpload" accept="image/*" class="hidden" multiple>
-            <label for="soundUpload" class="button-primary cursor-pointer text-center bg-green-500 hover:bg-green-600">上傳自訂槍聲音效 (.mp3)</label>
+            <label for="soundUpload" class="button-primary sound">上傳自訂槍聲音效 (.mp3)</label>
             <input type="file" id="soundUpload" accept="audio/mpeg" class="hidden">
         </div>
 
@@ -368,28 +126,28 @@
                     <option value="rpg">RPG (偏移x25)</option>
                 </select>
             </div>
-            <button id="simulateButton" class="button-primary">開始射擊</button>
+            <button id="simulateButton" class="button-primary shoot">開始射擊</button>
         </div>
 
         <!-- Preset Section -->
         <div class="preset-section" id="presetSection">
-            <label>⚙️ 預設組合:</label>
+            <label class="preset-section-label">⚙️ 預設組合:</label>
             <div class="preset-slots" id="presetSlots">
                 <!-- slots rendered by JS -->
             </div>
             <div class="preset-actions">
                 <input type="text" id="presetNameInput" class="preset-name-input" placeholder="預設名稱" maxlength="12">
-                <button id="savePresetBtn" class="button-save-preset">儲存至選取</button>
-                <button id="deletePresetBtn" class="button-delete-preset">刪除選取</button>
-                <button id="exportPresetsBtn" class="button-export-preset">📤 匯出預設</button>
-                <label for="importPresetsFile" class="button-import-preset" style="cursor:pointer;">📥 匯入預設</label>
+                <button id="savePresetBtn" class="button-primary">儲存至選取</button>
+                <button id="deletePresetBtn" class="button-primary">刪除選取</button>
+                <button id="exportPresetsBtn" class="button-primary">📤 匯出預設</button>
+                <label for="importPresetsFile" class="button-primary" style="cursor:pointer;">📥 匯入預設</label>
                 <input type="file" id="importPresetsFile" accept=".json" class="hidden">
             </div>
             <span id="presetSelectedLabel" class="preset-selected-indicator"></span>
         </div>
 
         <div class="target-library" id="targetLibrary">
-            <span class="text-gray-600 text-sm">目標庫:</span>
+            <span class="target-library-label">目標庫:</span>
         </div>
 
         <div class="message-box" id="messageBox">
@@ -504,8 +262,8 @@
             spreadDiv.style.width = `${radiusPx * 2 * center.scaleX}px`;
             spreadDiv.style.height = `${radiusPx * 2 * center.scaleY}px`;
             spreadDiv.style.borderRadius = '50%';
-            spreadDiv.style.backgroundColor = 'rgba(220, 38, 38, 0.3)';
-            spreadDiv.style.border = '1px solid #dc2626';
+            spreadDiv.style.backgroundColor = 'rgba(229, 83, 75, 0.28)';
+            spreadDiv.style.border = '1px solid #e5534b';
             spreadDiv.style.left = `${center.x}px`;
             spreadDiv.style.top = `${center.y}px`;
             spreadDiv.textContent = number;
@@ -723,7 +481,7 @@
             if (d10Roll === 10) {
                 criticalBonus = rollDice(10);
                 const attackEffectRoll = rollDice(10);
-                criticalMessage = `<br><span style="color:#15803d;font-weight:bold;">大成功：額外加值1D10 (${criticalBonus})；攻擊特大成功檢定1D10 (${attackEffectRoll})${attackEffectRoll >= 9 ? '，達到特大成功門檻（效果需依規則/GM處理）' : '，未達特大成功門檻'}。</span>`;
+                criticalMessage = `<br><span style="color:#bcda78;font-weight:bold;">大成功：額外加值1D10 (${criticalBonus})；攻擊特大成功檢定1D10 (${attackEffectRoll})${attackEffectRoll >= 9 ? '，達到特大成功門檻（效果需依規則/GM處理）' : '，未達特大成功門檻'}。</span>`;
             }
             const totalACPlusD10 = totalAC + d10Roll + criticalBonus;
             if (weaponMode === 'grenade') {
@@ -736,7 +494,7 @@
             let firstShotImpactPx = { ...pointACoords };
             let firstShotMessage = `第一發 (1): 總AC加值 (${totalAC}) + 1D10 (${d10Roll})${d10Roll === 10 ? ` + 大成功額外1D10 (${criticalBonus})` : ''} = ${totalACPlusD10} 對比 命中難度 (${difficultyCm})。<br>`;
             if (totalACPlusD10 >= difficultyCm) {
-                firstShotMessage += `結果: <span style="color: #22c55e; font-weight: bold;">命中!</span> 第一發落在A點。`;
+                firstShotMessage += `結果: <span style="color: #bcda78; font-weight: bold;">命中!</span> 第一發落在A點。`;
             } else {
                 const baseDeviationCm = ((difficultyCm - totalACPlusD10) * 1 / 5) * difficultyCm;
                 const deviationDistanceCm = baseDeviationCm * deviationMultiplier;
@@ -744,10 +502,10 @@
                 const deviationDistancePx = deviationDistanceCm * effectivePixelsPerCm;
                 const deviationDirection = rollDice(12);
                 firstShotImpactPx = calculateNewCoords(pointACoords, deviationDistancePx, deviationDirection);
-                firstShotMessage += `結果: <span style="color: #eab308; font-weight: bold;">失準!</span> ${modeLabel} 偏差距離: ${deviationDistanceCm.toFixed(2)}cm。方向: ${deviationDirection} 點鐘方向。<br>`;
+                firstShotMessage += `結果: <span style="color: #e7a064; font-weight: bold;">失準!</span> ${modeLabel} 偏差距離: ${deviationDistanceCm.toFixed(2)}cm。方向: ${deviationDirection} 點鐘方向。<br>`;
             }
             if (d10Roll < 4 || d10Roll === 10) {
-                firstShotMessage += `<br><span style="display:inline-block;padding:6px 14px;background:${d10Roll===10?'#16a34a':'#dc2626'};color:#fff;font-size:1.1em;font-weight:bold;border-radius:8px;letter-spacing:1px;">⚠️ 骰出 ${d10Roll===10?'大成功 (10)！':'大失敗風險！'}</span>`;
+                firstShotMessage += `<br><span style="display:inline-block;padding:6px 14px;background:${d10Roll===10?'#647b48':'#b3402f'};color:#e1e8e4;font-size:1.1em;font-weight:bold;border-radius:8px;letter-spacing:1px;">⚠️ 骰出 ${d10Roll===10?'大成功 (10)！':'大失敗風險！'}</span>`;
                 if (d10Roll === 10) firstShotMessage += criticalMessage;
             }
             appendMessage(firstShotMessage + "<br>");
@@ -818,13 +576,13 @@
                 const slot = document.createElement('div');
                 slot.className = 'preset-slot' + (presets[i] ? ' filled' : '');
                 const isSelected = selectedPresetSlot === i;
-                if (isSelected) slot.style.boxShadow = '0 0 0 3px #f59e0b';
+                if (isSelected) slot.style.boxShadow = '0 0 0 3px #bcda78';
 
                 if (presets[i]) {
                     const p = presets[i];
                     slot.innerHTML = `<span>${p.name || ('P' + (i+1))}</span>`;
                 } else {
-                    slot.innerHTML = `<span style="font-size:1rem;color:#cbd5e1">+</span>`;
+                    slot.innerHTML = `<span style="font-size:1rem;color:#70807a">+</span>`;
                 }
 
                 const label = document.createElement('div');
