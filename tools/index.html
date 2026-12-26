@@ -6,14 +6,22 @@
   <meta name="theme-color" content="#0d1215">
   <title>輔助工具｜史某雷特 2053</title>
   <style>
-    :root{color-scheme:dark;--bg:#0d1215;--panel:#141c20;--line:#2a383b;--ink:#e1e8e4;--muted:#94a29d;--lime:#bcda78}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}main{width:min(760px,calc(100% - 32px));margin:12vh auto}a{color:var(--lime)}.label{font:12px ui-monospace,monospace;letter-spacing:.15em;color:var(--lime)}h1{line-height:1.3}section{padding:22px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+    :root{color-scheme:dark;--bg:#0d1215;--panel:#141c20;--line:#2a383b;--ink:#e1e8e4;--muted:#94a29d;--lime:#bcda78;--cyan:#75c7c1}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}main{width:min(860px,calc(100% - 32px));margin:8vh auto 48px}a{color:var(--lime)}.label{font:12px ui-monospace,monospace;letter-spacing:.15em;color:var(--lime)}h1{line-height:1.3}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}.card{display:block;padding:22px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}.card:hover{border-color:var(--lime);transform:translateY(-2px)}.card small{color:var(--cyan);font:12px ui-monospace,monospace;letter-spacing:.1em}.card h2{font-size:1.15rem;margin:8px 0 5px}.card p{color:var(--muted);margin:0}.arrow{color:var(--lime)}footer{margin-top:36px;color:#76847e;font:12px ui-monospace,monospace}
   </style>
 </head>
 <body><main>
-  <div class="label">TOOLS / RESERVED PATH</div>
+  <div class="label">TOOLS</div>
   <h1>輔助工具</h1>
-  <section>此頁為工具入口預留位置。未來可將另一個 HTML 工具放入獨立子目錄（例如 <code>tools/tool-name/</code>），再由此頁加入連結；GitHub Pages 工作流程會自動發布整個網站。</section>
-  <p><a href="../">← 返回首頁</a></p>
+  <p style="color:var(--muted)">射擊命中、裝甲載具、飛機等規則計算複雜，這裡彙整 GM 與玩家可直接使用的網頁工具。</p>
+  <section class="cards" aria-label="工具清單">
+    <a class="card" href="shootsim/">
+      <small>SHOOTING SIMULATOR</small>
+      <h2>史某雷特彈道模擬器 <span class="arrow">→</span></h2>
+      <p>射擊命中與偏移模擬：上傳目標圖、設定 AC／難度／後座力，試算連發、霰彈與榴彈／RPG 偏移。支援預設組合儲存與匯出入。</p>
+    </a>
+  </section>
+  <p><a href="../">← 返回首頁</a> · <a href="../manual/">規則手冊</a></p>
+  <footer>NEW TOOLS CAN BE ADDED UNDER tools/&lt;name&gt;/ WITHOUT CHANGING THE RULEBOOK</footer>
 </main></body>
 </html>
