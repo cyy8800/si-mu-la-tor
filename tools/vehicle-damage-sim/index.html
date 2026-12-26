@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1215">
+<title>史某雷特載具傷害模擬器</title>
+<style>
+  :root{color-scheme:dark;--bg:#0d1215;--panel:#141c20;--panel2:#11191c;--line:#2a383b;--ink:#e1e8e4;--muted:#94a29d;--soft:#70807a;--lime:#bcda78;--cyan:#75c7c1;--orange:#e7a064;--red:#e5534b;--sans:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);background:radial-gradient(ellipse at 50% 0,#182326 0,transparent 60%),var(--bg);color:var(--ink);display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:20px 16px 32px}
+  .container{background:var(--panel2);border:1px solid var(--line);padding:24px;max-width:1020px;width:100%;display:flex;flex-direction:column;gap:16px}
+  .tool-head{border-bottom:1px solid var(--line);padding-bottom:14px}
+  .tool-head .label{font:12px var(--mono);letter-spacing:.16em;color:var(--lime)}
+  .tool-head h1{font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.25;margin:8px 0 4px}
+  .tool-head p{color:var(--muted);margin:4px 0 0}
+  .tool-nav{font-size:.875rem;margin-top:10px}
+  .tool-nav a{color:var(--lime);text-decoration:none}
+  .tool-nav a:hover{text-decoration:underline}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px}
+  button{font:inherit;font-size:.92rem;border:1px solid #344346;background:var(--panel);color:var(--ink);padding:9px 16px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+  button:hover{border-color:var(--lime)}
+  button.primary{border-color:#647b48;background:#172124;color:var(--lime);font-weight:600}
+  button.primary:hover{border-color:var(--lime)}
+  button.small{padding:5px 10px;font-size:.85rem}
+  button.dice{border-color:#647b48;background:#172124;color:var(--lime);font-weight:600;white-space:nowrap}
+  button.dice:hover{border-color:var(--lime)}
+  #cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){#cards{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);padding:16px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .card-head h2{margin:0;font-size:1.05rem}
+  .card-head .acts{display:flex;gap:6px}
+  .field{margin-bottom:11px}
+  .field label{display:block;font:11px var(--mono);letter-spacing:.08em;color:var(--lime);margin-bottom:5px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  select,input[type=number]{width:100%;font:inherit;font-size:.95rem;padding:9px 10px;border:1px solid #344346;background:#0b1113;color:var(--ink)}
+  select:focus,input[type=number]:focus{outline:none;border-color:var(--lime)}
+  .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+  .dice-row{display:flex;gap:8px}
+  .dice-row input{flex:1}
+  .result{border-top:1px dashed var(--line);margin-top:14px;padding-top:13px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .badge{font-weight:700;border-radius:2px;padding:3px 12px;font-size:.92rem;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+  .badge.pen{border-color:var(--red);color:var(--red)}
+  .badge.none{border-color:#3e7a52;color:#7fc98f}
+  .badge.shock{border-color:var(--orange);color:var(--orange)}
+  .final-shock{font-size:1.28rem;font-weight:800}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+  .kv div{background:var(--panel2);border:1px solid var(--line);padding:8px 11px}
+  .kv .k{font:11px var(--mono);letter-spacing:.08em;color:var(--muted)}
+  .kv .v{font-size:1.08rem;font-weight:700}
+  .breakdown{margin-top:10px;font-size:.85rem;color:var(--muted);font-family:var(--mono);background:#0b1113;border:1px solid var(--line);padding:9px 11px;word-break:break-all}
+  .card-foot{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  section.panel{background:var(--panel);border:1px solid var(--line);padding:16px}
+  section.panel h2{margin:0 0 6px;font-size:1.05rem}
+  section.panel p{margin:4px 0;color:var(--muted);font-size:.9rem}
+  details{background:var(--panel);border:1px solid var(--line);padding:6px 16px}
+  summary{cursor:pointer;font-weight:700;padding:9px 0}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0 14px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+  th{background:var(--panel2)}
+  td.num,th.num{text-align:right}
+  #historyList{margin:8px 0 10px;padding-left:1.2em;font-size:.9rem}
+  #historyList li{margin-bottom:5px}
+  .note{font-size:.85rem;color:var(--muted);margin:0}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--lime);color:var(--ink);padding:9px 18px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="tool-head">
+    <div class="label">TOOLS / VEHICLE DAMAGE SIMULATOR</div>
+    <h1>史某雷特載具傷害模擬器</h1>
+    <p>大口徑武器與爆裂物對載具裝甲：判定穿透、震盪吸收與最終震盪傷害。資料對應試算表「2053傷害計算器v2.2」。</p>
+    <div class="tool-nav"><a href="../../">← 返回首頁</a> · <a href="../">輔助工具</a> · <a href="../../manual/">規則手冊</a></div>
+  </header>
+
+  <div class="toolbar">
+    <button type="button" class="primary" id="addBtn">＋ 新增目標</button>
+    <button type="button" id="rollAllBtn">全部擲 1D10</button>
+    <button type="button" id="copyAllBtn">複製全部結果</button>
+  </div>
+
+  <div id="cards"></div>
+
+  <section class="panel" aria-labelledby="histTitle">
+    <h2 id="histTitle">計算紀錄</h2>
+    <p>按下任一目標的「擲 1D10」或「記錄結果」時會自動存入（只存在這台裝置的瀏覽器）。</p>
+    <ul id="historyList"></ul>
+    <button type="button" class="small" id="clearHistoryBtn">清除紀錄</button>
+  </section>
+
+  <details>
+    <summary>武器資料表（AP／震盪值）</summary>
+    <table>
+      <thead><tr><th>武器</th><th class="num">AP</th><th class="num">震盪值</th></tr></thead>
+      <tbody id="weaponTableBody"></tbody>
+    </table>
+  </details>
+
+  <details>
+    <summary>裝甲參考表（正面 SP／側面·背面 SP）</summary>
+    <table>
+      <thead><tr><th>裝甲類別</th><th class="num">正面裝甲 SP</th><th class="num">側面／背面 SP</th></tr></thead>
+      <tbody id="armorTableBody"></tbody>
+    </table>
+  </details>
+
+  <p class="note">計算規則（依試算表 v2.2）：AP ≥ 載具 SP 判定穿透，穿透時最終震盪傷害為「擊穿」；
+  未穿透時震盪吸收傷害 =（SP − AP）÷ 5，最終震盪傷害 = 震盪值 + 1D10 − 震盪吸收傷害，小於等於 0 為「無傷」。
+  武器 AP 與震盪值皆可手動覆寫（例如試算表範例將 .50 HMG 手改為 AP 54）。</p>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+/* ---------- 資料層（對應試算表「資料庫」頁） ---------- */
+var WEAPONS = [
+  { name: "重步槍彈",       ap: 20,  shock: 2 },
+  { name: ".50 HMG",        ap: 36,  shock: 2 },
+  { name: "高爆榴彈",       ap: 100, shock: 4 },
+  { name: "標準 RPG",       ap: 300, shock: 6 },
+  { name: "穿甲 RPG",       ap: 550, shock: 6 },
+  { name: "標槍飛彈",       ap: 550, shock: 6 },
+  { name: "100mm HE",       ap: 100, shock: 8 },
+  { name: "100mm ATGM",     ap: 450, shock: 8 },
+  { name: "125mm HEAT",     ap: 600, shock: 8 },
+  { name: "125MM APFSDS",   ap: 800, shock: 8 },
+  { name: "自訂（手動）",   ap: 0,   shock: 0 }
+];
+
+var ARMORS = [
+  { name: "無裝甲（民用車輛）",   front: [0, 0],       side: [0, 0] },
+  { name: "極輕裝甲（GAZ 等）",  front: [15, 20],     side: [15, 20] },
+  { name: "輕裝甲（Stryker 等）", front: [95, 120],   side: [75, 90] },
+  { name: "中裝甲（BMP-3 等）",   front: [180, 250],   side: [110, 150] },
+  { name: "重裝甲（T-80U 等）",   front: [650, 800],   side: [180, 220] },
+  { name: "自訂",                 front: null,         side: null }
+];
+
+/* ---------- 純計算（不碰 DOM，可獨立測試） ---------- */
+function fmtNum(n) {
+  var r = Math.round(n * 100) / 100;
+  return String(r);
+}
+
+function calcVehicle(input) {
+  var ap = Number(input.ap) || 0;
+  var shock = Number(input.shock) || 0;
+  var roll = Number(input.roll) || 0;
+  var sp = Number(input.sp) || 0;
+  var penetrated = ap >= sp;
+  var absorb = penetrated ? 0 : (sp - ap) / 5;
+  var raw = shock + roll - absorb;
+  var finalShock = penetrated ? "擊穿" : (raw > 0 ? fmtNum(raw) : "無傷");
+  var breakdown = penetrated
+    ? "AP " + fmtNum(ap) + " ≥ SP " + fmtNum(sp) + " → 穿透（擊穿）"
+    : "吸收 = (" + fmtNum(sp) + " − " + fmtNum(ap) + ") ÷ 5 = " + fmtNum(absorb)
+      + "；最終 = " + fmtNum(shock) + " + " + fmtNum(roll) + " − " + fmtNum(absorb)
+      + " = " + fmtNum(raw);
+  return {
+    ap: ap, shock: shock, roll: roll, sp: sp,
+    penetrated: penetrated,
+    absorb: absorb,
+    raw: raw,
+    finalShock: finalShock,
+    breakdown: breakdown
+  };
+}
+
+var VehicleCalc = { calcVehicle: calcVehicle, fmtNum: fmtNum, WEAPONS: WEAPONS, ARMORS: ARMORS };
+if (typeof module !== "undefined" && module.exports) { module.exports = VehicleCalc; }
+
+/* ---------- 畫面邏輯 ---------- */
+var HISTORY_KEY = "2053-vehicle-history-v1";
+
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+function toast(msg) {
+  var t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(function () { t.classList.remove("show"); }, 1800);
+}
+
+function weaponOptions(selected) {
+  return WEAPONS.map(function (w) {
+    return '<option value="' + w.name + '"' + (w.name === selected ? " selected" : "") + ">"
+      + w.name + "（AP " + w.ap + "／震盪 " + w.shock + "）</option>";
+  }).join("");
+}
+
+function armorOptions(selected) {
+  return ARMORS.map(function (a) {
+    return '<option value="' + a.name + '"' + (a.name === selected ? " selected" : "") + ">"
+      + a.name + "</option>";
+  }).join("");
+}
+
+function findWeapon(name) {
+  for (var i = 0; i < WEAPONS.length; i++) if (WEAPONS[i].name === name) return WEAPONS[i];
+  return WEAPONS[WEAPONS.length - 1];
+}
+function findArmor(name) {
+  for (var i = 0; i < ARMORS.length; i++) if (ARMORS[i].name === name) return ARMORS[i];
+  return ARMORS[ARMORS.length - 1];
+}
+
+function readCard(card) {
+  return {
+    weapon: $("[data-field=weapon]", card).value,
+    ap: $("[data-field=ap]", card).value,
+    shock: $("[data-field=shock]", card).value,
+    armor: $("[data-field=armor]", card).value,
+    face: $("[data-field=face]", card).value,
+    sp: $("[data-field=sp]", card).value,
+    roll: $("[data-field=roll]", card).value
+  };
+}
+
+function updateCard(card) {
+  var v = readCard(card);
+  var r = calcVehicle(v);
+  var badge = $("[data-out=badge]", card);
+  var finalEl = $("[data-out=final]", card);
+  var absorbEl = $("[data-out=absorb]", card);
+  var bdEl = $("[data-out=breakdown]", card);
+
+  if (r.penetrated) {
+    badge.textContent = "穿透";
+    badge.className = "badge pen";
+    finalEl.textContent = "擊穿";
+  } else if (r.finalShock === "無傷") {
+    badge.textContent = "未穿透";
+    badge.className = "badge none";
+    finalEl.textContent = "無傷";
+  } else {
+    badge.textContent = "未穿透";
+    badge.className = "badge shock";
+    finalEl.textContent = "震盪 " + r.finalShock;
+  }
+  absorbEl.textContent = r.penetrated ? "—（已穿透）" : fmtNum(r.absorb);
+  bdEl.textContent = r.breakdown;
+  card._result = r;
+  card._values = v;
+  return r;
+}
+
+function applyWeapon(card) {
+  var sel = $("[data-field=weapon]", card);
+  var w = findWeapon(sel.value);
+  if (w.name !== "自訂（手動）") {
+    $("[data-field=ap]", card).value = w.ap;
+    $("[data-field=shock]", card).value = w.shock;
+  }
+  updateCard(card);
+}
+
+function applyArmor(card) {
+  var name = $("[data-field=armor]", card).value;
+  var face = $("[data-field=face]", card).value;
+  var a = findArmor(name);
+  var range = a[face];
+  var hint = $("[data-out=armorHint]", card);
+  if (range) {
+    var mid = Math.round((range[0] + range[1]) / 2);
+    $("[data-field=sp]", card).value = mid;
+    hint.textContent = "參考範圍：" + range[0] + "–" + range[1] + "（已填中間值 " + mid + "，可直接改數字）";
+  } else {
+    hint.textContent = "自訂裝甲：直接在下方輸入 SP。";
+  }
+  updateCard(card);
+}
+
+function rollDice(card) {
+  var roll = Math.floor(Math.random() * 10) + 1;
+  $("[data-field=roll]", card).value = roll;
+  updateCard(card);
+  addHistory(card);
+  return roll;
+}
+
+function resultText(card, idx) {
+  var v = card._values || readCard(card);
+  var r = card._result || calcVehicle(v);
+  return "目標 " + idx + "：" + v.weapon + "（AP " + fmtNum(r.ap) + "／震盪 " + fmtNum(r.shock) + "）"
+    + " → SP " + fmtNum(r.sp) + "，" + (r.penetrated ? "穿透" : "未穿透")
+    + "，震盪吸收 " + (r.penetrated ? "—" : fmtNum(r.absorb))
+    + "，最終震盪 " + r.finalShock
+    + "（1D10=" + fmtNum(r.roll) + "）";
+}
+
+function renumber() {
+  $all(".card").forEach(function (card, i) {
+    $("[data-out=index]", card).textContent = "目標 " + (i + 1);
+  });
+}
+
+function createCard(data) {
+  data = data || {};
+  var initWeapon = findWeapon(data.weapon || ".50 HMG");
+  var initAp = data.ap != null ? data.ap : initWeapon.ap;
+  var initShock = data.shock != null ? data.shock : initWeapon.shock;
+  var card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML =
+    '<div class="card-head"><h2 data-out="index">目標</h2>'
+    + '<div class="acts">'
+    + '<button type="button" class="small" data-act="duplicate">複製</button>'
+    + '<button type="button" class="small" data-act="remove">刪除</button>'
+    + '</div></div>'
+
+    + '<div class="field"><label>武器（選單自動帶入 AP 與震盪值，仍可手改）</label>'
+    + '<select data-field="weapon">' + weaponOptions(data.weapon || ".50 HMG") + '</select></div>'
+
+    + '<div class="row">'
+    + '<div class="field"><label>AP</label><input type="number" data-field="ap" inputmode="numeric" value="' + initAp + '"></div>'
+    + '<div class="field"><label>震盪值</label><input type="number" data-field="shock" inputmode="numeric" value="' + initShock + '"></div>'
+    + '</div>'
+
+    + '<div class="row">'
+    + '<div class="field"><label>裝甲類別</label><select data-field="armor">' + armorOptions(data.armor || "輕裝甲（Stryker 等）") + '</select></div>'
+    + '<div class="field"><label>受擊面</label><select data-field="face">'
+    + '<option value="front">正面</option><option value="side">側面／背面</option></select></div>'
+    + '</div>'
+
+    + '<div class="field"><label>載具 SP</label>'
+    + '<input type="number" data-field="sp" inputmode="numeric" value="' + (data.sp != null ? data.sp : 108) + '">'
+    + '<div class="hint" data-out="armorHint"></div></div>'
+
+    + '<div class="field"><label>1D10（震盪擲骰，未穿透時才計算）</label>'
+    + '<div class="dice-row"><input type="number" data-field="roll" min="1" max="10" inputmode="numeric" placeholder="擲骰或手填 1–10" value="' + (data.roll != null ? data.roll : "") + '">'
+    + '<button type="button" class="dice" data-act="roll">擲 1D10</button></div></div>'
+
+    + '<div class="result">'
+    + '<div class="badges"><span class="badge" data-out="badge">—</span>'
+    + '<span class="final-shock" data-out="final"></span></div>'
+    + '<div class="kv"><div><div class="k">震盪吸收傷害</div><div class="v" data-out="absorb">—</div></div>'
+    + '<div><div class="k">判定方式</div><div class="v" style="font-size:.92rem;padding-top:4px">AP ≥ SP 為穿透</div></div></div>'
+    + '<div class="breakdown" data-out="breakdown"></div>'
+    + '</div>'
+
+    + '<div class="card-foot">'
+    + '<button type="button" class="small" data-act="record">記錄結果</button>'
+    + '<button type="button" class="small" data-act="copy">複製結果</button>'
+    + '</div>';
+
+  if (data.face === "side") $("[data-field=face]", card).value = "side";
+
+  card.addEventListener("input", function () { updateCard(card); });
+  card.addEventListener("change", function (e) {
+    var f = e.target.getAttribute("data-field");
+    if (f === "weapon") applyWeapon(card);
+    if (f === "armor" || f === "face") applyArmor(card);
+    updateCard(card);
+  });
+  card.addEventListener("click", function (e) {
+    var act = e.target.getAttribute("data-act");
+    if (!act) return;
+    var cards = $all(".card");
+    var idx = cards.indexOf(card) + 1;
+    if (act === "roll") rollDice(card);
+    if (act === "record") { updateCard(card); addHistory(card); toast("已記錄目標 " + idx); }
+    if (act === "copy") {
+      updateCard(card);
+      copyText(resultText(card, idx));
+      toast("已複製目標 " + idx + " 的結果");
+    }
+    if (act === "duplicate") {
+      var v = readCard(card);
+      var clone = createCard(v);
+      $("#cards").appendChild(clone);
+      applyArmor(clone);
+      renumber();
+    }
+    if (act === "remove") {
+      if ($all(".card").length <= 1) { toast("至少保留一個目標"); return; }
+      card.remove();
+      renumber();
+    }
+  });
+
+  updateCard(card);
+  return card;
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+  } else {
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text) {
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+  ta.remove();
+}
+
+/* ---------- 紀錄（localStorage） ---------- */
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); }
+  catch (e) { return []; }
+}
+function saveHistory(list) {
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
+}
+function renderHistory() {
+  var list = loadHistory();
+  var ul = $("#historyList");
+  ul.innerHTML = "";
+  if (!list.length) {
+    var li = document.createElement("li");
+    li.textContent = "尚無紀錄。";
+    ul.appendChild(li);
+    return;
+  }
+  list.slice(0, 30).forEach(function (item) {
+    var li = document.createElement("li");
+    li.textContent = item;
+    ul.appendChild(li);
+  });
+}
+function addHistory(card) {
+  var cards = $all(".card");
+  var idx = cards.indexOf(card) + 1;
+  var list = loadHistory();
+  list.unshift(resultText(card, idx));
+  saveHistory(list.slice(0, 50));
+  renderHistory();
+}
+
+/* ---------- 資料表渲染與初始化 ---------- */
+function renderTables() {
+  $("#weaponTableBody").innerHTML = WEAPONS.slice(0, -1).map(function (w) {
+    return "<tr><td>" + w.name + '</td><td class="num">' + w.ap + '</td><td class="num">' + w.shock + "</td></tr>";
+  }).join("");
+  $("#armorTableBody").innerHTML = ARMORS.slice(0, -1).map(function (a) {
+    return "<tr><td>" + a.name + '</td><td class="num">' + a.front[0] + "–" + a.front[1]
+      + '</td><td class="num">' + a.side[0] + "–" + a.side[1] + "</td></tr>";
+  }).join("");
+}
+
+function init() {
+  renderTables();
+  var box = $("#cards");
+  box.appendChild(createCard({ weapon: ".50 HMG", armor: "輕裝甲（Stryker 等）", face: "front" }));
+  box.appendChild(createCard({ weapon: "標準 RPG", armor: "中裝甲（BMP-3 等）", face: "front" }));
+  $all(".card").forEach(applyArmor);
+  renumber();
+  renderHistory();
+
+  $("#addBtn").addEventListener("click", function () {
+    var last = $all(".card").pop();
+    var data = last ? readCard(last) : {};
+    if (data.weapon) { var w = findWeapon(data.weapon); data.ap = w.ap; data.shock = w.shock; }
+    var card = createCard(data);
+    box.appendChild(card);
+    applyArmor(card);
+    renumber();
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  $("#rollAllBtn").addEventListener("click", function () {
+    $all(".card").forEach(function (card) { rollDice(card); });
+    toast("已擲完所有目標的 1D10");
+  });
+
+  $("#copyAllBtn").addEventListener("click", function () {
+    var lines = $all(".card").map(function (card, i) {
+      updateCard(card);
+      return resultText(card, i + 1);
+    });
+    copyText(lines.join("\n"));
+    toast("已複製全部結果");
+  });
+
+  $("#clearHistoryBtn").addEventListener("click", function () {
+    saveHistory([]);
+    renderHistory();
+    toast("紀錄已清除");
+  });
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", init);
+}
+</script>
+</body>
+</html>

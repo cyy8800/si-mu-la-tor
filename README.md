@@ -8,6 +8,7 @@
 - `manual/index.html`：規則手冊（目前 v5.2）。
 - `tools/index.html`：輔助工具入口頁。
 - `tools/shootsim/index.html`：史某雷特彈道模擬器（射擊命中與偏移模擬）。
+- `tools/vehicle-damage-sim/index.html`：史某雷特載具傷害模擬器（大口徑武器對載具的穿透與震盪傷害試算）。
 - `.github/workflows/pages.yml`：Pages 自動部署流程。
 
 ## 加入其他 HTML 工具
