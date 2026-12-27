@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1215">
+<title>史某雷特近戰模擬器｜史某雷特 2053</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1215;--panel:#141c20;--panel2:#1a2429;--line:#2a383b;--ink:#e1e8e4;--muted:#94a29d;--lime:#bcda78;--cyan:#75c7c1;--bad:#e5534b;--warn:#e8b34b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{width:min(1060px,calc(100% - 32px));margin:28px auto 56px}
+.label{font:12px ui-monospace,monospace;letter-spacing:.15em;color:var(--lime)}
+h1{line-height:1.3;margin:10px 0 6px}h2{font-size:1.08rem;margin:0 0 10px}h3{font-size:.98rem;margin:16px 0 8px}
+p{color:var(--muted);margin:6px 0}.small{font-size:.85rem;color:var(--muted)}
+.tool-nav{margin:8px 0 18px;font-size:.9rem;color:var(--muted)}
+section.panel{background:var(--panel);border:1px solid var(--line);padding:16px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.fighter{border:1px solid var(--line);background:var(--panel2);padding:14px}
+.fighter.atk{border-top:3px solid var(--lime)}.fighter.def{border-top:3px solid var(--cyan)}
+.fight-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fight-head b{font-size:1.05rem}.tag{font:11px ui-monospace,monospace;letter-spacing:.1em;color:var(--cyan)}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 3px}
+input,select{width:100%;background:#0b1113;color:var(--ink);border:1px solid var(--line);padding:8px 10px;font:inherit;font-size:.95rem}
+input[type=checkbox]{width:auto;margin-right:8px}
+.chk{display:flex;align-items:flex-start;gap:2px;font-size:.9rem;color:var(--ink);margin:7px 0;cursor:pointer}
+.chk small{color:var(--muted);display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.row3{grid-template-columns:1fr 1fr}}
+button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);padding:9px 16px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--lime)}button.primary{background:var(--lime);color:#0d1215;font-weight:700;border-color:var(--lime)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.result{border:1px solid var(--line);background:#0b1113;padding:14px;margin:12px 0}
+.result .big{font-size:1.25rem;font-weight:700}
+.win{color:var(--lime)}.lose{color:var(--bad)}.warn{color:var(--warn)}
+.breakdown{color:var(--muted);font-family:ui-monospace,monospace;font-size:.85rem;margin-top:8px;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0 14px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}th{background:var(--panel2)}
+details{background:var(--panel);border:1px solid var(--line);padding:6px 16px;margin:16px 0}
+summary{cursor:pointer;font-weight:700;padding:9px 0}
+#historyList{margin:8px 0 10px;padding-left:1.2em;font-size:.9rem}#historyList li{margin-bottom:5px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:9px 18px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+.toast.show{opacity:1}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="label">TOOLS / MELEE SIMULATOR</div>
+  <h1>史某雷特近戰模擬器</h1>
+  <p>依規則書第 08 章「近戰戰鬥」試算先攻對抗、傷害、護甲穿透、格擋損壞與反擊。</p>
+  <div class="tool-nav">史某雷特 2053｜近戰模擬器（本地單檔版・離線可用）</div>
+
+  <section class="panel">
+    <h2>攻擊設定</h2>
+    <div class="row3">
+      <div><label for="atkStyle">攻擊方式</label>
+        <select id="atkStyle">
+          <option value="slash">揮擊（銳器）</option><option value="thrust">刺擊（銳器）</option>
+          <option value="blunt">鈍擊（鈍器）</option><option value="unarmed">徒手（拳／踢）</option>
+          <option value="punchCharge">重拳/撞人（衝撞）</option><option value="kickCharge">飛踢（衝撞）</option>
+          <option value="bayonet">武器衝鋒</option><option value="throw">投擲武器</option>
+          <option value="disarm">繳械</option><option value="pointBlank">貼身射擊</option>
+        </select></div>
+      <div><label for="defStyle">防禦方式</label>
+        <select id="defStyle">
+          <option value="none">不防禦（直接命中）</option><option value="dodge">閃避</option>
+          <option value="block">格擋</option><option value="disarmDef">繳械防禦</option>
+        </select></div>
+      <div><label for="hitPart">攻擊部位</label>
+        <select id="hitPart">
+          <option value="custom">自訂部位（不套弱點表）</option><option value="head">頭</option>
+          <option value="throat">喉</option><option value="eye">眼</option><option value="neckArt">頸動脈</option>
+          <option value="heart">心臟</option><option value="lung">肺臟</option><option value="spine">脊椎</option>
+          <option value="knee">膝蓋</option><option value="ankle">腳踝</option><option value="torso">軀幹</option>
+        </select></div>
+    </div>
+    <div class="row3">
+      <div><label for="armorType">目標護甲類型</label>
+        <select id="armorType"><option value="none" selected>無護甲</option><option value="soft">軟甲</option><option value="hard">硬甲</option></select></div>
+      <div><label for="armorSP">護甲 SP（0＝無）</label><input type="number" id="armorSP" value="0" min="0"></div>
+      <div><label for="weaponDmg">武器基礎傷害（固定值）</label><input type="number" id="weaponDmg" value="1"></div>
+    </div>
+    <div class="row3">
+      <div><label for="diceExpr">骰子式（填了優先於固定值；奇襲取最大值，如 2d6）</label><input type="text" id="diceExpr" placeholder="例：2d6"></div>
+      <div><label for="holdMode">持握方式</label>
+        <select id="holdMode"><option value="one">單手</option><option value="two">雙手</option></select></div>
+      <div><label for="chargeDist">衝撞衝刺距離（公尺）</label>
+        <select id="chargeDist">
+          <option value="0">0–2m（不衝撞）</option><option value="5">5m</option><option value="10">10m</option>
+          <option value="15">15m</option><option value="20">20m</option><option value="25">25m</option><option value="30">30m</option>
+        </select></div>
+    </div>
+    <div class="row3" id="throwRow" style="margin-top:10px">
+      <div><label for="throwDist">投擲距離難度（僅投擲武器時套用）</label>
+        <select id="throwDist">
+          <option value="veryClose">至近（1m 以外且射程 1% 內，−5）</option><option value="near" selected>近距離（射程 1/4 內，0）</option>
+          <option value="mid">中距離（射程 1/2，−5）</option><option value="far">遠距離（射程，−10）</option>
+          <option value="extreme">極遠距離（射程兩倍，−15）</option>
+        </select></div>
+      <div class="small" style="align-self:end">投擲命中＝反射＋武器武術調整值＋相關技能（近戰／田徑）＋距離調整＋武器 AG＋1D10；傷害＝武器傷害＋武器武術調整（不含體型），AP 同刺擊。</div>
+    </div>
+    <div id="pointBlankHint" class="hidden" style="margin-top:10px;border:1px solid var(--warn);background:#0b1113;padding:10px 12px;font-size:.9rem;color:var(--ink)">
+      <span style="color:var(--warn);font-weight:700">提醒：貼身射擊</span><br>
+      請把槍械的命中值手動寫在下方「命中調整與回合狀態」區的「攻擊方其他命中調整值」欄位，工具會依裁定 1 直接加進先攻對抗總計。
+    </div>
+    <label class="chk"><input type="checkbox" id="ambushChk"><span>近戰奇襲（自動命中＋最大傷害，依裁定：當前狀態下該攻擊方式的最大傷害）<small>事前察言觀色／潛行對抗由 GM 在桌上判定，工具只負責最大傷害結算</small></span></label>
+    <label class="chk"><input type="checkbox" id="spikedChk"><span>帶尖刺鈍器（AP ＝ 傷害÷4，刺擊亦同）</span></label>
+  </section>
+
+  <div class="grid2">
+    <section class="panel fighter atk">
+      <div class="fight-head"><h2>攻擊方</h2><span class="tag">ATTACKER</span></div>
+      <div class="row2">
+        <div><label for="aRef">反射</label><input type="number" id="aRef" value="6"></div>
+        <div><label for="aInit">先攻技能</label><input type="number" id="aInit" value="3"></div>
+      </div>
+      <div class="row2">
+        <div><label for="aSkill">相關技能（近戰／射擊／田徑）</label><input type="number" id="aSkill" value="5"></div>
+        <div><label for="aMartial">對應武術等級（攻擊用）</label><input type="number" id="aMartial" value="0"></div>
+      </div>
+      <div class="row2">
+        <div><label for="aAG">武器靈活度 AG</label><input type="number" id="aAG" value="0"></div>
+        <div><label for="aBody">體型（BOD）</label><input type="number" id="aBody" value="6"></div>
+      </div>
+      <div class="row2">
+        <div><label for="aMA">行動力 MA（衝撞加值用）</label><input type="number" id="aMA" value="6"></div>
+        <div><label for="aQuality">武器品質</label>
+          <select id="aQuality"><option value="0">0 易碎</option><option value="1">1 劣質（命中 −2）</option><option value="2">2 便宜貨（命中 −1）</option><option value="3" selected>3 標準</option><option value="4">4 高品質（命中 +1）</option><option value="5">5 大師級（命中 +2）</option></select></div>
+      </div>
+      <div class="row2">
+        <div><label for="aWeaponSize">攻擊武器大小（格擋損壞表）</label>
+          <select id="aWeaponSize"><option value="3">非常重</option><option value="2">重</option><option value="1" selected>中</option><option value="0">輕</option></select></div>
+        <div><label for="aAccum">先攻累積減值（工具自動 +1）</label><input type="number" id="aAccum" value="0" min="0"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="aDoubleJoint"><span>天生雙關節<small>抓、逃脫、固定時 +1（裁定 1：直接加進先攻對抗）</small></span></label>
+      <label class="chk"><input type="checkbox" id="aDraw"><span>拔武器後下一個緊接攻擊<small>先攻對抗 −2（只作用該次攻擊）</small></span></label>
+      <label class="chk"><input type="checkbox" id="aTempWeapon"><span>臨時武器<small>命中調整 −2</small></span></label>
+    </section>
+
+    <section class="panel fighter def">
+      <div class="fight-head"><h2>防禦方</h2><span class="tag">DEFENDER</span></div>
+      <div class="row2">
+        <div><label for="dRef">反射</label><input type="number" id="dRef" value="6"></div>
+        <div><label for="dInit">先攻技能</label><input type="number" id="dInit" value="3"></div>
+      </div>
+      <div class="row2">
+        <div><label for="dSkill">防禦相關技能（迴避／近戰）</label><input type="number" id="dSkill" value="4"></div>
+        <div><label for="dMartial">防禦武術等級</label><input type="number" id="dMartial" value="0"></div>
+      </div>
+      <div class="row2">
+        <div><label for="dAG">防禦武器 AG</label><input type="number" id="dAG" value="0"></div>
+        <div><label for="dBody">體型（BOD）</label><input type="number" id="dBody" value="6"></div>
+      </div>
+      <div class="row2">
+        <div><label for="dStr">力量特技</label><input type="number" id="dStr" value="0"></div>
+        <div><label for="dAccum">先攻累積減值（工具自動 +1）</label><input type="number" id="dAccum" value="0" min="0"></div>
+      </div>
+      <div class="row2">
+        <div><label for="dWeaponSize">防禦武器大小（格擋損壞表）</label>
+          <select id="dWeaponSize"><option value="3">非常重</option><option value="2">重</option><option value="1" selected>中</option><option value="0">輕</option></select></div>
+        <div><label for="dQuality">防禦武器品質（影響格擋表升降）</label>
+          <select id="dQuality"><option value="0">0 易碎</option><option value="1">1 劣質（降 2 階）</option><option value="2">2 便宜貨（降 1 階）</option><option value="3" selected>3 標準</option><option value="4">4 高品質（升 1 階）</option><option value="5">5 大師級（升 2 階）</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="dDoubleJoint"><span>天生雙關節<small>抓、逃脫、固定時 +1</small></span></label>
+      <label class="chk"><input type="checkbox" id="dUnarmed"><span>徒手防禦<small>AG 視作 +2；徒手格擋須高出 5 點以上才完全避傷</small></span></label>
+      <label class="chk"><input type="checkbox" id="dNoWeaponDodge"><span>無武器閃避<small>靈活度 +3（與徒手 +2 二擇一，皆勾時取 +3）</small></span></label>
+      <label class="chk"><input type="checkbox" id="dSwitchDef"><span>改為防禦動作<small>先攻對抗 −1（閃避／格擋／繳械）</small></span></label>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>命中調整與回合狀態</h2>
+    <div class="row2">
+      <div>
+        <h3>攻擊方命中調整</h3>
+        <label class="chk"><input type="checkbox" class="aAdj" value="-2"><span>目標躲避中<small>−2</small></span></label>
+        <label class="chk"><input type="checkbox" class="aAdj" value="-3"><span>強光或沙塵干擾視線<small>−3</small></span></label>
+        <label class="chk"><input type="checkbox" class="aAdj" value="-1"><span>僅半身可見<small>−1</small></span></label>
+        <label class="chk"><input type="checkbox" class="aAdj" value="-1"><span>僅頭肩可見<small>−1</small></span></label>
+        <label class="chk"><input type="checkbox" class="aAdj" value="-2"><span>僅頭可見<small>−2</small></span></label>
+        <label class="chk"><input type="checkbox" class="aAdj" value="-2"><span>目標在另一人背後<small>−2</small></span></label>
+        <label class="chk"><input type="checkbox" class="aAdj" value="-4"><span>瞄準大型弱點<small>−4（命中後另套弱點表）</small></span></label>
+        <label class="chk"><input type="checkbox" class="aAdj" value="-6"><span>瞄準小型弱點<small>−6（命中後另套弱點表）</small></span></label>
+      </div>
+      <div>
+        <h3>回合狀態</h3>
+        <label for="targetSwitches">切換攻擊目標次數（每次 −1）</label>
+        <input type="number" id="targetSwitches" value="0" min="0">
+        <label for="aExtraAdj">攻擊方其他命中調整值（手填總和）</label>
+        <input type="number" id="aExtraAdj" value="0">
+        <label for="dExtraAdj">防禦方其他命中調整值（手填總和）</label>
+        <input type="number" id="dExtraAdj" value="0">
+        <label class="chk"><input type="checkbox" id="dCounterUsed"><span>防禦方本回合反擊已用完<small>勾選後不再觸發反擊（裁定 2：每角色每回合至多一次）</small></span></label>
+        <p class="small">取整規則：單一小數先四捨五入；同一次計算出現多個小數時，加總後再四捨五入。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <button type="button" class="primary" id="rollBtn">擲先攻對抗並結算</button>
+    <button type="button" id="copyBtn">複製結果</button>
+    <button type="button" id="resetRoundBtn">結束回合（累積減值歸零）</button>
+  </div>
+
+  <div id="resultBox"></div>
+
+  <section class="panel">
+    <h2>計算紀錄</h2>
+    <p>每次結算會自動存入。</p>
+    <ul id="historyList"></ul>
+    <button type="button" id="clearHistoryBtn">清除紀錄</button>
+  </section>
+
+  <details>
+    <summary>規則速查（近戰章重點）</summary>
+    <table>
+      <thead><tr><th>項目</th><th>規則</th></tr></thead>
+      <tbody>
+        <tr><td>先攻對抗</td><td>反射＋先攻＋相關技能＋對應武術調整值＋武器 AG＋其他調整值＋1D10；相同或防禦方較高為防禦成功</td></tr>
+        <tr><td>武術調整值</td><td>等級÷2 四捨五入：1–2 級 +1、3–4 級 +2、5–6 級 +3、7–8 級 +4、9–10 級 +5；三類型不可互替</td></tr>
+        <tr><td>基礎傷害</td><td>武器傷害＋體型近戰修正＋武器武術調整；徒手 1＋體型修正＋近戰武術調整</td></tr>
+        <tr><td>揮擊／刺擊</td><td>揮擊 AP＝傷害÷4、穿透後傷害−SP、雙手基礎傷害×2；刺擊 AP＝基礎傷害，穿透最終傷害＝基礎傷害，未穿透傷害＝1/2 基礎傷害、AG+1（無雙手翻倍）</td></tr>
+        <tr><td>護甲吸收轉鈍傷</td><td>未打穿不另扣 SP，只計鈍傷：軟護甲每吸收 3 傷害受 1 點鈍擊傷害，硬護甲每吸收 4 傷害受 1 點鈍擊傷害；揮擊穿透時 SP 部分被吸收（鈍傷另計供 GM 裁定）。鈍器維持 AP 0、傷害−SP 直接作用</td></tr>
+        <tr><td>投擲武器</td><td>命中＝反射＋相關技能（近戰／田徑）＋距離調整（至近 −5／近 0／中 −5／遠 −10／極遠 −15）＋武器 AG＋1D10，對抗防禦方近戰防禦；傷害＝武器傷害＋武器武術調整（不含體型），AP 同刺擊</td></tr>
+        <tr><td>反擊</td><td>攻擊方低於防禦方超過 5 點或攻擊方擲 1（大失敗）時，防禦方可反擊一次，不能反反擊。工具僅提示資格，不自動互換攻防結算，由 GM 判定反擊方式與次數</td></tr>
+        <tr><td>奇襲（裁定）</td><td>自動命中，傷害＝當前狀態下該攻擊方式的最大傷害，再依該方式結算護甲</td></tr>
+      </tbody>
+    </table>
+    <p class="small">本工具對應規則書第 08 章「近戰戰鬥」（目前討論版）。扭打三階段、投擲距離上限等特殊動作的完整流程見規則書原稿；本初版聚焦核心對抗、傷害、格擋損壞與反擊。</p>
+  </details>
+
+  <p class="small">史某雷特 2053｜近戰模擬器（本地單檔版・離線可用）</p>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* 史某雷特近戰模擬器（初版）：先攻對抗即命中、裁定1修正值直接相加、裁定2反擊一次、裁定3奇襲最大傷害
+   取整：單一小數先四捨五入；同次計算多個小數時加總後再四捨五入（combine） */
+var $=function(id){return document.getElementById(id)};
+/* 貼身射擊提醒：選中貼身射擊時顯示小字，提醒手動填槍械命中值 */
+function updatePointBlankHint(){
+  var h=document.getElementById("pointBlankHint");
+  if(h) h.classList.toggle("hidden", document.getElementById("atkStyle").value!=="pointBlank");
+}
+document.getElementById("atkStyle").addEventListener("change",updatePointBlankHint);
+updatePointBlankHint();
+
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:0}
+function roll(sides){return Math.floor(Math.random()*sides)+1}
+/* --- 取整核心：依專案統一規則 --- */
+function combine(parts){
+  var decimals=parts.filter(function(p){return Math.abs(p-Math.round(p))>1e-9});
+  var sum=parts.reduce(function(a,b){return a+b},0);
+  if(decimals.length>=2){return {value:Math.round(sum),mode:"多小數加總後四捨五入",raw:sum}}
+  if(decimals.length===1){return {value:Math.round(sum),mode:"單一小數先四捨五入",raw:sum}}
+  return {value:Math.round(sum),mode:"皆為整數",raw:sum};
+}
+function martialAdj(level){ if(level<=0)return 0; return Math.round(level/2); }
+function bodyMeleeAdj(body){
+  if(body<=2)return -1; if(body<=4)return 0; if(body<=6)return 1; if(body<=8)return 2;
+  if(body<=10)return 3; if(body<=12)return 4; if(body<=14)return 6; return 8;
+}
+function qualityHit(q){ return {0:0,1:-2,2:-1,3:0,4:1,5:2}[q]||0; }
+function qualityBlockShift(q){ return {0:0,1:-2,2:-1,3:0,4:1,5:2}[q]||0; }
+/* 格擋損壞表：列=攻擊大小(3非常重..0輕) 欄=防守大小(3非常重..0輕，與下拉編碼一致)；值=擲<=n損壞，0=不損壞
+   規則書原表欄位順序為 非常重/重/中/輕，轉存為編碼順序 輕(0)/中(1)/重(2)/非常重(3) */
+var BLOCK_TABLE={3:[4,3,2,1],2:[3,2,1,0],1:[2,1,0,0],0:[1,0,0,0]};
+function blockThreshold(atkSize,defSize,defQuality){
+  var base=BLOCK_TABLE[atkSize][defSize];
+  var t=base+qualityBlockShift(defQuality);
+  if(t<0)t=0; if(t>10)t=10; return t;
+}
+var CHARGE_TABLE=[{d:0,hit:0,ma:0},{d:5,hit:-2,ma:0.25},{d:10,hit:-4,ma:1/3},{d:15,hit:-6,ma:0.5},{d:20,hit:-8,ma:1},{d:25,hit:-10,ma:1.25},{d:30,hit:-10,ma:4/3}];
+/* 投擲武器距離難度（近戰規則書「投擲武器」距離表）：至近 -5／近 0／中 -5／遠 -10／極遠 -15 */
+var THROW_TABLE=[{k:"veryClose",label:"至近（1m 以外且射程 1% 內）",hit:-5},{k:"near",label:"近距離（射程 1/4 內）",hit:0},{k:"mid",label:"中距離（射程 1/2）",hit:-5},{k:"far",label:"遠距離（射程）",hit:-10},{k:"extreme",label:"極遠距離（射程兩倍）",hit:-15}];
+function throwRow(k){ for(var i=0;i<THROW_TABLE.length;i++){ if(THROW_TABLE[i].k===k)return THROW_TABLE[i]; } return THROW_TABLE[1]; }
+function chargeRow(dist){ for(var i=0;i<CHARGE_TABLE.length;i++){ if(CHARGE_TABLE[i].d===dist)return CHARGE_TABLE[i]; } return CHARGE_TABLE[0]; }
+function parseDice(expr){
+  expr=(expr||"").trim().toLowerCase().replace(/\s+/g,"");
+  if(!expr)return null;
+  var m=expr.match(/^(\d+)d(\d+)([+-]\d+)?$/); if(!m)return null;
+  var n=parseInt(m[1],10),s=parseInt(m[2],10),b=m[3]?parseInt(m[3],10):0;
+  var total=b; for(var i=0;i<n;i++)total+=roll(s);
+  return {n:n,s:s,b:b,rolled:total,max:n*s+b,min:n+b,expr:expr};
+}
+function fmt(n){ return (Math.round(n*100)/100).toString(); }
+
+function collectSide(prefix){
+  return {
+    ref:num(prefix+"Ref"), init:num(prefix+"Init"), skill:num(prefix+"Skill"),
+    martial:num(prefix+"Martial"), ag:num(prefix+"AG"), body:num(prefix+"Body"),
+    ma:document.getElementById(prefix+"MA")?num(prefix+"MA"):0, accum:num(prefix+"Accum")
+  };
+}
+function computeTotals(){
+  var atkStyle=$("atkStyle").value, defStyle=$("defStyle").value;
+  var A=collectSide("a"), D=collectSide("d");
+  var aMart=martialAdj(A.martial), dMart=martialAdj(D.martial);
+  /* 防禦方AG：無武器閃避+3 優先，否則徒手+2 */
+  var dAG=D.ag, dAGNote="防禦武器 AG "+D.ag;
+  if(defStyle==="dodge"&&$("dNoWeaponDodge").checked){ dAG=D.ag+3; dAGNote="無武器閃避 +3（基礎 "+D.ag+"）"; }
+  else if($("dUnarmed").checked){ dAG=D.ag+2; dAGNote="徒手 +2（基礎 "+D.ag+"）"; }
+  var aAG=A.ag, aAGNote="武器 AG "+A.ag;
+  if(atkStyle==="thrust"||atkStyle==="bayonet"){ aAG=A.ag+1; aAGNote="刺擊 AG+1（基礎 "+A.ag+"）"; }
+  if(atkStyle==="pointBlank"){ aAG=A.ag+2; aAGNote="貼身射擊槍械 AG 額外 +2（基礎 "+A.ag+"，不採配件）"; }
+  if(atkStyle==="unarmed"||atkStyle==="punchCharge"||atkStyle==="kickCharge"){ aAG=A.ag+2; aAGNote="徒手 AG+2（基礎 "+A.ag+"）"; }
+  /* 其他調整值（裁定1：直接相加） */
+  var aAdjParts=[], aAdjNotes=[];
+  function addA(v,label){ if(v!==0){aAdjParts.push(v);aAdjNotes.push(label+" "+(v>0?"+":"")+v);} }
+  addA(qualityHit(parseInt($("aQuality").value,10)),"品質命中");
+  addA($("aDoubleJoint").checked?1:0,"雙關節");
+  addA($("aDraw").checked?-2:0,"拔武器後首擊");
+  addA($("aTempWeapon").checked?-2:0,"臨時武器");
+  var hitAdj=0; document.querySelectorAll(".aAdj").forEach(function(c){ if(c.checked)hitAdj+=parseInt(c.value,10); });
+  addA(hitAdj,"命中調整表合計");
+  addA(-Math.round(num("targetSwitches")),"切換目標");
+  addA(num("aExtraAdj"),"手填調整");
+  addA(-A.accum,"先攻累積減值");
+  var ch=chargeRow(parseInt($("chargeDist").value,10));
+  if(["punchCharge","kickCharge","bayonet"].indexOf(atkStyle)>=0) addA(ch.hit,"衝撞命中減值");
+  var dAdjParts=[], dAdjNotes=[];
+  function addD(v,label){ if(v!==0){dAdjParts.push(v);dAdjNotes.push(label+" "+(v>0?"+":"")+v);} }
+  addD($("dDoubleJoint").checked?1:0,"雙關節");
+  addD($("dSwitchDef").checked?-1:0,"改為防禦動作");
+  addD(num("dExtraAdj"),"手填調整");
+  addD(-D.accum,"先攻累積減值");
+  /* 投擲武器命中：反射＋武器武術調整值＋近戰/田徑（相關技能欄）＋距離調整＋武器 AG＋1D10
+     （規則書原文「反射＋武器武術、近戰、田徑＋距離調整＋武器靈活度＋1D10」：武器武術取調整值、先攻技能不計，
+     距離調整由投擲距離難度欄併入） */
+  var throwDist=null;
+  if(atkStyle==="throw"){
+    throwDist=throwRow($("throwDist").value);
+    addA(throwDist.hit,"投擲距離難度（"+throwDist.label+"）");
+    aAG=A.ag; aAGNote="武器 AG "+A.ag;
+  }
+  var aBase=(atkStyle==="throw")?[A.ref,aMart,A.skill,aAG].concat(aAdjParts):[A.ref,A.init,A.skill,aMart,aAG].concat(aAdjParts);
+  var dBase=[D.ref,D.init,D.skill,dMart,dAG].concat(dAdjParts);
+  var aSum=aBase.reduce(function(x,y){return x+y},0), dSum=dBase.reduce(function(x,y){return x+y},0);
+  return {A:A,D:D,aMart:aMart,dMart:dMart,aAG:aAG,aAGNote:aAGNote,dAG:dAG,dAGNote:dAGNote,
+    aAdjNotes:aAdjNotes,dAdjNotes:dAdjNotes,aBase:aBase,dBase:dBase,aSum:aSum,dSum:dSum,charge:ch,
+    atkStyle:atkStyle,defStyle:defStyle};
+}
+function weaponDamageCalc(T){
+  var style=T.atkStyle;
+  var dice=parseDice($("diceExpr").value);
+  var ambush=$("ambushChk").checked;
+  var dmg, dmgNote="";
+  if(style==="punchCharge"){ dmg=2; dmgNote="重拳基礎 2（衝撞加值另計）"; }
+  else if(style==="kickCharge"){ var base=T.A.body!==undefined?1+bodyMeleeAdj(T.A.body)+martialAdj(T.A.martial):0; dmg=base+2; dmgNote="正常踢擊 "+base+" +2"; }
+  else if(style==="unarmed"){ dmg=1+bodyMeleeAdj(T.A.body)+martialAdj(T.A.martial); dmgNote="徒手 1＋體型 "+bodyMeleeAdj(T.A.body)+"＋近戰武術 "+martialAdj(T.A.martial); }
+  else if(dice&&style!=="throw"){ dmg=ambush?dice.max:dice.rolled; dmgNote="骰子式 "+dice.expr+"（"+(ambush?"奇襲取最大 "+dice.max:"擲骰 "+dice.rolled)+"）"; }
+  else if(style==="throw"&&dice){ dmg=ambush?dice.max:dice.rolled; dmgNote="投擲骰子式 "+dice.expr+"（"+(ambush?"奇襲取最大 "+dice.max:"擲骰 "+dice.rolled)+"）"; }
+  else if(style==="throw"){ dmg=num("weaponDmg")+martialAdj(T.A.martial); dmgNote="投擲傷害：武器 "+num("weaponDmg")+"＋武器武術調整 "+martialAdj(T.A.martial)+"（不含體型修正）"; }
+  else { dmg=num("weaponDmg")+bodyMeleeAdj(T.A.body)+martialAdj(T.A.martial); dmgNote="武器 "+num("weaponDmg")+"＋體型 "+bodyMeleeAdj(T.A.body)+"＋武器武術 "+martialAdj(T.A.martial); }
+  /* 武器衝鋒（刺刀衝鋒）：正常刺擊傷害＋2（規則書「傷害為：正常刺擊傷害+2+衝刺距離調整值」），衝刺加值另計 */
+  if(style==="bayonet"){ dmg+=2; dmgNote+="＋2（武器衝鋒）"; }
+  /* 衝撞傷害加值：MA倍率可能產生小數，與基礎傷害一併由 combine 處理（單小數先取整／多小數加總後取整） */
+  var chargeBonus=0;
+  if(["punchCharge","kickCharge","bayonet"].indexOf(style)>=0&&T.charge.d>0){
+    chargeBonus=(T.A.ma||0)*T.charge.ma;
+  }
+  var hold=$("holdMode").value;
+  var dmgParts=[dmg];
+  if(chargeBonus!==0) dmgParts.push(chargeBonus);
+  if(style==="slash"&&hold==="two") dmgParts.push(dmg); /* 雙手×2：基礎傷害再加一份 */
+  var combined=combine(dmgParts);
+  var baseDmg=combined.value;
+  if(chargeBonus!==0) dmgNote+="＋衝撞傷害加值 "+fmt(chargeBonus)+"（衝刺 "+T.charge.d+"m，行動力 "+fmt(T.A.ma||0)+"×"+fmt(T.charge.ma)+"）";
+  if(style==="slash"&&hold==="two") dmgNote+="，雙手持握基礎傷害×2";
+  return {baseDmg:baseDmg,dmgNote:dmgNote,chargeBonus:chargeBonus,combineMode:combined.mode,rawCombined:combined.raw,dice:dice,ambush:ambush};
+}
+function armorCalc(style,baseDmg){
+  var armorType=$("armorType").value, sp=num("armorSP");
+  var ap=0, finalDmg=baseDmg, absorbed=0, note="";
+  /* 護甲吸收轉鈍傷（遠程章節「軟甲、硬甲與多層護甲」，近戰同適用）：
+     軟護甲每吸收 3 傷害使目標受 1 點鈍擊傷害；硬護甲每吸收 4 傷害使目標受 1 點鈍擊傷害。
+     「吸收量」= 被護甲擋下的傷害：未穿透時為全部基礎傷害；穿透時為 SP（揮擊穿透後傷害−SP）；
+     刺擊穿透時不受 SP 抵銷、吸收量為 0。未穿透不再另扣 SP，只計吸收轉鈍傷。 */
+  function bluntFromAbsorb(amount){
+    var per=(armorType==="hard")?4:3;
+    return Math.floor(amount/per);
+  }
+  if(sp<=0||armorType==="none"){ ap=baseDmg; note="無護甲：傷害全額作用"; return {ap:ap,finalDmg:finalDmg,note:note,penetrated:true,absorbed:0}; }
+  /* 鈍器：只造成鈍擊傷害，AP 0；鈍擊傷害被 SP 抵銷一倍後直接作用（不適用吸收轉鈍傷，維持原規則） */
+  if(style==="blunt"&&!$("spikedChk").checked){
+    ap=0; finalDmg=Math.max(0,baseDmg-sp);
+    note="鈍器：AP 0，鈍擊傷害−SP 後直接作用";
+    return {ap:ap,finalDmg:finalDmg,note:note,penetrated:false,absorbed:sp};
+  }
+  /* 帶尖刺鈍器：視同銳器 AP＝傷害÷4，穿透後傷害−SP，未穿透以吸收轉鈍傷（下走揮擊分支） */
+  var effStyle=(style==="blunt"&&$("spikedChk").checked)?"slash":style;
+  var isThrust=(effStyle==="thrust"||effStyle==="bayonet"||effStyle==="throw");
+  if(armorType==="hard"){
+    /* 銳器對硬甲 AP 0～1：視為 AP 0，不穿透 */
+    ap=0; absorbed=baseDmg;
+    finalDmg=bluntFromAbsorb(absorbed);
+    note="銳器對硬甲 AP 0，未穿透：護甲吸收全部 "+fmt(baseDmg)+" 傷害，每吸收 4 點轉 1 點鈍擊傷害 → "+finalDmg+" 點鈍傷（不另扣 SP）";
+    return {ap:ap,finalDmg:finalDmg,note:note,penetrated:false,absorbed:absorbed};
+  }
+  /* 軟甲 */
+  if(isThrust){
+    /* 刺擊（更正後規則）：AP 等同基礎傷害；穿透最終傷害＝基礎傷害；未穿透最終傷害＝1/2 基礎傷害。
+       未穿透時以吸收轉鈍傷結算（不另扣 SP）：以未穿透傷害 1/2 基礎傷害為「被吸收量」每 3 點轉 1 點鈍傷，
+       並同時列出 1/2 基礎傷害供 GM 對照（見下方 note）。 */
+    ap=baseDmg;
+    if(ap>sp){
+      finalDmg=baseDmg; absorbed=0;
+      note="刺擊 AP＝基礎傷害，已穿透：最終傷害＝基礎傷害，不受 SP 抵銷";
+      return {ap:ap,finalDmg:finalDmg,note:note,penetrated:true,absorbed:absorbed};
+    }
+    var half=combine([baseDmg/2]).value;
+    absorbed=half;
+    finalDmg=bluntFromAbsorb(absorbed);
+    note="刺擊未穿透：規則傷害 1/2 基礎傷害＝"+half+"，以吸收轉鈍傷結算（每吸收 3 點轉 1 點鈍傷，不另扣 SP）→ 最終 "+finalDmg+" 點鈍傷";
+    return {ap:ap,finalDmg:finalDmg,note:note,penetrated:false,absorbed:absorbed};
+  }
+  /* 揮擊／帶尖刺鈍器／徒手・衝撞等其餘方式：AP＝傷害÷4 */
+  ap=combine([baseDmg/4]).value;
+  if(ap>sp){
+    absorbed=sp;
+    finalDmg=Math.max(0,baseDmg-sp);
+    note="揮擊 AP＝傷害÷4，已穿透：最終傷害＝基礎傷害−SP（SP 部分被吸收，另計吸收轉鈍傷 "+bluntFromAbsorb(absorbed)+" 點，供 GM 裁定是否併入）";
+    return {ap:ap,finalDmg:finalDmg,note:note,penetrated:true,absorbed:absorbed};
+  }
+  absorbed=baseDmg;
+  finalDmg=bluntFromAbsorb(absorbed);
+  note="未穿透：護甲吸收全部 "+fmt(baseDmg)+" 傷害，每吸收 3 點轉 1 點鈍擊傷害 → "+finalDmg+" 點鈍傷（不另扣 SP）";
+  return {ap:ap,finalDmg:finalDmg,note:note,penetrated:false,absorbed:absorbed};
+}
+function weaknessCheck(part,dmg,style){
+  var out=[];
+  var bluntLike=(style==="blunt"||style==="unarmed"||style==="punchCharge"||style==="kickCharge");
+  var bladeLike=(style==="slash"||style==="thrust"||style==="bayonet");
+  if(part==="head"&&bluntLike&&dmg>=4)out.push("徒手／鈍器・頭：單次 4 點壓陷軟骨破壞腦部，50% 機率死亡");
+  if(part==="throat"){ if(bluntLike&&dmg>=4)out.push("徒手／鈍器・喉：單次 4 點壓毀氣管"); if(bluntLike&&dmg>=6)out.push("徒手／鈍器・喉：單次 6 點 50% 機率毀壞聲帶"); }
+  if(part==="spine"&&bluntLike&&dmg>5)out.push("徒手／鈍器・脊椎：超過 5 點，50% 死亡否則癱瘓");
+  if(part==="knee"&&dmg>=5)out.push("膝蓋：單次 5 點可致殘廢；即使治療終身 MA −2");
+  if(part==="eye"&&bladeLike){ if(dmg>3)out.push("刃器・眼：超過 3 點穿入腦部立即死亡"); else out.push("刃器・眼：該眼失明"); }
+  if(part==="neckArt"&&bladeLike&&dmg>=3)out.push("刃器・頸動脈：造成 3 點後 1D6 分鐘失血致死");
+  if(part==="heart"&&bladeLike&&dmg>6)out.push("刃器・心臟：超過 6 點，1D10 回合後死亡（不拔出武器有機會存活至醫療抵達）");
+  if(part==="lung"&&bladeLike&&dmg>6)out.push("刃器・肺臟：超過 6 點，1D10×2 回合後死亡");
+  if(part==="ankle"&&dmg>=2)out.push("腳踝：瞄準後單次 2 點，永久行動力 −2");
+  return out;
+}
+var lastResultText="", lastCounterEligible=false, counterUsedThisRound=false;
+function renderResult(html,text){ $("resultBox").innerHTML=html; lastResultText=text; }
+function doRoll(isCounter){
+  var T=computeTotals();
+  var aRoll=roll(10), dRoll=roll(10);
+  var aTotal=T.aSum+aRoll, dTotal=T.dSum+dRoll;
+  var W=weaponDamageCalc(T);
+  var ambush=$("ambushChk").checked;
+  var defStyle=T.defStyle;
+  var hit=false, defSuccess=false, reason="";
+  if(isCounter){ hit=aTotal>dTotal; defSuccess=!hit; reason="反擊對抗（攻防互換）"; }
+  else if(ambush){ hit=true; reason="奇襲：自動命中"; }
+  else if(defStyle==="none"){ hit=true; reason="目標不防禦：攻擊視為命中"; }
+  else { defSuccess=(dTotal>=aTotal); hit=!defSuccess; reason=defSuccess?"防禦成功（相同或防禦方較高）":"攻擊命中"; }
+  /* 反擊資格（裁定2）：僅一般對抗、非反擊本身、未用完時判定 */
+  var counterEligible=false;
+  if(!isCounter&&!ambush&&defStyle!=="none"&&!$("dCounterUsed").checked&&!counterUsedThisRound){
+    if(aRoll===1||(dTotal-aTotal)>5)counterEligible=true;
+  }
+  lastCounterEligible=counterEligible;
+  var arm=armorCalc(T.atkStyle,W.baseDmg);
+  var finalDmg=hit?arm.finalDmg:0;
+  var part=$("hitPart").value;
+  var weak=hit?weaknessCheck(part,finalDmg,T.atkStyle):[];
+  /* 格擋損壞 */
+  var blockNote="";
+  if(hit===false&&defStyle==="block"){
+    var atkSize=parseInt($("aWeaponSize").value,10), defSize=parseInt($("dWeaponSize").value,10), dq=parseInt($("dQuality").value,10);
+    var th=blockThreshold(atkSize,defSize,dq);
+    var br=roll(10);
+    blockNote="格擋損壞判定：門檻 ≤"+th+" 損壞（擲 "+br+"）→ "+(th>0&&br<=th?"損壞":"未損壞");
+  }
+  if(defStyle==="block"&&$("dUnarmed").checked&&hit===false){
+    blockNote+="；徒手格擋須高出 5 點以上才完全避傷，本次差距 "+(dTotal-aTotal)+" 點"+((dTotal-aTotal)>5?"：完全避開":"：不足 5 點，格擋部位仍受格擋傷害（GM 裁定部位）");
+  }
+  var html="";
+  html+="<div class=\"result\">";
+  html+="<div class=\"big "+(hit?"win":"lose")+"\">"+(isCounter?"反擊":(ambush?"奇襲命中":(hit?"命中":"防禦成功")))+"｜攻擊 "+aTotal+" vs 防禦 "+dTotal+"</div>";
+  html+="<div class=\"small\">"+reason+"</div>";
+  html+="<div class=\"breakdown\">攻擊方："+(T.atkStyle==="throw"?"反射 "+fmt(T.A.ref)+"＋武器武術調整 "+T.aMart+"（等級 "+fmt(T.A.martial)+"）＋技能 "+fmt(T.A.skill)+"＋"+T.aAGNote+"＋1D10（"+aRoll+"）":"反射 "+fmt(T.A.ref)+"＋先攻 "+fmt(T.A.init)+"＋技能 "+fmt(T.A.skill)+"＋武術調整 "+T.aMart+"（等級 "+fmt(T.A.martial)+"）＋"+T.aAGNote+"＋1D10（"+aRoll+"）")
+    +(T.aAdjNotes.length?"\n　其他調整："+T.aAdjNotes.join("、"):"")+" ＝ "+fmt(aTotal)
+    +"\n防禦方：反射 "+fmt(T.D.ref)+"＋先攻 "+fmt(T.D.init)+"＋技能 "+fmt(T.D.skill)+"＋防禦武術調整 "+T.dMart+"（等級 "+fmt(T.D.martial)+"）＋"+T.dAGNote+"＋1D10（"+dRoll+"）"
+    +(T.dAdjNotes.length?"\n　其他調整："+T.dAdjNotes.join("、"):"")+" ＝ "+fmt(dTotal)+"</div>";
+  if(hit){
+    html+="<p>基礎傷害 <b>"+W.baseDmg+"</b>（"+W.dmgNote+"；取整模式："+W.combineMode+"）</p>";
+    html+="<p>護甲結算：AP "+arm.ap+" vs SP "+num("armorSP")+" → "+(arm.penetrated?"穿透":"未穿透")+"；最終傷害 <b>"+finalDmg+"</b><br><span class=\"small\">"+arm.note+"</span></p>";
+    if(weak.length)html+="<p class=\"warn\">弱點效果觸發：<br>"+weak.join("<br>")+"</p>";
+  } else {
+    html+="<p>本次攻擊未造成傷害"+(blockNote?"<br>"+blockNote:"")+"</p>";
+  }
+  if(counterEligible)html+="<p class=\"warn\">反擊資格成立：攻擊方低於防禦方超過 5 點或攻擊方大失敗，防禦方可反擊一次（不能反反擊）。工具不自動互換攻防結算，請以原防禦方數值重新擲骰、或由 GM 裁定反擊方式。</p>";
+  if(T.atkStyle==="disarm")html+="<p class=\"small\">繳械：攻擊方另加武器大小調整（非常重／重 0、中 −3、輕 −6）；防禦方繳械防禦另加力量特技÷2（取整依統一規則）。請以手填調整值併入後再擲，或 GM 裁定。</p>";
+  if(T.atkStyle==="pointBlank")html+="<p class=\"small\">貼身射擊：傷害為子彈傷害、部位以 1D6 決定、次數為正常射速；落點請轉交彈道模擬器。</p>";
+  html+="</div>";
+  renderResult(html,"近戰結算："+(hit?"命中":"防禦成功")+" 攻擊 "+aTotal+" vs 防禦 "+dTotal+"；傷害 "+W.baseDmg+"→最終 "+finalDmg+"（"+W.dmgNote+"；"+arm.note+"）"+(weak.length?"；弱點："+weak.join("；"):"")+(counterEligible?"；可反擊一次":""));
+  /* 累積減值自動+1 */
+  if(!isCounter){ $("aAccum").value=num("aAccum")+(hit||defStyle!=="none"?1:0); }
+  if(defStyle==="dodge"||defStyle==="block")$("dAccum").value=num("dAccum")+1;
+  if(isCounter){ $("aAccum").value=num("aAccum")+1; }
+  /* 反擊：工具不自動互換攻防結算（舊自動互換有缺陷，已移除）。
+     僅提示資格；是否執行、反擊方式與次數由 GM 在桌上判定（規則：攻擊方低於防禦方超過 5 點或大失敗時可反擊一次，不能反反擊）。 */
+  saveHistory(lastResultText);
+  return {hit:hit,aTotal:aTotal,dTotal:dTotal};
+}
+$("rollBtn").addEventListener("click",function(){ doRoll(false); });
+$("copyBtn").addEventListener("click",function(){
+  if(!lastResultText){toast("尚無結果可複製");return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastResultText).then(function(){toast("已複製結果")},function(){toast("複製失敗，請手動選取")});}
+  else toast("此瀏覽器不支援自動複製");
+});
+$("resetRoundBtn").addEventListener("click",function(){
+  $("aAccum").value=0;$("dAccum").value=0;$("dCounterUsed").checked=false;counterUsedThisRound=false;
+  $("aDraw").checked=false;
+  toast("已結束回合：累積減值歸零");
+});
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){t.classList.remove("show")},2200); }
+/* 紀錄 */
+function loadHistory(){ try{return JSON.parse(localStorage.getItem("meleeHist")||"[]")}catch(e){return[]} }
+function saveHistory(text){
+  var h=loadHistory(); var d=new Date();
+  h.unshift(d.toLocaleString("zh-Hant")+"｜"+text); if(h.length>30)h=h.slice(0,30);
+  try{localStorage.setItem("meleeHist",JSON.stringify(h))}catch(e){}
+  renderHistory();
+}
+function renderHistory(){
+  var h=loadHistory(), ul=$("historyList"); ul.innerHTML="";
+  if(!h.length){ul.innerHTML="<li class=\"small\">尚無紀錄</li>";return;}
+  h.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
+}
+$("clearHistoryBtn").addEventListener("click",function(){ try{localStorage.removeItem("meleeHist")}catch(e){} renderHistory(); toast("紀錄已清除"); });
+renderHistory();
+</script>
+</body>
+</html>
